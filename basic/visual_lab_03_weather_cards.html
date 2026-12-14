@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG天気予報カード</title>
+  <style>
+    :root{
+      --bg1:#f4f8fc;
+      --bg2:#eaf2fb;
+      --card:#ffffff;
+      --line:#dbe5f0;
+      --text:#203040;
+      --muted:#688096;
+      --shadow:0 10px 28px rgba(33,53,80,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 16px 40px;
+    }
+    .header{
+      text-align:center;
+      margin-bottom:22px;
+    }
+    .eyebrow{
+      margin:0 0 8px;
+      font-size:12px;
+      letter-spacing:.12em;
+      color:var(--muted);
+      font-weight:700;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(28px,4vw,40px);
+      line-height:1.2;
+    }
+    .lead{
+      margin:10px auto 0;
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:15px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:18px 16px 16px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      min-height:230px;
+    }
+    .icon-wrap{
+      width:108px;
+      height:108px;
+      display:grid;
+      place-items:center;
+      margin-bottom:8px;
+    }
+    .card h2{
+      margin:0;
+      font-size:22px;
+    }
+    .temp{
+      margin-top:6px;
+      font-size:34px;
+      font-weight:800;
+      line-height:1;
+    }
+    .note{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    svg{display:block}
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <p class="eyebrow">VISUAL LAB / INLINE SVG</p>
+      <h1>天気予報カード</h1>
+      <p class="lead">画像ファイルを使わず、HTMLの中に直接記述したSVGで、5種類の天気アイコンを表示しています。気温はサンプルデータです。</p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="icon-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-label="晴れ">
+            <g fill="none" stroke="#f4b740" stroke-width="4" stroke-linecap="round">
+              <line x1="48" y1="8" x2="48" y2="20"/>
+              <line x1="48" y1="76" x2="48" y2="88"/>
+              <line x1="8" y1="48" x2="20" y2="48"/>
+              <line x1="76" y1="48" x2="88" y2="48"/>
+              <line x1="18.7" y1="18.7" x2="27.2" y2="27.2"/>
+              <line x1="68.8" y1="68.8" x2="77.3" y2="77.3"/>
+              <line x1="18.7" y1="77.3" x2="27.2" y2="68.8"/>
+              <line x1="68.8" y1="27.2" x2="77.3" y2="18.7"/>
+            </g>
+            <circle cx="48" cy="48" r="20" fill="#ffd45f" stroke="#f4b740" stroke-width="4"/>
+          </svg>
+        </div>
+        <h2>晴れ</h2>
+        <div class="temp">28℃</div>
+        <div class="note">日差しが強い一日</div>
+      </section>
+
+      <section class="card">
+        <div class="icon-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-label="曇り">
+            <circle cx="39" cy="42" r="16" fill="#edf3f8"/>
+            <circle cx="55" cy="38" r="20" fill="#dfe8f1"/>
+            <circle cx="68" cy="47" r="14" fill="#d5e0eb"/>
+            <rect x="24" y="46" width="50" height="18" rx="9" fill="#d5e0eb"/>
+          </svg>
+        </div>
+        <h2>曇り</h2>
+        <div class="temp">22℃</div>
+        <div class="note">雲が広がる空模様</div>
+      </section>
+
+      <section class="card">
+        <div class="icon-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-label="雨">
+            <circle cx="39" cy="38" r="16" fill="#edf3f8"/>
+            <circle cx="55" cy="35" r="20" fill="#dfe8f1"/>
+            <circle cx="68" cy="43" r="14" fill="#d5e0eb"/>
+            <rect x="24" y="42" width="50" height="18" rx="9" fill="#d5e0eb"/>
+            <g stroke="#5aa0e6" stroke-width="4" stroke-linecap="round">
+              <line x1="36" y1="66" x2="31" y2="78"/>
+              <line x1="50" y1="66" x2="45" y2="78"/>
+              <line x1="64" y1="66" x2="59" y2="78"/>
+            </g>
+          </svg>
+        </div>
+        <h2>雨</h2>
+        <div class="temp">19℃</div>
+        <div class="note">にわか雨に注意</div>
+      </section>
+
+      <section class="card">
+        <div class="icon-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-label="雪">
+            <circle cx="39" cy="38" r="16" fill="#edf3f8"/>
+            <circle cx="55" cy="35" r="20" fill="#dfe8f1"/>
+            <circle cx="68" cy="43" r="14" fill="#d5e0eb"/>
+            <rect x="24" y="42" width="50" height="18" rx="9" fill="#d5e0eb"/>
+            <g stroke="#6aaed6" stroke-width="3" stroke-linecap="round">
+              <g transform="translate(35 71)">
+                <line x1="0" y1="-7" x2="0" y2="7"/>
+                <line x1="-6" y1="0" x2="6" y2="0"/>
+                <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5"/>
+                <line x1="-4.5" y1="4.5" x2="4.5" y2="-4.5"/>
+              </g>
+              <g transform="translate(50 74) scale(.9)">
+                <line x1="0" y1="-7" x2="0" y2="7"/>
+                <line x1="-6" y1="0" x2="6" y2="0"/>
+                <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5"/>
+                <line x1="-4.5" y1="4.5" x2="4.5" y2="-4.5"/>
+              </g>
+              <g transform="translate(64 70) scale(.8)">
+                <line x1="0" y1="-7" x2="0" y2="7"/>
+                <line x1="-6" y1="0" x2="6" y2="0"/>
+                <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5"/>
+                <line x1="-4.5" y1="4.5" x2="4.5" y2="-4.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h2>雪</h2>
+        <div class="temp">1℃</div>
+        <div class="note">冷え込みの強い日</div>
+      </section>
+
+      <section class="card">
+        <div class="icon-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-label="雷">
+            <circle cx="39" cy="35" r="16" fill="#edf3f8"/>
+            <circle cx="55" cy="32" r="20" fill="#dfe8f1"/>
+            <circle cx="68" cy="40" r="14" fill="#d5e0eb"/>
+            <rect x="24" y="39" width="50" height="18" rx="9" fill="#d5e0eb"/>
+            <polygon points="49,58 40,76 50,76 45,89 61,68 51,68 57,58" fill="#f1c94c" stroke="#e0b233" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>雷</h2>
+        <div class="temp">24℃</div>
+        <div class="note">急な雷雨の可能性</div>
+      </section>
+    </main>
+
+    <p class="footer">単一HTML・外部ライブラリ不要 / PC・スマートフォン対応</p>
+  </div>
+</body>
+</html>

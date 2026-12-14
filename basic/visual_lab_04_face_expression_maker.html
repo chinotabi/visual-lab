@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>顔の表情メーカー</title>
+  <style>
+    :root {
+      --bg: #f5f8fc;
+      --panel: #ffffff;
+      --text: #203040;
+      --muted: #688096;
+      --line: #d7e2ee;
+      --accent: #4f8fd8;
+      --accent-soft: #e7f0fb;
+      --shadow: 0 10px 28px rgba(34, 54, 84, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7fbff 0%, #eef4fa 100%);
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .viewer {
+      padding: 18px;
+    }
+
+    .viewer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .toggle input { width: 18px; height: 18px; }
+
+    .svg-shell {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fcfdff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 10 / 7;
+    }
+
+    .status {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .controls {
+      padding: 18px;
+    }
+
+    .section + .section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section h2 {
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+
+    .control {
+      margin-bottom: 14px;
+    }
+
+    .control:last-child { margin-bottom: 0; }
+
+    .control-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .control-name { font-weight: 600; }
+    .control-value {
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 52px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .05s ease, filter .15s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #cfe0f3;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .status { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <p class="eyebrow">VISUAL LAB / SVG + JAVASCRIPT</p>
+      <h1>顔の表情メーカー</h1>
+      <p class="lead">SVGで描いた顔を、スライダーで自由に調整できます。顔全体の位置や大きさに加え、目や口を変えて、さまざまな表情を作ってみてください。</p>
+    </header>
+
+    <div class="layout">
+      <section class="card viewer">
+        <div class="viewer-head">
+          <div class="viewer-title">プレビュー</div>
+          <label class="toggle"><input id="gridToggle" type="checkbox" checked> グリッド・座標を表示</label>
+        </div>
+
+        <div class="svg-shell">
+          <svg id="stage" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" aria-label="顔の表情メーカー">
+            <defs>
+              <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e9eff6" stroke-width="1"/>
+              </pattern>
+              <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="url(#smallGrid)"/>
+                <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#d7e2ee" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+
+            <g id="gridLayer">
+              <rect width="400" height="280" fill="url(#grid)"/>
+              <g id="axisLabels" fill="#8aa0b8" font-size="10">
+                <!-- labels inserted by JS -->
+              </g>
+            </g>
+
+            <g id="faceGroup">
+              <ellipse id="head" cx="0" cy="0" rx="62" ry="70" fill="#ffd9b8" stroke="#d8ab86" stroke-width="3"/>
+              <circle id="leftCheek" cx="-28" cy="18" r="8" fill="#f7b5b5" opacity="0.45"/>
+              <circle id="rightCheek" cx="28" cy="18" r="8" fill="#f7b5b5" opacity="0.45"/>
+
+              <g id="leftEyeGroup">
+                <ellipse id="leftEyeWhite" cx="-22" cy="-12" rx="14" ry="10" fill="#ffffff"/>
+                <circle id="leftPupil" cx="-22" cy="-12" r="4.2" fill="#243447"/>
+                <circle cx="-20.8" cy="-13.2" r="1.2" fill="#ffffff" opacity="0.9"/>
+              </g>
+
+              <g id="rightEyeGroup">
+                <ellipse id="rightEyeWhite" cx="22" cy="-12" rx="14" ry="10" fill="#ffffff"/>
+                <circle id="rightPupil" cx="22" cy="-12" r="4.2" fill="#243447"/>
+                <circle cx="23.2" cy="-13.2" r="1.2" fill="#ffffff" opacity="0.9"/>
+              </g>
+
+              <path id="leftBrow" d="M -36 -28 Q -22 -36 -8 -28" fill="none" stroke="#80573f" stroke-width="3.2" stroke-linecap="round"/>
+              <path id="rightBrow" d="M 8 -28 Q 22 -36 36 -28" fill="none" stroke="#80573f" stroke-width="3.2" stroke-linecap="round"/>
+
+              <path id="nose" d="M 0 -4 Q 5 9 0 18 Q -5 9 0 -4" fill="#f4c6a0" stroke="#d8ab86" stroke-width="2" stroke-linejoin="round"/>
+              <path id="mouth" d="M -24 36 Q 0 50 24 36" fill="none" stroke="#b55f68" stroke-width="4.4" stroke-linecap="round"/>
+            </g>
+
+            <g id="coordMarker">
+              <line id="markerX" x1="0" y1="0" x2="0" y2="280" stroke="#ff9f45" stroke-dasharray="6 6" stroke-width="1.8"/>
+              <line id="markerY" x1="0" y1="0" x2="400" y2="0" stroke="#ff9f45" stroke-dasharray="6 6" stroke-width="1.8"/>
+              <circle id="markerPoint" cx="0" cy="0" r="5" fill="#ff9f45" stroke="#ffffff" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="status">
+          <div class="stat">
+            <div class="stat-label">顔の中心座標</div>
+            <div class="stat-value" id="coordReadout">(200, 140)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">顔の大きさ</div>
+            <div class="stat-value" id="scaleReadout">100%</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">表情の印象</div>
+            <div class="stat-value" id="moodReadout">にっこり</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls">
+        <div class="section">
+          <h2>顔全体の調整</h2>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">X座標（左右）</span><span class="control-value" id="xValue"></span></div>
+            <input id="xSlider" type="range" min="0" max="400" step="5" value="200">
+          </div>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">Y座標（上下）</span><span class="control-value" id="yValue"></span></div>
+            <input id="ySlider" type="range" min="0" max="280" step="5" value="140">
+          </div>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">顔の大きさ</span><span class="control-value" id="scaleValue"></span></div>
+            <input id="scaleSlider" type="range" min="30" max="150" step="5" value="100">
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>表情の調整</h2>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">目の大きさ</span><span class="control-value" id="eyeSizeValue"></span></div>
+            <input id="eyeSizeSlider" type="range" min="3" max="20" step="1" value="10">
+          </div>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">目の間隔</span><span class="control-value" id="eyeSpacingValue"></span></div>
+            <input id="eyeSpacingSlider" type="range" min="12" max="48" step="1" value="22">
+          </div>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">口の位置</span><span class="control-value" id="mouthYValue"></span></div>
+            <input id="mouthYSlider" type="range" min="20" max="55" step="1" value="36">
+          </div>
+
+          <div class="control">
+            <div class="control-head"><span class="control-name">口の曲がり方</span><span class="control-value" id="mouthCurveValue"></span></div>
+            <input id="mouthCurveSlider" type="range" min="-45" max="45" step="1" value="14">
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="secondary" id="presetHappy" type="button">にっこり</button>
+          <button class="secondary" id="presetSurprised" type="button">びっくり</button>
+          <button class="secondary" id="presetSleepy" type="button">ねむそう</button>
+          <button class="primary" id="resetBtn" type="button">初期状態に戻す</button>
+        </div>
+
+        <p class="note">SVGで顔を描き、JavaScriptでスライダーの値に応じて位置や大きさ、形を変えています。グリッドを表示すると、座標空間の中で顔がどのように動いているかを確認できます。</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const defaults = {
+      x: 200,
+      y: 140,
+      scale: 100,
+      eyeSize: 10,
+      eyeSpacing: 22,
+      mouthY: 36,
+      mouthCurve: 14,
+      grid: true
+    };
+
+    const el = {
+      xSlider: document.getElementById('xSlider'),
+      ySlider: document.getElementById('ySlider'),
+      scaleSlider: document.getElementById('scaleSlider'),
+      eyeSizeSlider: document.getElementById('eyeSizeSlider'),
+      eyeSpacingSlider: document.getElementById('eyeSpacingSlider'),
+      mouthYSlider: document.getElementById('mouthYSlider'),
+      mouthCurveSlider: document.getElementById('mouthCurveSlider'),
+      gridToggle: document.getElementById('gridToggle'),
+      resetBtn: document.getElementById('resetBtn'),
+      presetHappy: document.getElementById('presetHappy'),
+      presetSurprised: document.getElementById('presetSurprised'),
+      presetSleepy: document.getElementById('presetSleepy'),
+
+      xValue: document.getElementById('xValue'),
+      yValue: document.getElementById('yValue'),
+      scaleValue: document.getElementById('scaleValue'),
+      eyeSizeValue: document.getElementById('eyeSizeValue'),
+      eyeSpacingValue: document.getElementById('eyeSpacingValue'),
+      mouthYValue: document.getElementById('mouthYValue'),
+      mouthCurveValue: document.getElementById('mouthCurveValue'),
+
+      coordReadout: document.getElementById('coordReadout'),
+      scaleReadout: document.getElementById('scaleReadout'),
+      moodReadout: document.getElementById('moodReadout'),
+
+      faceGroup: document.getElementById('faceGroup'),
+      gridLayer: document.getElementById('gridLayer'),
+      axisLabels: document.getElementById('axisLabels'),
+      markerX: document.getElementById('markerX'),
+      markerY: document.getElementById('markerY'),
+      markerPoint: document.getElementById('markerPoint'),
+      head: document.getElementById('head'),
+      leftCheek: document.getElementById('leftCheek'),
+      rightCheek: document.getElementById('rightCheek'),
+      leftEyeWhite: document.getElementById('leftEyeWhite'),
+      rightEyeWhite: document.getElementById('rightEyeWhite'),
+      leftPupil: document.getElementById('leftPupil'),
+      rightPupil: document.getElementById('rightPupil'),
+      leftBrow: document.getElementById('leftBrow'),
+      rightBrow: document.getElementById('rightBrow'),
+      nose: document.getElementById('nose'),
+      mouth: document.getElementById('mouth')
+    };
+
+    function createAxisLabels() {
+      const labels = [];
+      for (let x = 0; x <= 400; x += 100) {
+        labels.push(`<text x="${x + 4}" y="12">${x}</text>`);
+      }
+      for (let y = 0; y <= 280; y += 100) {
+        labels.push(`<text x="4" y="${Math.max(12, y - 4)}">${y}</text>`);
+      }
+      el.axisLabels.innerHTML = labels.join('');
+    }
+
+    function getState() {
+      return {
+        x: Number(el.xSlider.value),
+        y: Number(el.ySlider.value),
+        scale: Number(el.scaleSlider.value),
+        eyeSize: Number(el.eyeSizeSlider.value),
+        eyeSpacing: Number(el.eyeSpacingSlider.value),
+        mouthY: Number(el.mouthYSlider.value),
+        mouthCurve: Number(el.mouthCurveSlider.value),
+        grid: el.gridToggle.checked
+      };
+    }
+
+    function setState(state) {
+      el.xSlider.value = state.x;
+      el.ySlider.value = state.y;
+      el.scaleSlider.value = state.scale;
+      el.eyeSizeSlider.value = state.eyeSize;
+      el.eyeSpacingSlider.value = state.eyeSpacing;
+      el.mouthYSlider.value = state.mouthY;
+      el.mouthCurveSlider.value = state.mouthCurve;
+      el.gridToggle.checked = state.grid;
+      render();
+    }
+
+    function moodText(mouthCurve, eyeSize) {
+      if (mouthCurve > 22) return 'とてもごきげん';
+      if (mouthCurve > 6) return 'にっこり';
+      if (mouthCurve > -8) return eyeSize > 14 ? 'きょとん' : 'おだやか';
+      if (mouthCurve > -24) return 'しょんぼり';
+      return 'かなしい';
+    }
+
+    function render() {
+      const s = getState();
+      const scale = s.scale / 100;
+      const eyeX = s.eyeSpacing;
+      const eyeRy = Math.max(5, s.eyeSize - 1);
+      const pupilR = Math.max(2.4, s.eyeSize * 0.42);
+      const browLift = Math.max(6, s.eyeSize * 0.8);
+
+      el.faceGroup.setAttribute('transform', `translate(${s.x} ${s.y}) scale(${scale})`);
+
+      el.leftEyeWhite.setAttribute('cx', -eyeX);
+      el.leftEyeWhite.setAttribute('cy', -12);
+      el.leftEyeWhite.setAttribute('rx', s.eyeSize + 4);
+      el.leftEyeWhite.setAttribute('ry', eyeRy);
+
+      el.rightEyeWhite.setAttribute('cx', eyeX);
+      el.rightEyeWhite.setAttribute('cy', -12);
+      el.rightEyeWhite.setAttribute('rx', s.eyeSize + 4);
+      el.rightEyeWhite.setAttribute('ry', eyeRy);
+
+      el.leftPupil.setAttribute('cx', -eyeX);
+      el.leftPupil.setAttribute('cy', -12);
+      el.leftPupil.setAttribute('r', pupilR);
+
+      el.rightPupil.setAttribute('cx', eyeX);
+      el.rightPupil.setAttribute('cy', -12);
+      el.rightPupil.setAttribute('r', pupilR);
+
+      el.leftBrow.setAttribute('d', `M ${-eyeX - 14} -28 Q ${-eyeX} ${-28 - browLift} ${-eyeX + 14} -28`);
+      el.rightBrow.setAttribute('d', `M ${eyeX - 14} -28 Q ${eyeX} ${-28 - browLift} ${eyeX + 14} -28`);
+
+      const mouthWidth = 24;
+      const mouthCurveY = s.mouthY + s.mouthCurve;
+      el.mouth.setAttribute('d', `M ${-mouthWidth} ${s.mouthY} Q 0 ${mouthCurveY} ${mouthWidth} ${s.mouthY}`);
+
+      el.leftCheek.setAttribute('cx', -28);
+      el.leftCheek.setAttribute('cy', Math.min(26, s.mouthY - 10));
+      el.rightCheek.setAttribute('cx', 28);
+      el.rightCheek.setAttribute('cy', Math.min(26, s.mouthY - 10));
+
+      el.gridLayer.style.display = s.grid ? 'block' : 'none';
+      el.markerX.style.display = s.grid ? 'block' : 'none';
+      el.markerY.style.display = s.grid ? 'block' : 'none';
+      el.markerPoint.style.display = s.grid ? 'block' : 'none';
+
+      el.markerX.setAttribute('x1', s.x);
+      el.markerX.setAttribute('x2', s.x);
+      el.markerY.setAttribute('y1', s.y);
+      el.markerY.setAttribute('y2', s.y);
+      el.markerPoint.setAttribute('cx', s.x);
+      el.markerPoint.setAttribute('cy', s.y);
+
+      el.xValue.textContent = s.x;
+      el.yValue.textContent = s.y;
+      el.scaleValue.textContent = `${s.scale}%`;
+      el.eyeSizeValue.textContent = s.eyeSize;
+      el.eyeSpacingValue.textContent = s.eyeSpacing;
+      el.mouthYValue.textContent = s.mouthY;
+      el.mouthCurveValue.textContent = s.mouthCurve;
+
+      el.coordReadout.textContent = `(${s.x}, ${s.y})`;
+      el.scaleReadout.textContent = `${s.scale}%`;
+      el.moodReadout.textContent = moodText(s.mouthCurve, s.eyeSize);
+    }
+
+    function bindEvents() {
+      [
+        el.xSlider, el.ySlider, el.scaleSlider,
+        el.eyeSizeSlider, el.eyeSpacingSlider,
+        el.mouthYSlider, el.mouthCurveSlider,
+        el.gridToggle
+      ].forEach(node => node.addEventListener('input', render));
+
+      el.resetBtn.addEventListener('click', () => setState(defaults));
+      el.presetHappy.addEventListener('click', () => setState({ ...defaults, mouthCurve: 26, eyeSize: 11, eyeSpacing: 22, mouthY: 38 }));
+      el.presetSurprised.addEventListener('click', () => setState({ ...defaults, mouthCurve: 0, eyeSize: 18, eyeSpacing: 20, mouthY: 44 }));
+      el.presetSleepy.addEventListener('click', () => setState({ ...defaults, mouthCurve: -10, eyeSize: 5, eyeSpacing: 24, mouthY: 34 }));
+    }
+
+    createAxisLabels();
+    bindEvents();
+    setState(defaults);
+  </script>
+</body>
+</html>
