@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>情報・通信・計算技術の歩み（5分野統合タイムライン）</title>
+<style>
+  :root {
+    --emerald-50: #ecfdf5;
+    --emerald-100: #d1fae5;
+    --emerald-200: #a7f3d0;
+    --emerald-500: #10b981;
+    --emerald-600: #059669;
+    --emerald-700: #047857;
+    --emerald-800: #065f46;
+    --emerald-900: #064e3b;
+    --bg-main: #f4f9f7;
+    --surface: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #d1e5de;
+
+    /* 5分野カラー（エメラルド基調と調和しつつ視認性の高い配色） */
+    --cat-elec: #0284c7;      /* 電気・電子: スカイブルー */
+    --cat-elec-bg: #e0f2fe;
+    --cat-comm: #0d9488;      /* 通信: ティール */
+    --cat-comm-bg: #ccfbf1;
+    --cat-comp: #4f46e5;      /* コンピューター: インディゴ */
+    --cat-comp-bg: #e0e7ff;
+    --cat-net: #d97706;       /* インターネット: アンバー */
+    --cat-net-bg: #fef3c7;
+    --cat-ai: #e11d48;        /* AI: ローズ */
+    --cat-ai-bg: #ffe4e6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* ヘッダー・コントロールパネル（上部固定） */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--emerald-800), var(--emerald-700));
+    color: #fff;
+    padding: 10px 12px 8px;
+    box-shadow: 0 2px 8px rgba(6, 78, 59, 0.2);
+  }
+
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .event-counter {
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* 操作バー（年代ジャンプ・ズーム） */
+  .controls-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .jump-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .jump-group label {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    opacity: 0.9;
+  }
+
+  select#eraJump {
+    flex: 1;
+    background: #fff;
+    color: var(--emerald-900);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .zoom-btn {
+    background: var(--emerald-600);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zoom-btn:active {
+    background: var(--emerald-500);
+  }
+
+  .zoom-label {
+    font-size: 0.72rem;
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 5分野フィルタボタン（スマホ横スクロールなしで5列均等配置） */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .filter-btn {
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: 4px 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .filter-btn.active {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .filter-btn[data-cat="elec"].active { color: var(--cat-elec); border-color: var(--cat-elec); }
+  .filter-btn[data-cat="comm"].active { color: var(--cat-comm); border-color: var(--cat-comm); }
+  .filter-btn[data-cat="comp"].active { color: var(--cat-comp); border-color: var(--cat-comp); }
+  .filter-btn[data-cat="net"].active  { color: var(--cat-net);  border-color: var(--cat-net); }
+  .filter-btn[data-cat="ai"].active   { color: var(--cat-ai);   border-color: var(--cat-ai); }
+
+  /* 注記バナー */
+  .notice-bar {
+    background: var(--emerald-50);
+    border-bottom: 1px solid var(--emerald-200);
+    color: var(--emerald-900);
+    font-size: 0.7rem;
+    padding: 6px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .notice-icon {
+    flex-shrink: 0;
+    font-weight: bold;
+    color: var(--emerald-700);
+  }
+
+  /* カラム見出し（スティッキー） */
+  .columns-header {
+    position: sticky;
+    top: 103px; /* JSで動的に調整 */
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    background: var(--surface);
+    border-bottom: 2px solid var(--emerald-600);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  .axis-header-cell {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--emerald-800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--emerald-50);
+    border-right: 1px solid var(--border-color);
+  }
+
+  .lanes-header {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .lane-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 5px 1px;
+    border-right: 1px solid var(--border-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lane-title:last-child { border-right: none; }
+  .lane-title.hidden { opacity: 0.3; }
+  .lane-title[data-cat="elec"] { color: var(--cat-elec); background: var(--cat-elec-bg); }
+  .lane-title[data-cat="comm"] { color: var(--cat-comm); background: var(--cat-comm-bg); }
+  .lane-title[data-cat="comp"] { color: var(--cat-comp); background: var(--cat-comp-bg); }
+  .lane-title[data-cat="net"]  { color: var(--cat-net);  background: var(--cat-net-bg); }
+  .lane-title[data-cat="ai"]   { color: var(--cat-ai);   background: var(--cat-ai-bg); }
+
+  /* タイムライン本体コンテナ */
+  .timeline-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .timeline-canvas {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    width: 100%;
+  }
+
+  /* 左側：年代軸 */
+  .time-axis {
+    position: relative;
+    background: var(--emerald-50);
+    border-right: 1px solid var(--border-color);
+  }
+
+  .year-tick {
+    position: absolute;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--emerald-800);
+    text-align: center;
+    padding-right: 2px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .year-tick::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 4px;
+    height: 1px;
+    background: var(--emerald-600);
+  }
+
+  .era-badge {
+    position: absolute;
+    left: 2px;
+    font-size: 0.56rem;
+    background: var(--emerald-700);
+    color: #fff;
+    padding: 1px 3px;
+    border-radius: 3px;
+    transform: translateY(6px);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* 右側：5分野レーン領域 */
+  .lanes-area {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px);
+    background-size: 20% 100%;
+  }
+
+  .year-grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(16, 185, 129, 0.14);
+    pointer-events: none;
+  }
+
+  .year-grid-line.major {
+    background: rgba(5, 150, 105, 0.32);
+  }
+
+  /* 出来事ノード（カード） */
+  .event-node {
+    position: absolute;
+    transform: translateY(-50%);
+    padding: 3px 3px;
+    border-radius: 5px;
+    font-size: 0.64rem;
+    line-height: 1.22;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    border-left: 3px solid;
+    background: #fff;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, z-index 0s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    word-break: break-all;
+    z-index: 10;
+  }
+
+  .event-node:hover, .event-node:active {
+    transform: translateY(-50%) scale(1.04);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    z-index: 40;
+  }
+
+  .event-node.hidden-cat {
+    display: none;
+  }
+
+  .event-year-tag {
+    font-size: 0.55rem;
+    font-weight: 700;
+    opacity: 0.85;
+    display: block;
+    margin-bottom: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-title-text {
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 分野別ノード配色 */
+  .event-node[data-cat="elec"] {
+    border-left-color: var(--cat-elec);
+    background: #f4faff;
+    color: #0c4a6e;
+  }
+  .event-node[data-cat="comm"] {
+    border-left-color: var(--cat-comm);
+    background: #f2fcfb;
+    color: #134e4a;
+  }
+  .event-node[data-cat="comp"] {
+    border-left-color: var(--cat-comp);
+    background: #f5f7ff;
+    color: #1e1b4b;
+  }
+  .event-node[data-cat="net"] {
+    border-left-color: var(--cat-net);
+    background: #fffbeb;
+    color: #78350f;
+  }
+  .event-node[data-cat="ai"] {
+    border-left-color: var(--cat-ai);
+    background: #fff5f7;
+    color: #881337;
+  }
+
+  /* PC・タブレット等の広い画面での可読性向上 */
+  @media (min-width: 640px) {
+    .columns-header, .timeline-canvas {
+      grid-template-columns: 64px 1fr;
+    }
+    .year-tick { font-size: 0.78rem; }
+    .lane-title { font-size: 0.85rem; padding: 8px 4px; }
+    .event-node {
+      font-size: 0.78rem;
+      padding: 5px 7px;
+      border-left-width: 4px;
+    }
+    .event-year-tag { font-size: 0.68rem; }
+  }
+
+  /* 詳細モーダル */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 78, 59, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 200;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+    }
+  }
+
+  .modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    border-top: 6px solid var(--emerald-600);
+    animation: slideUp 0.2s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .modal-cat-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  .modal-year {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--emerald-800);
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .modal-desc {
+    font-size: 0.92rem;
+    color: #334155;
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .modal-same-year {
+    background: var(--emerald-50);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+  }
+
+  .modal-same-year-title {
+    font-weight: 700;
+    color: var(--emerald-800);
+    margin-bottom: 4px;
+  }
+
+  .modal-same-year ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .modal-same-year li {
+    padding: 2px 0;
+    color: var(--text-main);
+  }
+
+  .modal-close-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--emerald-700);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .modal-close-btn:active {
+    background: var(--emerald-800);
+  }
+
+  /* フッター */
+  footer {
+    background: var(--emerald-900);
+    color: var(--emerald-100);
+    padding: 18px 14px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  footer strong {
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+  <div class="title-row">
+    <h1>5分野統合 技術史タイムライン</h1>
+    <span class="event-counter" id="eventCounter">表示: 102件</span>
+  </div>
+
+  <div class="controls-bar">
+    <div class="jump-group">
+      <label for="eraJump">年代移動:</label>
+      <select id="eraJump">
+        <option value="">年代を選択...</option>
+        <option value="1600">1600年〜（黎明期）</option>
+        <option value="1800">1800年〜（産業・電磁気）</option>
+        <option value="1900">1900年〜（無線・電子管）</option>
+        <option value="1945">1945年〜（計算機・半導体）</option>
+        <option value="1970">1970年〜（マイコン・ネット前夜）</option>
+        <option value="1990">1990年〜（Web・モバイル普及）</option>
+        <option value="2000">2000年〜（ブロードバンド・スマホ）</option>
+        <option value="2010">2010年〜（深層学習・クラウド）</option>
+        <option value="2020">2020年〜（生成AI・5G/6G時代）</option>
+      </select>
+    </div>
+
+    <div class="zoom-group" aria-label="時間軸の拡大・縮小">
+      <button type="button" class="zoom-btn" id="zoomOut" title="時間軸を縮小">−</button>
+      <span class="zoom-label" id="zoomLabel">100%</span>
+      <button type="button" class="zoom-btn" id="zoomIn" title="時間軸を拡大">＋</button>
+    </div>
+  </div>
+
+  <div class="filter-grid" id="filterGrid">
+    <button type="button" class="filter-btn active" data-cat="elec">電気・電子</button>
+    <button type="button" class="filter-btn active" data-cat="comm">通信</button>
+    <button type="button" class="filter-btn active" data-cat="comp">計算機</button>
+    <button type="button" class="filter-btn active" data-cat="net">ネット</button>
+    <button type="button" class="filter-btn active" data-cat="ai">AI</button>
+  </div>
+</header>
+
+<div class="notice-bar">
+  <span class="notice-icon">ⓘ</span>
+  <span>本タイムラインは可視化のサンプルであり、歴史データの正確性や網羅性を保証するものではありません。古い時代は間隔を狭く、近現代は広く表示しています。</span>
+</div>
+
+<div class="columns-header" id="columnsHeader">
+  <div class="axis-header-cell">西暦</div>
+  <div class="lanes-header">
+    <div class="lane-title" data-cat="elec">電気・電子</div>
+    <div class="lane-title" data-cat="comm">通信</div>
+    <div class="lane-title" data-cat="comp">計算機</div>
+    <div class="lane-title" data-cat="net">ネット</div>
+    <div class="lane-title" data-cat="ai">AI</div>
+  </div>
+</div>
+
+<main class="timeline-wrapper">
+  <div class="timeline-canvas" id="timelineCanvas">
+    <div class="time-axis" id="timeAxis"></div>
+    <div class="lanes-area" id="lanesArea"></div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>【ご利用上の注記】</strong></p>
+  <p>本コンテンツは技術史の俯瞰を目的としたインタラクティブ可視化のサンプルです。掲載されている年号・名称・解説は代表的な解釈に基づくものであり、学術的な正確性や網羅性を保証するものではありません。</p>
+</footer>
+
+<!-- 詳細モーダル -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-meta">
+      <span class="modal-cat-badge" id="modalCatBadge">分野</span>
+      <span class="modal-year" id="modalYear">0000年</span>
+    </div>
+    <h2 class="modal-title" id="modalTitle">タイトル</h2>
+    <p class="modal-desc" id="modalDesc">詳細説明</p>
+    <div class="modal-same-year" id="modalSameYear" style="display:none;">
+      <div class="modal-same-year-title">同じ年の他分野の出来事</div>
+      <ul id="modalSameYearList"></ul>
+    </div>
+    <button type="button" class="modal-close-btn" id="modalCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<script>
+// 5分野定義
+const CATEGORIES = {
+  elec: { name: "電気・電子", color: "#0284c7", index: 0 },
+  comm: { name: "通信",       color: "#0d9488", index: 1 },
+  comp: { name: "コンピューター", color: "#4f46e5", index: 2 },
+  net:  { name: "インターネット", color: "#d97706", index: 3 },
+  ai:   { name: "AI",         color: "#e11d48", index: 4 }
+};
+
+// 代表的な出来事データ（計102件・2000年以降を充実）
+const EVENTS = [
+  // 〜1799年
+  { year: 1600, cat: "elec", title: "『磁石論』刊行", desc: "ウィリアム・ギルバートが磁気と静電気を体系的に研究し、「エレクトリクス（電気）」の語源を作りました。" },
+  { year: 1642, cat: "comp", title: "パスカルの計算機", desc: "ブレーズ・パスカルが歯車式の機械式加算器「パスカリーヌ」を考案しました。" },
+  { year: 1752, cat: "elec", title: "凧の実験と避雷針", desc: "ベンジャミン・フランクリンが雷が電気現象であることを実証し、避雷針を発明しました。" },
+  { year: 1791, cat: "comm", title: "腕木通信機の発明", desc: "クロード・シャップが塔の上の腕木の角度で文字を遠距離伝達する光学式電信システムを実用化しました。" },
+
+  // 1800〜1899年
+  { year: 1800, cat: "elec", title: "ボルタ電池の発明", desc: "アレッサンドロ・ボルタが世界初の化学電池を発明し、安定した連続電流の供給が可能になりました。" },
+  { year: 1820, cat: "elec", title: "電流の磁気作用発見", desc: "ハンス・クリスティアン・エルステッドが電流が磁針を動かすことを発見し、電磁気学の扉を開きました。" },
+  { year: 1831, cat: "elec", title: "電磁誘導の法則発見", desc: "マイケル・ファラデーが磁場の変化から電流が生じる電磁誘導を発見し、発電機・変圧器の基礎を築きました。" },
+  { year: 1837, cat: "comm", title: "有線電信とモールス符号", desc: "サミュエル・モールスらが実用的な電気電信機とモールス符号を開発し、長距離通信が革新されました。" },
+  { year: 1837, cat: "comp", title: "解析機関の構想", desc: "チャールズ・バベッジがパンチカード制御・記憶装置・演算装置を備えた汎用計算機「解析機関」を設計しました。" },
+  { year: 1843, cat: "comp", title: "世界初のプログラム記述", desc: "エイダ・ラブレスが解析機関向けにベルヌーイ数を計算するアルゴリズムを記述し、世界初のプログラマーと称されます。" },
+  { year: 1854, cat: "comp", title: "ブール代数の発表", desc: "ジョージ・ブールが論理を記号と代数で扱う「ブール代数」を体系化し、後のデジタル論理回路の基盤となりました。" },
+  { year: 1864, cat: "elec", title: "マクスウェルの方程式", desc: "ジェームズ・クラーク・マクスウェルが電磁気学の基礎方程式を完成させ、電磁波の存在を予言しました。" },
+  { year: 1876, cat: "comm", title: "電話機の特許取得", desc: "グラハム・ベルが音声を電気信号に変えて伝送する電話機の特許を取得し、音声通信の時代が始まりました。" },
+  { year: 1879, cat: "elec", title: "実用白熱電球の改良", desc: "トーマス・エジソンが長寿命の炭素フィラメント白熱電球と電力供給網を実用化し、電化社会を推進しました。" },
+  { year: 1888, cat: "comm", title: "電磁波の実験的実証", desc: "ハインリヒ・ヘルツが火花放電を用いて電磁波の発生と受信を実証し、無線通信の理論的裏付けを与えました。" },
+  { year: 1890, cat: "comp", title: "パンチカード集計機", desc: "ハーマン・ホレリスが米国国勢調査向けに電気式パンチカード集計機を開発し、後のIBMの源流となりました。" },
+  { year: 1895, cat: "comm", title: "無線電信の成功", desc: "グリエルモ・マルコーニが電磁波を用いた無線電信実験に成功し、1901年には大西洋横断無線通信を達成しました。" },
+  { year: 1897, cat: "elec", title: "電子の発見", desc: "J.J.トムソンが陰極線の研究から電子を発見し、電子工学（エレクトロニクス）の幕開けとなりました。" },
+
+  // 1900〜1949年
+  { year: 1904, cat: "elec", title: "二極真空管の発明", desc: "ジョン・フレミングが整流作用を持つ二極真空管を発明し、無線検波の感度が飛躍的に向上しました。" },
+  { year: 1906, cat: "elec", title: "三極真空管の発明", desc: "リー・ド・フォレストが信号増幅が可能な三極真空管を発明し、ラジオ放送や初期コンピューターを可能にしました。" },
+  { year: 1920, cat: "comm", title: "商業ラジオ放送開始", desc: "米国KDKA局が世界初の定期商業ラジオ放送を開始し、マスメディアとしての無線通信が普及しました。" },
+  { year: 1926, cat: "comm", title: "ブラウン管テレビ実験", desc: "高柳健次郎がイの字をブラウン管に映し出す電子式テレビの実験に成功しました。" },
+  { year: 1936, cat: "comp", title: "チューリングマシン概念", desc: "アラン・チューリングが計算可能性を定式化する仮想機械「チューリングマシン」の論文を発表しました。" },
+  { year: 1941, cat: "comp", title: "Zuse Z3の完成", desc: "コンラート・ツーゼが世界初のプログラム制御可能な完全自動デジタル計算機「Z3」を完成させました。" },
+  { year: 1943, cat: "ai",   title: "形式ニューロンモデル", desc: "マカロックとピッツが神経細胞の働きを論理回路として数理モデル化し、ニューラルネットワークの原点となりました。" },
+  { year: 1946, cat: "comp", title: "ENIACの公開", desc: "約1万7千本の真空管を用いた汎用電子計算機ENIACが公開され、高速な弾道計算などを実現しました。" },
+  { year: 1947, cat: "elec", title: "トランジスタの発明", desc: "ベル研究所のバーディーン、ブラッテン、ショックレーが点接触型トランジスタを発明し、真空管からの世代交代が始まりました。" },
+  { year: 1948, cat: "comm", title: "情報理論の確立", desc: "クロード・シャノンが「通信の数学的理論」を発表し、情報量（ビット）と通信路容量の概念を確立しました。" },
+
+  // 1950〜1969年
+  { year: 1950, cat: "ai",   title: "チューリングテスト提案", desc: "アラン・チューリングが「機械は思考できるか」を問う論文で、知能を判定するチューリングテストを提案しました。" },
+  { year: 1951, cat: "comp", title: "商用コンピュータUNIVAC I", desc: "米国初の商用電子計算機UNIVAC Iが納入され、企業や政府機関でのデータ処理利用が広がりました。" },
+  { year: 1956, cat: "ai",   title: "ダートマス会議（AI命名）", desc: "ジョン・マッカーシーらが開催した会議で「人工知能（Artificial Intelligence）」という用語が初めて使われました。" },
+  { year: 1957, cat: "comp", title: "FORTRANの登場", desc: "IBMが科学技術計算向けの高水準プログラミング言語FORTRANを公開し、ソフトウェア開発効率が向上しました。" },
+  { year: 1958, cat: "elec", title: "集積回路（IC）の発明", desc: "ジャック・キルビーとロバート・ノイスがそれぞれ半導体基板上に複数の素子をまとめる集積回路を発明しました。" },
+  { year: 1958, cat: "ai",   title: "パーセプトロンの発表", desc: "フランク・ローゼンブラットが視覚パターンを学習・認識する初期のニューラルネット「パーセプトロン」を発表しました。" },
+  { year: 1962, cat: "comm", title: "通信衛星テルスター1号", desc: "世界初の能動型通信衛星テルスター1号が打ち上げられ、大西洋横断の衛星テレビ中継に成功しました。" },
+  { year: 1964, cat: "comp", title: "IBM System/360発表", desc: "ソフトウェア互換性を持つ汎用メインフレームシリーズが登場し、ビジネスコンピューティングの標準となりました。" },
+  { year: 1965, cat: "elec", title: "ムーアの法則の提唱", desc: "ゴードン・ムーアが「集積回路のトランジスタ数は約18〜24ヶ月ごとに倍増する」という経験則を提唱しました。" },
+  { year: 1966, cat: "ai",   title: "対話プログラムELIZA", desc: "ジョセフ・ワイゼンバウムが自然言語で心理療法士のように応答する初期のチャットボットELIZAを開発しました。" },
+  { year: 1969, cat: "net",  title: "ARPANETの運用開始", desc: "米国防総省の資金によりパケット通信網ARPANETが4大学間で接続され、インターネットの直接の起源となりました。" },
+  { year: 1969, cat: "comp", title: "UNIXの開発開始", desc: "ケン・トンプソンとデニス・リッチーらがシンプルで移植性の高いOS「UNIX」の開発をベル研究所で開始しました。" },
+
+  // 1970〜1989年
+  { year: 1970, cat: "comm", title: "低損失光ファイバ開発", desc: "コーニング社が実用レベルの低損失光ファイバを開発し、後の超高速・大容量光通信の基盤となりました。" },
+  { year: 1971, cat: "elec", title: "世界初のマイクロプロセッサ", desc: "インテルが4ビットCPU「Intel 4004」を発売し、電卓や小型コンピューターへの道を開きました。" },
+  { year: 1971, cat: "net",  title: "電子メールの発明", desc: "レイ・トムリンソンがネットワーク越しにメッセージを送る電子メールシステムを開発し、「@」記号を導入しました。" },
+  { year: 1973, cat: "comm", title: "携帯電話の試作通話", desc: "モトローラのマーティン・クーパーが世界初の携帯型無線電話機で街頭からの通話実験に成功しました。" },
+  { year: 1973, cat: "net",  title: "イーサネットの考案", desc: "ロバート・メトカーフらがローカルエリアネットワーク（LAN）の標準技術となるイーサネットを考案しました。" },
+  { year: 1974, cat: "net",  title: "TCP/IPプロトコルの論文", desc: "ヴィント・サーフとボブ・カーンが異種ネットワークを相互接続するTCP/IPの基本概念を発表しました。" },
+  { year: 1977, cat: "comp", title: "個人向けPCの普及開始", desc: "Apple II、TRS-80、Commodore PETが相次いで発売され、パーソナルコンピューター市場が立ち上がりました。" },
+  { year: 1979, cat: "comm", title: "第1世代（1G）移動通信", desc: "日本電信電話公社（現NTT）が東京23区で世界初の自動車電話・第1世代アナログ携帯電話サービスを開始しました。" },
+  { year: 1981, cat: "comp", title: "IBM PCの発売", desc: "オープンアーキテクチャを採用したIBM PCが発売され、MS-DOSとともにPC業界のデファクトスタンダードとなりました。" },
+  { year: 1982, cat: "ai",   title: "ホップフィールド・ネットワーク", desc: "ジョン・ホップフィールドが連想記憶を持つ再帰型ニューラルネットワークを発表し、第2次AI研究の再燃に寄与しました。" },
+  { year: 1983, cat: "net",  title: "ARPANETのTCP/IP移行", desc: "ARPANETの標準プロトコルがTCP/IPへ完全移行し、現代的な意味でのインターネットが誕生しました。" },
+  { year: 1984, cat: "comp", title: "初代Macintosh発売", desc: "マウスとグラフィカルユーザーインターフェース（GUI）を本格搭載したApple Macintoshが発売されました。" },
+  { year: 1986, cat: "ai",   title: "誤差逆伝播法の普及", desc: "ラメルハート、ヒントンらが多層ニューラルネットワークを学習させる誤差逆伝播法（バックプロパゲーション）を広めました。" },
+  { year: 1989, cat: "net",  title: "World Wide Webの考案", desc: "CERNのティム・バーナーズ＝リーがHTML・HTTP・URLを組み合わせた情報共有システムWWWを考案しました。" },
+
+  // 1990〜1999年
+  { year: 1991, cat: "comp", title: "Linuxカーネル公開", desc: "リーナス・トーバルズがオープンソースのOSカーネルLinuxを公開し、サーバーやクラウドの基盤となりました。" },
+  { year: 1991, cat: "net",  title: "世界初のWebサイト公開", desc: "CERNにて世界初のWebサーバーとWebページが一般公開され、インターネットの商用・一般利用が加速しました。" },
+  { year: 1991, cat: "comm", title: "2G（デジタル携帯）開始", desc: "GSMなどの第2世代デジタル移動通信が開始され、音声品質の向上とともにSMS（ショートメッセージ）が普及しました。" },
+  { year: 1993, cat: "elec", title: "高輝度青色LEDの発明", desc: "中村修二らが窒化ガリウムを用いた高輝度青色LEDを実用化し、白色LED照明や液晶バックライトが可能になりました。" },
+  { year: 1993, cat: "net",  title: "WebブラウザMosaic登場", desc: "画像とテキストを同一画面に表示できるブラウザNCSA Mosaicが公開され、Webの爆発的普及の引き金となりました。" },
+  { year: 1995, cat: "comp", title: "Windows 95発売", desc: "スタートメニューやプラグアンドプレイを備えたWindows 95が世界中で大ヒットし、家庭へのPC普及を決定づけました。" },
+  { year: 1997, cat: "ai",   title: "Deep Blueがチェス王者に勝利", desc: "IBMのスーパーコンピューターDeep Blueがチェス世界王者ガルリ・カスパロフを破り、計算機探索の力を示しました。" },
+  { year: 1997, cat: "comm", title: "Wi-Fi（IEEE 802.11）制定", desc: "無線LANの国際標準規格IEEE 802.11が制定され、家庭やオフィスでのケーブルレスなネット接続が広まりました。" },
+  { year: 1998, cat: "net",  title: "Google検索の設立", desc: "ラリー・ペイジとセルゲイ・ブリンがPageRankアルゴリズムに基づく検索エンジンGoogleを設立しました。" },
+  { year: 1999, cat: "elec", title: "世界初のGPU（GeForce 256）", desc: "NVIDIAがグラフィックス演算を統合処理する「GPU」を発売し、後のAI並列計算の基盤へと発展しました。" },
+  { year: 1999, cat: "comm", title: "iモード開始（携帯ネット）", desc: "NTTドコモが携帯電話からWeb閲覧やメールができる「iモード」を開始し、モバイルインターネットの先駆けとなりました。" },
+
+  // 2000〜2009年（2000年以降を充実）
+  { year: 2000, cat: "net",  title: "ブロードバンド（ADSL/光）普及", desc: "常時接続・定額制のADSLやFTTH（光回線）が急速に普及し、リッチコンテンツの配信が現実的になりました。" },
+  { year: 2001, cat: "comm", title: "第3世代（3G）移動通信開始", desc: "NTTドコモが世界初の3G（W-CDMA）商用サービスを開始し、高速データ通信と国際ローミングが進展しました。" },
+  { year: 2001, cat: "net",  title: "Wikipediaの開設", desc: "世界中のユーザーが共同で編集するオンライン百科事典Wikipediaが開設され、集合知プラットフォームの象徴となりました。" },
+  { year: 2003, cat: "elec", title: "CMOSイメージセンサ躍進", desc: "低消費電力・小型のCMOSイメージセンサの画質が飛躍的に向上し、カメラ付き携帯電話やデジタル一眼の主流となりました。" },
+  { year: 2004, cat: "net",  title: "SNSの台頭（Facebook等）", desc: "FacebookやmixiなどのSNSが急速に拡大し、双方向の情報発信「Web 2.0」時代が本格化しました。" },
+  { year: 2005, cat: "net",  title: "YouTubeのサービス開始", desc: "動画共有プラットフォームYouTubeが開始され、個人による動画配信とストリーミング文化が一気に広がりました。" },
+  { year: 2006, cat: "comp", title: "AWS（クラウド基盤）開始", desc: "AmazonがEC2やS3などのクラウドインフラサービスを開始し、自社サーバーを持たずにシステムを構築する時代が始まりました。" },
+  { year: 2006, cat: "ai",   title: "ディープラーニングの萌芽", desc: "ジェフリー・ヒントンらが深い層を持つニューラルネットワークの事前学習手法（DBN）を発表し、第3次AIブームの端緒となりました。" },
+  { year: 2007, cat: "comp", title: "初代iPhoneの発売", desc: "静電容量式マルチタッチ画面とフルブラウザを備えたiPhoneが登場し、スマートフォンの標準形を確立しました。" },
+  { year: 2007, cat: "elec", title: "FinFET（3次元トランジスタ）実用化準備", desc: "微細化の限界を突破するため立体構造ゲートを持つFinFET技術の研究開発が加速し、2011年に商用CPUへ導入されました。" },
+  { year: 2008, cat: "comp", title: "Android OSとアプリ経済圏", desc: "Google主導のAndroid搭載スマホが発売され、App Store・Google Playを通じたモバイルアプリエコシステムが爆発的に成長しました。" },
+  { year: 2009, cat: "net",  title: "ビットコインとブロックチェーン", desc: "サトシ・ナカモトの論文に基づきビットコインが稼働開始し、中央管理者を置かない分散台帳技術が誕生しました。" },
+  { year: 2009, cat: "ai",   title: "大規模画像データセットImageNet", desc: "フェイフェイ・リーらが1,400万枚以上のラベル付き画像データセットImageNetを公開し、画像認識AIの飛躍を促しました。" },
+
+  // 2010〜2019年
+  { year: 2010, cat: "comm", title: "第4世代（4G / LTE）開始", desc: "高速・大容量な4G LTEサービスが世界各地で開始され、スマートフォンでのHD動画視聴やSNSの常時利用が定着しました。" },
+  { year: 2011, cat: "ai",   title: "IBM Watsonがクイズ王に勝利", desc: "自然言語処理と知識ベースを備えたIBM Watsonが人気クイズ番組『Jeopardy!』で人間の歴代王者に勝利しました。" },
+  { year: 2011, cat: "ai",   title: "音声アシスタントSiri搭載", desc: "iPhone 4Sに音声対話アシスタントSiriが標準搭載され、日常的にAIへ話しかける体験が一般化しました。" },
+  { year: 2012, cat: "ai",   title: "AlexNetによる画像認識革命", desc: "GPUを活用した深層畳み込みニューラルネットAlexNetがImageNet競技会で圧倒的優勝を果たし、深層学習ブームが本格化しました。" },
+  { year: 2013, cat: "net",  title: "HTTP/2の標準化推進とTLS普及", desc: "Web通信の高速化プロトコルHTTP/2の開発と常時SSL/TLS暗号化が進み、安全で高速なWeb体験が標準となりました。" },
+  { year: 2014, cat: "ai",   title: "GAN（敵対的生成ネットワーク）", desc: "イアン・グッドフェローが2つのネットワークを競わせてリアルな画像を生成するGANを発表しました。" },
+  { year: 2015, cat: "comp", title: "コンテナ技術とKubernetes普及", desc: "DockerとKubernetesがクラウドネイティブ開発の標準となり、大規模分散システムの自動運用が加速しました。" },
+  { year: 2016, cat: "ai",   title: "AlphaGoが囲碁トップ棋士に勝利", desc: "DeepMindのAlphaGoが深層学習と強化学習を組み合わせ、人間のプロ棋士イ・セドルに4勝1敗で勝利しました。" },
+  { year: 2016, cat: "elec", title: "3D NANDフラッシュメモリ普及", desc: "メモリセルを垂直方向に積層する3D NAND技術が量産化され、SSDの大容量化・低価格化が一気に進みました。" },
+  { year: 2017, cat: "ai",   title: "Transformerアーキテクチャ発表", desc: "Googleの研究チームが自己注意機構（Self-Attention）に基づく「Transformer」を発表し、後の大規模言語モデルの基礎となりました。" },
+  { year: 2018, cat: "ai",   title: "BERT登場と自然言語処理の躍進", desc: "双方向Transformerを用いたBERTが多様な言語理解ベンチマークを塗り替え、検索エンジン等にも導入されました。" },
+  { year: 2019, cat: "comm", title: "第5世代（5G）商用サービス開始", desc: "超高速・超低遅延・多数同時接続を特徴とする5G商用サービスが韓国・米国・日本などで順次開始されました。" },
+  { year: 2019, cat: "comp", title: "量子超越性の実証発表", desc: "Googleが53量子ビットプロセッサ「Sycamore」を用い、スパコンで膨大な時間がかかる計算を約200秒で完了したと発表しました。" },
+  { year: 2019, cat: "elec", title: "EUVリソグラフィによる量産開始", desc: "極端紫外線（EUV）露光装置を用いた7nm/5nm世代の最先端半導体量産が始まり、微細化限界への挑戦が続きました。" },
+
+  // 2020〜2026年
+  { year: 2020, cat: "ai",   title: "GPT-3とスケーリング則", desc: "1,750億パラメータを持つGPT-3が登場し、モデル規模とデータ量の拡大で汎用的な言語能力が向上するスケーリング則が注目されました。" },
+  { year: 2020, cat: "comp", title: "Apple Silicon（M1）登場", desc: "PC向けにもARMベースの独自SoCが本格導入され、高い電力効率と性能の両立が注目を集めました。" },
+  { year: 2021, cat: "ai",   title: "AlphaFold 2によるタンパク質構造予測", desc: "DeepMindのAlphaFold 2がアミノ酸配列からタンパク質の立体構造を高精度に予測し、生命科学に革命をもたらしました。" },
+  { year: 2022, cat: "ai",   title: "画像生成AI（Stable Diffusion等）公開", desc: "拡散モデル（Diffusion Model）に基づくテキストからの高品質な画像生成AIが相次いで公開され、クリエイティブ分野に衝撃を与えました。" },
+  { year: 2022, cat: "ai",   title: "ChatGPT公開と生成AIブーム", desc: "OpenAIが対話型AI「ChatGPT」を公開。公開後わずか2ヶ月で月間アクティブユーザー1億人を突破し、社会全体へ生成AIが浸透しました。" },
+  { year: 2023, cat: "ai",   title: "マルチモーダルLLM（GPT-4 / Gemini）", desc: "テキストだけでなく画像・音声・動画を統合的に理解・生成するマルチモーダル大規模言語モデルが実用化されました。" },
+  { year: 2023, cat: "elec", title: "チップレット技術と先端パッケージング", desc: "複数の半導体ダイを高密度に統合する3Dパッケージングやチップレット設計が、AIアクセラレータの性能向上を牽引しました。" },
+  { year: 2024, cat: "comm", title: "低軌道衛星ブロードバンドの普及", desc: "Starlinkなどの低軌道衛星コンステレーションによる高速通信が海上・山間部・航空機やスマホ直接通信へと拡大しました。" },
+  { year: 2024, cat: "ai",   title: "動画生成AIと推論特化モデルの台頭", desc: "物理法則を意識した長尺動画生成AIや、回答前に思考プロセス（連鎖的思考）を深める推論強化型AIモデルが登場しました。" },
+  { year: 2025, cat: "ai",   title: "自律型AIエージェントの実用化", desc: "ソフトウェア開発・調査・業務ツール操作を自律的に計画・実行するAIエージェントが企業業務や個人利用に定着しました。" },
+  { year: 2025, cat: "comp", title: "誤り耐性量子計算へのマイルストーン", desc: "論理量子ビットのエラー訂正技術が大きく前進し、実用的な量子コンピューティングに向けたロードマップが加速しました。" },
+  { year: 2026, cat: "comm", title: "6G標準化とAI統合ネットワーク", desc: "2030年頃の実用化に向けた6Gの国際標準化作業が本格化し、通信網自体にAIを統合するAI-RAN等の実装が進んでいます。" }
+];
+
+// 状態管理
+let zoomScale = 1.0;
+const activeCats = new Set(["elec", "comm", "comp", "net", "ai"]);
+
+// 区分線形スケール関数（昔は狭く、近現代は広くする）
+// 各区間の「1年あたりの基本ピクセル数（zoom=1.0時）」
+const ERA_SEGMENTS = [
+  { start: 1600, end: 1800, pxPerYear: 1.1 },   // 200年 -> 220px
+  { start: 1800, end: 1900, pxPerYear: 4.5 },   // 100年 -> 450px
+  { start: 1900, end: 1950, pxPerYear: 10.0 },  // 50年  -> 500px
+  { start: 1950, end: 1980, pxPerYear: 18.0 },  // 30年  -> 540px
+  { start: 1980, end: 2000, pxPerYear: 28.0 },  // 20年  -> 560px
+  { start: 2000, end: 2015, pxPerYear: 48.0 },  // 15年  -> 720px
+  { start: 2015, end: 2027, pxPerYear: 72.0 }   // 12年  -> 864px
+];
+
+const TOP_PADDING = 36;
+const BOTTOM_PADDING = 60;
+
+function yearToY(year) {
+  let y = TOP_PADDING;
+  for (const seg of ERA_SEGMENTS) {
+    if (year <= seg.start) break;
+    const span = Math.min(year, seg.end) - seg.start;
+    y += span * seg.pxPerYear * zoomScale;
+  }
+  return y;
+}
+
+function getTotalHeight() {
+  return yearToY(2027) + BOTTOM_PADDING;
+}
+
+// スティッキーヘッダー位置調整
+function updateStickyOffset() {
+  const header = document.getElementById("mainHeader");
+  const colsHeader = document.getElementById("columnsHeader");
+  if (header && colsHeader) {
+    colsHeader.style.top = header.offsetHeight + "px";
+  }
+}
+
+// タイムライン描画
+function renderTimeline() {
+  const canvas = document.getElementById("timelineCanvas");
+  const timeAxis = document.getElementById("timeAxis");
+  const lanesArea = document.getElementById("lanesArea");
+
+  const totalHeight = getTotalHeight();
+  canvas.style.height = totalHeight + "px";
+
+  timeAxis.innerHTML = "";
+  lanesArea.innerHTML = "";
+
+  // 目盛り線の描画（時代に応じた間隔）
+  const ticks = [];
+  for (let y = 1600; y < 1800; y += 50) ticks.push({ year: y, major: y % 100 === 0 });
+  for (let y = 1800; y < 1900; y += 20) ticks.push({ year: y, major: y % 50 === 0 });
+  for (let y = 1900; y < 1950; y += 10) ticks.push({ year: y, major: y % 20 === 0 });
+  for (let y = 1950; y < 1980; y += 5)  ticks.push({ year: y, major: y % 10 === 0 });
+  for (let y = 1980; y < 2000; y += 2)  ticks.push({ year: y, major: y % 5 === 0 });
+  for (let y = 2000; y <= 2026; y += 1) ticks.push({ year: y, major: y % 5 === 0 });
+
+  ticks.forEach(t => {
+    const topPx = yearToY(t.year);
+
+    const tickEl = document.createElement("div");
+    tickEl.className = "year-tick";
+    tickEl.style.top = topPx + "px";
+    tickEl.textContent = t.year;
+    timeAxis.appendChild(tickEl);
+
+    const lineEl = document.createElement("div");
+    lineEl.className = "year-grid-line" + (t.major ? " major" : "");
+    lineEl.style.top = topPx + "px";
+    lanesArea.appendChild(lineEl);
+  });
+
+  // 出来事ノードの配置
+  // 同じ年・同じ分野に複数イベントがある場合は左右に分割し、
+  // 同じ年の出来事は必ず同じY座標（高さ）に配置する
+  const cellGroups = {};
+  EVENTS.forEach((ev, idx) => {
+    const key = `${ev.year}_${ev.cat}`;
+    if (!cellGroups[key]) cellGroups[key] = [];
+    cellGroups[key].push({ ...ev, id: idx });
+  });
+
+  let visibleCount = 0;
+
+  Object.values(cellGroups).forEach(group => {
+    const count = group.length;
+    group.forEach((ev, subIdx) => {
+      const catInfo = CATEGORIES[ev.cat];
+      const topPx = yearToY(ev.year); // 同じ年は完全に同じ高さ
+
+      const laneWidthPct = 20; // 5分野 = 各20%
+      const subWidthPct = laneWidthPct / count;
+      const leftPct = catInfo.index * laneWidthPct + subIdx * subWidthPct;
+
+      const node = document.createElement("div");
+      node.className = "event-node";
+      node.dataset.cat = ev.cat;
+      node.dataset.year = ev.year;
+      if (!activeCats.has(ev.cat)) {
+        node.classList.add("hidden-cat");
+      } else {
+        visibleCount++;
+      }
+
+      node.style.top = topPx + "px";
+      node.style.left = `calc(${leftPct}% + 2px)`;
+      node.style.width = `calc(${subWidthPct}% - 4px)`;
+
+      node.innerHTML = `
+        <span class="event-year-tag">${ev.year}</span>
+        <span class="event-title-text">${ev.title}</span>
+      `;
+
+      node.addEventListener("click", () => openModal(ev));
+      lanesArea.appendChild(node);
+    });
+  });
+
+  document.getElementById("eventCounter").textContent = `表示: ${visibleCount}件`;
+}
+
+// 詳細モーダル表示
+function openModal(ev) {
+  const catInfo = CATEGORIES[ev.cat];
+  const modalCard = document.getElementById("modalCard");
+  const badge = document.getElementById("modalCatBadge");
+
+  modalCard.style.borderTopColor = catInfo.color;
+  badge.style.backgroundColor = catInfo.color;
+  badge.textContent = catInfo.name;
+
+  document.getElementById("modalYear").textContent = `${ev.year}年`;
+  document.getElementById("modalTitle").textContent = ev.title;
+  document.getElementById("modalDesc").textContent = ev.desc;
+
+  // 同年の他出来事をリストアップ
+  const sameYearEvents = EVENTS.filter(item => item.year === ev.year && item.title !== ev.title);
+  const sameYearBox = document.getElementById("modalSameYear");
+  const sameYearList = document.getElementById("modalSameYearList");
+
+  if (sameYearEvents.length > 0) {
+    sameYearList.innerHTML = sameYearEvents.map(item => {
+      const c = CATEGORIES[item.cat];
+      return `<li><strong style="color:${c.color}">[${c.name}]</strong> ${item.title}</li>`;
+    }).join("");
+    sameYearBox.style.display = "block";
+  } else {
+    sameYearBox.style.display = "none";
+  }
+
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+
+// イベントリスナー設定
+document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+// 分野フィルタ切り替え
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.cat;
+    if (activeCats.has(cat)) {
+      if (activeCats.size === 1) return; // 最低1分野は残す
+      activeCats.delete(cat);
+      btn.classList.remove("active");
+    } else {
+      activeCats.add(cat);
+      btn.classList.add("active");
+    }
+
+    // 列見出しの強調切り替え
+    document.querySelectorAll(".lane-title").forEach(title => {
+      title.classList.toggle("hidden", !activeCats.has(title.dataset.cat));
+    });
+
+    // ノードの表示切り替え
+    let visibleCount = 0;
+    document.querySelectorAll(".event-node").forEach(node => {
+      const show = activeCats.has(node.dataset.cat);
+      node.classList.toggle("hidden-cat", !show);
+      if (show) visibleCount++;
+    });
+    document.getElementById("eventCounter").textContent = `表示: ${visibleCount}件`;
+  });
+});
+
+// 時間軸ズーム
+function setZoom(newScale) {
+  zoomScale = Math.max(0.6, Math.min(2.4, Math.round(newScale * 10) / 10));
+  document.getElementById("zoomLabel").textContent = Math.round(zoomScale * 100) + "%";
+  renderTimeline();
+}
+
+document.getElementById("zoomIn").addEventListener("click", () => setZoom(zoomScale + 0.2));
+document.getElementById("zoomOut").addEventListener("click", () => setZoom(zoomScale - 0.2));
+
+// 指定年代へのスムーズスクロール移動
+document.getElementById("eraJump").addEventListener("change", (e) => {
+  const targetYear = parseInt(e.target.value, 10);
+  if (!targetYear) return;
+
+  const headerH = document.getElementById("mainHeader").offsetHeight;
+  const colsH = document.getElementById("columnsHeader").offsetHeight;
+  const canvasTop = document.getElementById("timelineCanvas").getBoundingClientRect().top + window.scrollY;
+  const targetY = canvasTop + yearToY(targetYear) - headerH - colsH - 16;
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: "smooth"
+  });
+});
+
+window.addEventListener("resize", updateStickyOffset);
+
+// 初期描画
+updateStickyOffset();
+renderTimeline();
+</script>
+</body>
+</html>
