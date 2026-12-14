@@ -1,0 +1,111 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>デジタル技術の進化タイムライン</title><style>
+*{box-sizing:border-box} :root{--c-electro:#a66d13;--c-comm:#1679a5;--c-computer:#7854ad;--c-internet:#087e80;--c-ai:#bd4d57;color:#203e36;font-family:system-ui,-apple-system,sans-serif}body{margin:0;background:#eff6f3}main{max-width:960px;margin:auto;padding:10px;display:flex;flex-direction:column;height:100vh;height:100dvh;gap:8px}header{padding:12px 14px;background:#174c3e;color:white;border-radius:12px}header small{font-size:10px;letter-spacing:.12em;color:#b1e1ce}h1{font-size:clamp(17px,4.6vw,25px);margin:4px 0}header p{font-size:11px;margin:0;color:#d3e9e1}.controls{background:white;border:1px solid #d6e5df;border-radius:12px;padding:9px;display:grid;gap:8px}.filters{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:11px;display:flex;gap:3px;align-items:center;border:1px solid #d5e3dc;border-radius:6px;padding:5px 6px;min-height:32px;font-weight:600}.chip input{margin:0;accent-color:currentColor}.tools{display:flex;gap:8px;align-items:center;font-size:12px}.tools label{white-space:nowrap;display:flex;align-items:center;gap:4px;flex:1;min-width:0}.tools input{width:100%;min-width:40px;accent-color:#187a5c}select,button{font:inherit}select{max-width:120px;padding:7px 4px;border:1px solid #cbded5;border-radius:6px;background:white;color:#203e36} .timeline{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:white;border:1px solid #d6e5df;border-radius:12px;position:relative;scrollbar-width:thin}.columns{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:40px repeat(var(--n),minmax(0,1fr));background:#fff;border-bottom:1px solid #cbded5;min-height:36px;align-items:stretch}.columns span{display:grid;place-items:center;text-align:center;font-size:clamp(9px,2.6vw,13px);font-weight:700;border-left:1px solid #e5eeea;padding:4px 1px}.chart{position:relative;display:grid;grid-template-columns:40px repeat(var(--n),minmax(0,1fr));}.lane{position:relative;border-left:1px solid #e5eeea;background:color-mix(in srgb,var(--lane) 5%,white)}.lane:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--lane);opacity:.25}.tick{position:absolute;left:0;right:0;border-top:1px dashed #c6d7ce;pointer-events:none;z-index:1}.tick span{display:block;width:39px;font-size:10px;color:#536b60;padding:2px 1px;font-variant-numeric:tabular-nums}.event{position:absolute;left:2px;right:2px;z-index:2;border:1px solid var(--lane);border-radius:5px;background:white;color:#203e36;text-align:center;padding:3px 1px;font-size:clamp(9px,2.5vw,13px);line-height:1.2;height:44px;overflow:hidden;overflow-wrap:anywhere;cursor:pointer;box-shadow:0 1px 3px #0001}.event::before{content:"";position:absolute;left:0;top:50%;width:3px;height:2px;background:var(--lane)}.event small{display:block;color:var(--lane);font-size:10px;font-weight:700}.event:focus-visible{outline:3px solid #173d30}.event b{font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.marker{position:absolute;left:50%;width:7px;height:7px;border-radius:50%;background:var(--lane);transform:translate(-50%,-50%);z-index:2}.connector{position:absolute;left:50%;border-left:1px solid var(--lane);z-index:1}.foot{font-size:10px;color:#5d756a;text-align:center}dialog{width:min(90vw,420px);border:1px solid #bcd6ca;border-radius:16px;padding:20px;color:#203e36;box-shadow:0 12px 40px #0003}dialog::backdrop{background:#102d2580}dialog h2{font-size:20px;margin:10px 0}dialog p{line-height:1.7;font-size:14px}dialog button{display:block;margin-left:auto;border:0;background:#187a5c;color:white;border-radius:8px;padding:10px 20px}.empty{padding:20px;font-size:14px}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+dialog{max-height:85dvh;overflow:auto}</style></head><body><main><header><small>VISUAL LAB / INTERACTIVE TIMELINE</small><h1>デジタル技術の進化タイムライン</h1><p>共通の時間軸で比較。カードの中央が年代を示します。</p></header><section class="controls"><div class="filters" id="filters"></div><div class="tools"><label>縮小<input id="zoom" aria-label="時間軸の拡大縮小" type="range" min="0" max="4" value="1">拡大</label><select id="jump" aria-label="年代ジャンプ"><option value="">年代へ移動</option></select></div><div id="status" style="font-size:11px;color:#536b60"></div></section><section class="timeline" id="scroll" aria-label="縦型年表"><div id="columns" class="columns"></div><div id="chart" class="chart"></div></section><div class="foot">96件・年代により表示間隔が異なります（同年・同分野はまとめて表示） / 外部通信不要 <button id="sourceBtn" type="button" style="font-size:10px;border:0;background:none;color:#187a5c;text-decoration:underline">参考資料</button><span style="display:block;font-size:10px;line-height:1.5;color:#65756e;margin-top:3px">※ 本作品はタイムラインによる可視化のサンプルです。収録した出来事・年代・説明は簡略化しており、正確性や網羅性を保証するものではありません。</span></div></main><dialog id="sources"><h2>参考資料</h2><p>代表的な出来事を選んだ学習用年表です。発表・発売・標準化・商用開始など、節目の種類は異なります。</p><p>Computer History Museum: Timeline of Computer History<br>computerhistory.org/timeline/</p><p>Intel: How Intel Makes Chips<br>intel.co.jp/content/www/jp/ja/history/museum-transistors-to-transformations-brochure.html</p><p>IETF: RFC 6455 / 7540 / 9114<br>rfc-editor.org</p><p>TOP500: November 2024<br>top500.org</p><p>Computer History Museum: The Silicon Engine<br>computerhistory.org/siliconengine/timeline/</p><p>Internet Society: A Brief History of the Internet<br>internetsociety.org/internet/history-internet/brief-history-internet/</p><p>IEEE Standards Association: Wi-Fi Timeline<br>standards.ieee.org/wp-content/uploads/interactive/web/wi-fi-timeline/</p><p>Google DeepMind: AlphaFold<br>deepmind.google/science/alphafold/</p><p>上記は代表的な参考資料であり、全項目の個別出典一覧ではありません。</p><form method="dialog"><button>閉じる</button></form></dialog><dialog id="detail"><small id="dy"></small><h2 id="dt"></h2><p id="dd"></p><form method="dialog"><button>閉じる</button></form></dialog><script>
+const categories = [
+  { id: 'electro', label: '電気・電子', color: 'var(--c-electro)' },
+  { id: 'comm', label: '通信', color: 'var(--c-comm)' },
+  { id: 'computer', label: 'コンピューター', color: 'var(--c-computer)' },
+  { id: 'internet', label: 'インターネット', color: 'var(--c-internet)' },
+  { id: 'ai', label: 'AI', color: 'var(--c-ai)' }
+];
+
+const events = [
+  { category:'electro', year:1800, title:'ボルタ電池', desc:'アレッサンドロ・ボルタが電池を発明し、持続的な電流を取り出せるようになった。' },
+  { category:'electro', year:1831, title:'電磁誘導の発見', desc:'ファラデーが電磁誘導を発見し、発電機やモーターの原理につながった。' },
+  { category:'electro', year:1904, title:'二極真空管の発明', desc:'フレミングが二極真空管を発明。電波の検波などに使われた。' },
+  { category:'electro', year:1947, title:'トランジスタ', desc:'真空管に代わる小型・高効率な半導体素子。電子機器の小型化を大きく進めた。' },
+  { category:'electro', year:1958, title:'集積回路（IC）', desc:'複数の電子部品を一枚のチップにまとめる技術が登場し、高度な回路を小さく作れるようになった。' },
+  { category:'electro', year:1971, title:'Intel 4004発売', desc:'CPUを1つのチップに収めたことで、コンピューターの普及が加速した。' },
+  { category:'computer', year:2007, title:'iPhone登場', desc:'AppleがiPhoneを発売し、高性能半導体を搭載するスマートフォンの普及を促した。' },
+
+  { category:'comm', year:1837, title:'電信', desc:'モールスらの電信技術により、遠くへ素早く情報を送る時代が始まった。' },
+  { category:'comm', year:1876, title:'電話', desc:'ベルが電話を発明し、音声を遠隔地に直接伝えられるようになった。' },
+  { category:'comm', year:1895, title:'無線通信', desc:'マルコーニが無線通信を実証し、電波による通信の道を開いた。' },
+  { category:'comm', year:1962, title:'Telstar 1打ち上げ', desc:'通信衛星Telstar 1が大西洋を越えるテレビ中継などを実現した。' },
+  { category:'comm', year:1979, title:'日本で自動車電話サービス開始', desc:'日本電信電話公社が自動車電話サービスを開始した。' },
+  { category:'comm', year:1988, title:'光ファイバー海底ケーブル', desc:'大容量・高速通信を支える光ファイバー網が世界的に整備されていった。' },
+  { category:'comm', year:2020, title:'日本で5G商用開始', desc:'高速・大容量・低遅延の通信規格が広がり、スマート機器やIoTの基盤となった。' },
+
+  { category:'computer', year:1642, title:'機械式計算機', desc:'パスカルの計算機は、機械による計算自動化の初期の例として知られる。' },
+  { category:'computer', year:1936, title:'チューリング機械', desc:'アラン・チューリングが計算の理論モデルを示し、現代計算機科学の基礎を築いた。' },
+  { category:'computer', year:1946, title:'ENIAC', desc:'初期の電子式汎用コンピューターとして有名。大規模な計算を高速に行えた。' },
+  { category:'computer', year:1951, title:'商用コンピューター', desc:'UNIVAC I などの登場により、企業や行政での利用が始まった。' },
+  { category:'computer', year:1975, title:'Altair 8800登場', desc:'個人が使える小型コンピューターが登場し、計算機が身近になった。' },
+  { category:'computer', year:1981, title:'IBM PC', desc:'PCの標準化が進み、ビジネスでも個人でもコンピューターが広く使われるようになった。' },
+  { category:'computer', year:2006, title:'AWS主要サービス開始', desc:'AmazonがS3やEC2を提供し、ストレージや計算資源をネットワーク越しに利用する仕組みが広がった。' },
+
+  { category:'internet', year:1969, title:'ARPANET', desc:'インターネットの原型とされるネットワーク。複数の計算機を接続した。' },
+  { category:'internet', year:1983, title:'TCP/IP採用', desc:'ネットワーク同士をつなぐ共通ルールとしてTCP/IPが採用され、インターネットの基盤が整った。' },
+  { category:'internet', year:1989, title:'World Wide Web提案', desc:'ティム・バーナーズ＝リーがWebを提案し、情報をリンクで結ぶ仕組みが生まれた。' },
+  { category:'internet', year:1995, title:'商用インターネット普及', desc:'家庭や企業へインターネットが広がり、Webが日常的なものになっていった。' },
+  { category:'internet', year:1998, title:'Google創業', desc:'検索技術を開発したラリー・ペイジとセルゲイ・ブリンがGoogleを創業した。' },
+  { category:'internet', year:2004, title:'Facebook開始', desc:'大学生向けの交流サービスとして始まり、後に世界的なSNSへ発展した。' },
+  { category:'internet', year:2007, title:'モバイルインターネット', desc:'スマートフォンの普及により、いつでもどこでもネットにつながる時代になった。' },
+
+  { category:'ai', year:1950, title:'チューリングの論文', desc:'「機械は考えることができるか」という問いを通じて、AI研究の方向性を示した。' },
+  { category:'ai', year:1956, title:'ダートマス会議', desc:'人工知能（AI）という言葉が使われ、研究分野としてのAIが出発した。' },
+  { category:'ai', year:1966, title:'ELIZA', desc:'初期の対話プログラムとして有名。人と機械の対話の可能性を示した。' },
+  { category:'ai', year:1980, title:'エキスパートシステム', desc:'専門家の知識をルール化して扱うAIが実用化され、AIブームが起きた。' },
+  { category:'ai', year:1997, title:'Deep Blue', desc:'チェスで人間の世界王者を破り、AIの計算力と探索能力が注目された。' },
+  { category:'ai', year:2012, title:'AlexNetの成果', desc:'画像認識コンテストで深層学習が大きな成果を出し、AI研究が加速した。' },
+  { category:'ai', year:2022, title:'ChatGPT公開', desc:'対話型生成AIのChatGPTが公開され、文章生成AIを一般の利用者が体験できる機会が広がった。' },
+{"category": "electro", "year": 2003, "title": "ひずみシリコン", "desc": "Intelがひずみシリコンを導入し、トランジスタの性能向上を図った。"},
+{"category": "electro", "year": 2011, "title": "3次元トランジスタ", "desc": "Intelが22nm世代のTri-Gateトランジスタを発表。立体構造によって電流制御を改善した。"},
+{"category": "electro", "year": 2018, "title": "EUV露光の量産導入", "desc": "極端紫外線を使う露光技術が先端半導体の製造に導入され、微細化を支えた。"},
+{"category": "electro", "year": 2022, "title": "3nm半導体の量産", "desc": "TSMCなどが3nm世代の製造を開始。微細化と省電力化を進めた。"},
+{"category": "comm", "year": 2001, "title": "日本で3G商用サービス開始", "desc": "NTTドコモがFOMAの本格商用サービスを開始し、携帯データ通信を高速化した。"},
+{"category": "comm", "year": 2009, "title": "LTE商用サービス開始", "desc": "北欧でLTEの商用サービスが始まり、モバイルブロードバンドの発展を促した。"},
+{"category": "comm", "year": 2014, "title": "VoLTE商用サービス", "desc": "LTEのパケット通信を利用する音声通話が商用化され、日本でも提供が始まった。"},
+{"category": "comm", "year": 2024, "title": "Wi-Fi 7認証開始", "desc": "Wi-Fi AllianceがWi-Fi CERTIFIED 7を開始。複数リンク利用などによる高速化を進めた。"},
+{"category": "computer", "year": 2002, "title": "地球シミュレータ", "desc": "日本のスーパーコンピューターが稼働し、地球環境の大規模な数値計算に使われた。"},
+{"category": "computer", "year": 2010, "title": "iPadの発売", "desc": "タッチ操作を中心とするタブレット型コンピューターが広がる契機となった。"},
+{"category": "computer", "year": 2014, "title": "Docker 1.0", "desc": "コンテナを使い、アプリケーションの実行環境をまとめて配布する技術の普及を促した。"},
+{"category": "computer", "year": 2020, "title": "Apple M1", "desc": "AppleがMac向けの自社設計SoCを発表し、性能と電力効率を重視した設計を進めた。"},
+{"category": "computer", "year": 2024, "title": "El Capitan", "desc": "米国のスーパーコンピューターが2024年11月のTOP500で首位となり、エクサ級計算の発展を示した。"},
+{"category": "internet", "year": 2011, "title": "WebSocket標準化", "desc": "RFC 6455により、Webブラウザーとサーバーの双方向通信の仕様が標準化された。"},
+{"category": "internet", "year": 2015, "title": "HTTP/2標準化", "desc": "Web通信で複数の要求を効率よく処理する仕組みが標準化された。"},
+{"category": "internet", "year": 2019, "title": "商用低軌道衛星網の展開", "desc": "Starlinkの初期の量産衛星が打ち上げられ、低軌道衛星によるインターネット網の構築が進んだ。"},
+{"category": "internet", "year": 2022, "title": "HTTP/3標準化", "desc": "QUICを利用するHTTP/3がRFC 9114として標準化され、Web通信の改善を図った。"},
+{"category": "ai", "year": 2006, "title": "深層信念ネットワーク", "desc": "ヒントンらが深層信念ネットワークの学習方法を発表し、深いニューラルネットワークの研究を促した。"},
+{"category": "ai", "year": 2016, "title": "AlphaGo", "desc": "囲碁で李世ドル九段に勝利し、深層学習と探索を組み合わせたAIの能力を示した。"},
+{"category": "ai", "year": 2017, "title": "Transformer", "desc": "Attentionを中心とするニューラルネットワーク構造が提案され、後の大規模言語モデルの基盤となった。"},
+{"category": "ai", "year": 2018, "title": "BERT", "desc": "文脈を考慮した事前学習モデルが発表され、自然言語処理の発展を促した。"},
+{"category": "ai", "year": 2020, "title": "GPT-3", "desc": "大規模言語モデルが少数の例から多様な文章処理を行う能力を示した。"},
+{"category": "ai", "year": 2023, "title": "GPT-4", "desc": "画像とテキストを入力として扱えるモデルが発表され、生成AIの応用範囲が広がった。"},
+{"category": "ai", "year": 2024, "title": "推論モデル o1", "desc": "OpenAIが回答前の推論に計算を使うモデルを公開し、複雑な問題への対応を進めた。"},
+{"category": "ai", "year": 2025, "title": "DeepSeek-R1", "desc": "推論能力を重視したモデルが公開され、公開ウェイトの推論モデルへの関心が高まった。"}
+];
+
+
+events.push({category:"computer",year:1995,title:"Windows 95発売",desc:"マイクロソフトが1995年8月にWindows 95を発売。スタートメニューやタスクバーを導入し、家庭でのPC利用やインターネットの普及を後押しした。"});
+events.push(...[{"category": "electro", "year": 1960, "title": "MOSFET実証", "desc": "アタラとカーンが開発したMOS型電界効果トランジスタが実証され、現代の集積回路の基礎となった。"}, {"category": "electro", "year": 1965, "title": "ムーアの法則", "desc": "ゴードン・ムーアが集積回路の部品数が急速に増える傾向を示した。"}, {"category": "electro", "year": 1970, "title": "DRAM Intel 1103", "desc": "半導体メモリが磁気コアメモリに代わる契機となった。"}, {"category": "electro", "year": 1984, "title": "フラッシュメモリ発表", "desc": "東芝の舛岡富士雄らがフラッシュメモリを発表。電源を切ってもデータを保持できる。"}, {"category": "electro", "year": 1999, "title": "GeForce 256発売", "desc": "NVIDIAがGPUと呼ぶ画像処理チップを発売。後にGPUはAIなどの並列計算にも活用される。"}, {"category": "electro", "year": 2013, "title": "HBM標準化", "desc": "積層メモリの規格がJEDECで標準化され、高帯域メモリの発展につながった。"}, {"category": "electro", "year": 2016, "title": "Google TPU公表", "desc": "ニューラルネットワークの計算に特化した専用チップが公表された。"}, {"category": "comm", "year": 1948, "title": "シャノンの情報理論", "desc": "情報量や通信路の限界を数学的に扱う理論が発表された。"}, {"category": "comm", "year": 1973, "title": "イーサネットの考案", "desc": "Xerox PARCで有線LAN技術の原型が考案された。"}, {"category": "comm", "year": 1997, "title": "IEEE 802.11標準化", "desc": "無線LANの最初のIEEE 802.11規格が成立した。"}, {"category": "comm", "year": 2002, "title": "Bluetooth 1.1のIEEE標準化", "desc": "近距離無線通信を基にしたIEEE 802.15.1規格が成立した。"}, {"category": "comm", "year": 2019, "title": "韓国などで5G商用開始", "desc": "韓国などでスマートフォン向け5G商用サービスが始まった。"}, {"category": "computer", "year": 1957, "title": "FORTRAN公開", "desc": "科学技術計算向け高水準言語が実用化された。"}, {"category": "computer", "year": 1969, "title": "UNIX開発開始", "desc": "ベル研究所でOSの開発が始まり、多くの後継OSの基盤となった。"}, {"category": "computer", "year": 1970, "title": "リレーショナルモデル提唱", "desc": "コッドが表を基礎とするデータベースの理論モデルを提唱した。"}, {"category": "computer", "year": 1972, "title": "C言語の開発", "desc": "UNIXとともに発展したプログラミング言語。後のソフトウェア開発に大きな影響を与えた。"}, {"category": "computer", "year": 1984, "title": "Macintosh発売", "desc": "グラフィカルな操作画面とマウスを備えたPCが発売された。"}, {"category": "computer", "year": 1991, "title": "Linuxカーネル公開", "desc": "リーナス・トーバルズがカーネルを公開。サーバーや組込み機器などに広がった。"}, {"category": "computer", "year": 2005, "title": "Git開発開始", "desc": "分散型バージョン管理システムが開発され、共同ソフトウェア開発を支えた。"}, {"category": "computer", "year": 2007, "title": "CUDA公開", "desc": "GPUを画像処理以外の汎用計算にも利用する開発環境が提供された。"}, {"category": "computer", "year": 2008, "title": "初のAndroid端末発売", "desc": "Android搭載の商用スマートフォンが発売された。"}, {"category": "computer", "year": 2021, "title": "富岳の共用開始", "desc": "日本のスーパーコンピューター富岳が一般の研究利用に供された。"}, {"category": "internet", "year": 1971, "title": "ネットワーク電子メール", "desc": "ARPANET上で離れた計算機間の電子メールが実装された。"}, {"category": "internet", "year": 1983, "title": "DNS仕様公開", "desc": "ドメイン名を管理・解決する仕組みの初期仕様が公開された。"}, {"category": "internet", "year": 1993, "title": "Mosaic公開", "desc": "画像と文章を表示するWebブラウザーがWebの利用拡大を促した。"}, {"category": "internet", "year": 1999, "title": "iモード開始", "desc": "NTTドコモが携帯電話からネットサービスを利用する仕組みを開始した。"}, {"category": "internet", "year": 2001, "title": "Wikipedia開始", "desc": "利用者が共同で編集するオンライン百科事典が始まった。"}, {"category": "internet", "year": 2005, "title": "YouTube開始", "desc": "動画の投稿・視聴を中心とするWebサービスが始まった。"}, {"category": "internet", "year": 2008, "title": "GitHub開始", "desc": "Gitを利用したソフトウェアの共有・共同開発サービスが始まった。"}, {"category": "internet", "year": 2009, "title": "Bitcoinネットワーク稼働", "desc": "中央管理者を置かない電子的な価値移転のネットワークが稼働した。"}, {"category": "ai", "year": 1958, "title": "パーセプトロンの論文", "desc": "ローゼンブラットが学習可能なニューラルネットワークのモデルを論文で発表した。"}, {"category": "ai", "year": 1986, "title": "誤差逆伝播法の普及", "desc": "多層ニューラルネットワークの学習に誤差逆伝播を用いる研究が広く知られる契機となった。"}, {"category": "ai", "year": 1997, "title": "LSTM論文発表", "desc": "長期的な依存関係を扱いやすくする再帰型ニューラルネットワークが提案された。"}, {"category": "ai", "year": 2020, "title": "AlphaFold 2のCASP14成果", "desc": "タンパク質の立体構造予測で高い精度を示し、科学研究へのAI応用を進めた。"}, {"category": "ai", "year": 2022, "title": "Stable Diffusion公開", "desc": "テキストから画像を生成するモデルが公開され、画像生成AIの利用が広がった。"}]);
+const short={electro:'電気・電子',comm:'通信',computer:'計算機',internet:'ネット',ai:'AI'};
+const names=['ボルタ電池','電磁誘導','真空管','トランジスタ','集積回路','マイクロCPU','iPhone','電信','電話','無線通信','通信衛星','携帯電話','光海底ケーブル','5G','機械式計算機','チューリング機械','ENIAC','UNIVAC','パソコン','IBM PC','クラウド','ARPANET','TCP/IP','WWW提案','商用ネット','検索エンジン','SNS','モバイルネット','チューリング論文','ダートマス会議','ELIZA','専門家システム','Deep Blue','深層学習','ChatGPT'];
+names.push(...["ひずみSi", "3D素子", "EUV露光", "3nm量産", "3G", "LTE", "VoLTE", "Wi-Fi 7", "地球シミュレータ", "iPad", "Docker", "M1", "El Capitan", "WebSocket", "HTTP/2", "衛星ネット", "HTTP/3", "深層学習研究", "AlphaGo", "Transformer", "BERT", "GPT-3", "GPT-4", "o1", "R1"]);
+names.push("Windows 95");
+names.push(...["MOSFET", "ムーアの法則", "DRAM", "フラッシュ", "GPU", "HBM", "TPU", "情報理論", "Ethernet", "無線LAN", "Bluetooth", "5G商用化", "FORTRAN", "UNIX", "関係DB", "C言語", "Macintosh", "Linux", "Git", "CUDA", "Android", "富岳", "電子メール", "DNS", "Mosaic", "iモード", "Wikipedia", "YouTube", "GitHub", "Bitcoin", "パーセプトロン", "誤差逆伝播", "LSTM", "AlphaFold 2", "Stable Diffusion"]);
+const $=id=>document.getElementById(id), sc=$('scroll'), chart=$('chart'), columns=$('columns'), zoom=$('zoom');
+const start=1640,end=2025,pad=28,scales=[.8,1,1.4,2,3];let scale=scales[+zoom.value];let enabled=new Set(categories.map(c=>c.id));
+function el(tag,cls,text){let a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;}
+for(const c of categories){let l=el('label','chip');l.style.color=c.color;let i=el('input');i.type='checkbox';i.checked=true;i.onchange=()=>{i.checked?enabled.add(c.id):enabled.delete(c.id);render(true)};l.append(i,document.createTextNode(short[c.id]));$('filters').append(l)}
+for(const y of [1640,1800,1850,1900,1930,1950,1970,1990,2000,2010,2020]){let o=el('option','',y+'年');o.value=y;$('jump').append(o)}
+// All lanes share a piecewise-linear time axis. Older periods are compressed.
+const periods=[[1640,1800,.35,50],[1800,1900,3.3,25],[1900,1940,3,10],[1940,1970,15,10],[1970,2000,24,5],[2000,2025,60,2]];
+const offsets=[0];
+for(let y=start;y<end;y++){let p=periods.find(([a,b])=>a<=y&&y<b);offsets.push(offsets.at(-1)+p[2]);}
+for(let y=start+1;y<=end;y++){
+ for(const c of categories){let ys=[...new Set(events.filter(e=>e.category===c.id).map(e=>e.year))].sort((a,b)=>a-b);let i=ys.indexOf(y);if(i>0){let extra=58-(offsets[y-start]-offsets[ys[i-1]-start]);if(extra>0)for(let j=y-start;j<offsets.length;j++)offsets[j]+=extra;}}
+}
+function position(year){let y=Math.max(start,Math.min(end,year)),i=Math.floor(y)-start;return pad+(offsets[i]+(y-Math.floor(y))*((offsets[i+1]??offsets[i])-offsets[i]))*scale;}
+function yearAt(y){for(let a=start;a<end;a++){let lo=position(a),hi=position(a+1);if(y<=hi)return a+Math.max(0,y-lo)/(hi-lo);}return end;}
+function go(y){sc.scrollTop=Math.max(0,position(y)-10);}
+$('jump').onchange=e=>{if(e.target.value)go(+e.target.value);e.target.value=''};
+function render(keep){let year=yearAt(sc.scrollTop+10);scale=scales[+zoom.value];let cats=categories.filter(c=>enabled.has(c.id));columns.replaceChildren();chart.replaceChildren();columns.style.setProperty('--n',Math.max(1,cats.length));chart.style.setProperty('--n',Math.max(1,cats.length));columns.append(el('span','','年'));chart.append(el('div'));
+if(!cats.length){chart.style.height='auto';chart.append(el('p','empty','分野を1つ以上選択してください。'));$('status').textContent='0件表示';return;}
+let count=0,maxBottom=0;
+for(const c of cats){let h=el('span','',short[c.id]);h.style.color=c.color;columns.append(h);let lane=el('div','lane');lane.style.setProperty('--lane',c.color);chart.append(lane);
+const groups=new Map();for(const ev of events.filter(e=>e.category===c.id).sort((a,b)=>a.year-b.year)){if(!groups.has(ev.year))groups.set(ev.year,[]);groups.get(ev.year).push(ev);}
+for(const [yr,items] of groups){count+=items.length;let y=position(yr),top=y-22;maxBottom=Math.max(maxBottom,top+44);let b=el('button','event');b.type='button';b.style.top=top+'px';b.setAttribute('aria-label',yr+'年 '+items.map(e=>e.title).join('、'));b.append(el('small','',yr+(items.length>1?' · '+items.length+'件':'')),el('b','',names[events.indexOf(items[0])]));b.onclick=()=>{$('dy').textContent=c.label+' / '+yr+'年';$('dy').style.color=c.color;$('dt').textContent=items.length===1?items[0].title:yr+'年の出来事（'+items.length+'件）';$('dd').replaceChildren();for(const ev of items){if(items.length>1){$('dd').append(el('strong','',ev.title),document.createElement('br'));}$('dd').append(document.createTextNode(ev.desc));if(items.length>1)$('dd').append(document.createElement('br'),document.createElement('br'));}$('detail').showModal()};lane.append(b)}}
+chart.style.height=Math.max(position(end)+55,maxBottom+15)+'px';let lastTick=-100;for(const [a,b,r,step] of periods){for(let y=Math.ceil(a/step)*step;y<b;y+=step){let pos=position(y);if(pos-lastTick<24)continue;let t=el('div','tick');t.style.top=pos+'px';t.append(el('span','',y));chart.append(t);lastTick=pos;}}$('status').textContent=count+'件表示 ・ '+['広域','標準','拡大','詳細','最大拡大'][+zoom.value]+'（年代・密度に応じて間隔を調整）';if(keep)go(year);}
+$('sourceBtn').onclick=()=>$('sources').showModal();zoom.oninput=()=>render(true);$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});render(false);go(2000);
+</script></body></html>
