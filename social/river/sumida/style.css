@@ -307,3 +307,11 @@ footer{margin-top:16px}
 
 /* External SVG images retain intrinsic aspect ratios and stay within their slots. */
 .external-art{object-fit:contain}.bridge .external-art.structure{object-fit:contain}.landmark-card .external-art{max-width:100%}
+
+/* v0.33 — wider unframed landscape strips fill existing space, not extra cards. */
+.bank-scene{padding-inline:0}
+.bank-scene svg{height:auto;max-height:clamp(48px,15vw,86px);width:100%}
+.bank-scene.unlabelled{opacity:.93}
+.bridge-top>.bank-scene{max-width:270px;align-self:center}
+.bridge-top>.bank-scene svg{max-height:clamp(46px,13vw,78px)}
+.landmarks.scenery-only .bank-scene svg{height:auto;max-height:clamp(36px,11vw,65px)}

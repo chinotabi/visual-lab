@@ -62,7 +62,40 @@ if(kind==='grass'||kind==='trees'||kind==='sakura'||kind==='garden'||kind==='ter
 else if(kind==='snack'){g+='<ellipse cx="80" cy="48" rx="48" ry="11" fill="#c9c0a7"/><path d="M45 50Q30 21 68 17Q96 21 85 48Z" fill="#77906a"/><ellipse cx="64" cy="33" rx="20" ry="13" fill="#d8aba8"/><path d="M86 53Q77 25 117 21Q137 31 122 50Z" fill="#81966d"/><ellipse cx="105" cy="37" rx="19" ry="12" fill="#dab2ac"/>'}
 else if(kind==='poet'){g+=tree(25,34)+tree(132,35)+'<path d="M56 60L72 36 88 60Z" fill="#ad9572"/><path d="M74 19l-14 14h28Z" fill="#ac9470"/><circle cx="74" cy="35" r="5" fill="#c8a884"/><path d="M74 40v13l-7 8m7-8 8 8m-8-15 16-3" stroke="#657e76" stroke-width="4" fill="none" stroke-linecap="round"/>'}
 return '<svg viewBox="0 0 160 66" aria-hidden="true">'+g+'</svg>'}
-function bankScene(item){const [side,kind,label]=item;return '<figure class="bank-scene'+(!label?' unlabelled':'')+'">'+bankArt(kind)+(label?'<figcaption>'+esc(label)+'</figcaption>':'')+'</figure>'}
+// Unframed shore vignettes. They describe landscape character, not exact buildings.
+// The promenade/river edge is mirrored to face the actual bank.
+function waterfrontArt(kind,side){
+ const tree=(x,y,r=10,c='#7e9d78')=>`<g><ellipse cx="${x+4}" cy="${y+23}" rx="${r+4}" ry="3" fill="#83947a" opacity=".2"/><path d="M${x} ${y+1}v23" stroke="#8c795b" stroke-width="2.3"/><ellipse cx="${x}" cy="${y-1}" rx="${r}" ry="${r*.92}" fill="${c}"/><ellipse cx="${x-r*.38}" cy="${y-r*.3}" rx="${r*.64}" ry="${r*.62}" fill="#c6d5a4" opacity=".47"/><ellipse cx="${x+r*.54}" cy="${y+2}" rx="${r*.65}" ry="${r*.67}" fill="${c}"/></g>`;
+ const house=(x,y,w,h,c='#e2d7bb',roof='#6b827c')=>`<g><path d="M${x} ${y}l7 -4h${w}l-7 4z" fill="#c8c2ad"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x+w} ${y}l7 -4v${h}l-7 4z" fill="#b4b7a9"/><path d="M${x-3} ${y+1}l${w/2+3} -10 ${w/2+3} 10z" fill="${roof}"/><path d="M${x+5} ${y+8}h7v6h-7zM${x+w-12} ${y+8}h7v6h-7z" fill="#8eaaa9"/><path d="M${x+w/2-3} ${y+h}v-9h6v9" fill="#9d876b"/></g>`;
+ const block=(x,y,w,h,c,glass=false)=>{let a=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${c}"/><path d="M${x+w} ${y}l7 -4v${h}l-7 4z" fill="#819e9d"/><path d="M${x} ${y}l7 -4h${w}l-7 4z" fill="#e2e3ce"/>`;for(let yy=y+6;yy<y+h-4;yy+=7){if(glass)a+=`<path d="M${x+3} ${yy}h${w-6}" stroke="#dbe8e1" stroke-width="2.5"/>`;else for(let xx=x+4;xx<x+w-3;xx+=8)a+=`<rect x="${xx}" y="${yy}" width="4.8" height="3.8" fill="#edf0df"/>`}return a};
+ const person=(x,y,c='#737f89')=>`<circle cx="${x}" cy="${y}" r="2" fill="#c99d77"/><path d="M${x} ${y+3}v6m0-4l-3 3m3-3l3 3m-3 1l-2 5m2-5l3 5" stroke="${c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+ const bench=(x,y)=>`<path d="M${x} ${y}h19m-17 4h15m-13 0v4m11-4v4" stroke="#988468" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ const reeds=(x,y)=>`<path d="M${x} ${y}l-4 -8m4 8v-11m0 11l5 -7" fill="none" stroke="#8ca578" stroke-width="1.3" stroke-linecap="round"/>`;
+ const bicycle=(x,y)=>`<g stroke="#617e81" stroke-width="1.15" fill="none"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x+12}" cy="${y}" r="4"/><path d="M${x} ${y}l5-7 7 7h-7l-3-4m3-3h3m4 7l-2-9h3"/></g>`;
+ const ground='<path d="M2 72Q60 64 118 72T238 68L238 77H2Z" fill="#cad4b3"/><path d="M5 73Q65 70 112 74T235 70" stroke="#91a58b" stroke-width="1.3" fill="none"/>';
+ const levee='<path d="M4 63Q39 55 77 60T151 58L207 52 237 60V75H4Z" fill="#d8e2bc"/><path d="M3 66Q65 58 120 66T237 58" stroke="#f4ecd7" stroke-width="6" fill="none"/><path d="M3 70Q65 62 120 70T237 62" stroke="#b7c79e" stroke-width="1.2" fill="none"/>';
+ const promenade='<path d="M3 61Q72 57 130 61L237 49V72L130 78H3Z" fill="#d9cab0"/><path d="M3 64Q72 60 130 64L237 53" fill="none" stroke="#f9f4e3" stroke-width="2"/><path d="M4 76H130L237 66" stroke="#7b9597" fill="none" stroke-width="2"/>'+Array.from({length:15},(_,i)=>{let x=6+i*16,y=x<130?76:76-(x-130)*10/107;return `<path d="M${x} ${y}v-7" stroke="#71898a" stroke-width="1.2"/>`}).join('');
+ let g=ground;
+ if(['grass','trees','meadow','levee','sports','sakura','garden','terrace','flowers','parkview'].includes(kind)){
+   g+=levee;
+   if(kind==='meadow'||kind==='grass'){g+='<path d="M22 56Q50 29 104 46T188 47V59H22Z" fill="#b8cba0"/>';g+=tree(25,35,13)+tree(54,40,10)+tree(166,35,13);[105,125,192,211].forEach((x,i)=>g+=reeds(x,65-i%2*3));g+=person(81,60)+bicycle(140,66)}
+   else if(kind==='sports'){g+='<path d="M35 42h120l19 14H48Z" fill="#a9c18e" stroke="#f9f2dd" stroke-width="1.5"/><path d="M103 42v14M83 49h40" stroke="#f9f2dd" stroke-width="1.1"/><path d="M39 43h10v9H39zM145 44h10v9h-10z" stroke="#faf6e7" fill="none"/>'+tree(22,35,10)+tree(185,32,13)+person(90,48,'#c88967')+person(125,48,'#6086a1')}
+   else if(kind==='garden'){g+='<path d="M25 55Q40 35 90 40T153 56Q135 70 65 65Z" fill="#88b2bd"/><path d="M55 57Q80 34 105 54" stroke="#a18e6e" fill="none" stroke-width="4"/><path d="M60 52Q80 37 101 50" stroke="#f0dfb9" fill="none" stroke-width="1.3"/>';g+=tree(23,32,13)+tree(147,33,13)+tree(195,36,11)}
+   else if(kind==='sakura'){[24,61,100,144,184].forEach((x,i)=>g+=tree(x,30+(i%2)*5,15,i%2?'#d3a0a9':'#deb6b8'));g+=person(109,55)+person(125,56,'#a77d75')}
+   else {g+=promenade;[25,73,136,191].forEach((x,i)=>g+=tree(x,30+i%2*8,kind==='trees'?14:10,i%2?'#8da781':'#759778'));g+=bench(45,53)+person(109,54)+bicycle(174,60);if(kind==='flowers')for(let i=0;i<15;i++)g+=`<circle cx="${12+i*13}" cy="${72-i%2*3}" r="2" fill="${['#c68d8d','#e7c77b','#ac9abd'][i%3]}"/>`;}
+ }else if(['houses','residential','shopping','walk','apartments','offices','towers','warehouse','downtown','bayfront'].includes(kind)){
+    if(kind==='houses'||kind==='residential'){g+=house(10,32,36,29)+house(52,38,33,23,'#e3c9a6','#a18c76')+house(92,29,43,32,'#d0d3bc')+house(142,40,34,21,'#dec9b1','#7c918b')+tree(190,41,13);}
+    if(kind==='shopping'||kind==='downtown'){g+=house(9,29,43,33,'#ddc7a4','#687f78')+house(58,27,42,35,'#e5ded0','#a18b79')+house(108,32,40,30,'#c6cec0')+block(162,14,40,48,'#a8bcbb');[10,59,109].forEach((x,i)=>g+=`<path d="M${x} 48h42l-3 6h-36z" fill="${['#b87e6b','#74968c','#c2a361'][i]}"/><path d="M${x+5} 48v5m9-5v5m9-5v5m9-5v5" stroke="#f6e5cc" stroke-width="2"/>`);g+=person(80,59)+person(100,59,'#ae886e')}
+    if(kind==='walk'){g+=block(18,30,39,30,'#abbfb7')+block(67,18,45,42,'#9db3b5',true)+block(124,32,38,28,'#c3d0c5')+tree(179,41,11)+person(95,60)}
+    if(kind==='warehouse'){g+='<path d="M12 38l45-15 44 15v24H12zM105 40l44-14 48 14v22h-92z" fill="#b9c4ba"/><path d="M12 38l45-15 44 15M105 40l44-14 48 14" stroke="#728c89" stroke-width="4" fill="none"/><path d="M25 47h28v15H25zm98 0h25v15h-25z" fill="#899f9b"/>';g+=tree(211,40,9)}
+    if(kind==='apartments'||kind==='offices'){g+=block(14,32,27,30,'#c7cfc0')+block(47,15,38,47,'#a6bcb9',kind==='offices')+block(92,24,36,38,'#c1c6b5')+block(137,15,35,47,'#89a8ad',true)+block(180,35,30,27,'#c3ccc0')+tree(225,41,10)}
+    if(kind==='towers'||kind==='bayfront'){g+=block(8,34,28,28,'#a6bfbe',true)+block(39,15,30,47,'#aec4c3',true)+block(76,6,36,56,'#8aa8b0',true)+block(117,20,29,42,'#c1c9c3')+block(154,10,34,52,'#9bb5be',true)+block(195,31,28,31,'#b6cac9',true)}
+    g+=promenade+tree(17,50,8)+tree(217,44,8)+person(99,61);
+ }else return null;
+ return '<svg viewBox="0 0 240 80" aria-hidden="true" focusable="false"><g'+(side==='左'?' transform="translate(240 0) scale(-1 1)"':'')+'>'+g+'</g></svg>';
+}
+
+function bankScene(item){const [side,kind,label]=item;return '<figure class="bank-scene'+(!label?' unlabelled':'')+'">'+(waterfrontArt(kind,side)||bankArt(kind))+(label?'<figcaption>'+esc(label)+'</figcaption>':'')+'</figure>'}
 function landmarkItem([side,name,place,desc,kind]){
 let signature=kind==='tower',detailed=!!detailedLandmarks[kind],food=['monja','chanko'].includes(kind),cls=signature?'tower':food?'food':detailed?'detailed-place':'sketch';
 let art=landArt(kind);
@@ -109,10 +142,37 @@ const nodes=[[y0,0,nominal*.91],[top(0),0,nominal*.83],[cy(1),-amp*.74,nominal*.
 const samples=[];for(let i=0;i<nodes.length-1;i++){let [y,x,v]=nodes[i],[yy,xx,vv]=nodes[i+1];for(let j=0;j<16;j++){let t=j/16,c=(1-Math.cos(t*Math.PI))/2;samples.push([y+(yy-y)*t,mid+x+(xx-x)*c,v+(vv-v)*c])}}let last=nodes.at(-1);samples.push([last[0],mid+last[1],last[2]]);
 const path=(arr,edge=0,offset=0)=>arr.map(([y,x,v],i)=>(i?'L':'M')+(x+edge*(v/2+offset)).toFixed(1)+' '+y.toFixed(1)).join(' '),left=path(samples,-1),right=path([...samples].reverse(),1).replace(/^M/,'L'),water=left+' '+right+' Z';
 const leftBank=path(samples,-1,2),rightBank=path(samples,1,2);
+// Narrow decorative shore belts follow the existing meanders, behind labels and crossings.
+// Width and materials are deliberately schematic, not measured riverbank conditions.
 let green='';
-for(const [from,to,side] of [[0,2,-1],[3,5,1],[6,9,-1],[9,10,1],[22,23,1],[25,26,-1]]){
- const start=top(from),end=to===26?yEnd:top(to),seg=samples.filter(v=>v[0]>=start&&v[0]<=end);
- if(seg.length>1)green+='<path d="'+path(seg,side,3)+'" fill="none" stroke="#a6b99d" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
+const shoreBands=[
+ [0,4,'#b9cca0','#c9c8a6',13,10],
+ [4,8,'#c1c9a6','#c4c5b0',10,9],
+ [8,11,'#b2c79d','#bdc8ad',14,10],
+ [11,15,'#c8cfac','#c9ceaa',10,12],
+ [15,21,'#c7c4b2','#bbcad0',8,8],
+ [21,26,'#c8c1aa','#b7c6be',10,12]
+];
+const startOf=i=>i===0?y0:top(i);
+for(const [from,to,west,east,ww,ew] of shoreBands){
+ const start=startOf(from),end=to===26?yEnd:top(to);
+ const seg=samples.filter(v=>v[0]>=start&&v[0]<=end);
+ if(seg.length<2)continue;
+ for(const [side,col,bw] of [[-1,west,ww],[1,east,ew]]){
+  const sw=Math.max(6,Math.min(bw,w*.033)),edge=path(seg,side,sw*.55);
+  green+='<path d="'+edge+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" opacity=".64" stroke-linecap="round"/>';
+  green+='<path d="'+path(seg,side,sw*.8)+'" fill="none" stroke="#f4f0df" stroke-width="2" opacity=".88" stroke-linecap="round"/>';
+  if(from>=15)green+='<path d="'+path(seg,side,2)+'" fill="none" stroke="#829a9c" stroke-width="1.1" stroke-dasharray="4 5" opacity=".5"/>';
+  if(from<15){
+   let next=start+38;
+   for(const [y,x,v] of seg){
+    if(y<next)continue;
+    next=y+105+(Math.floor(y)%43);
+    const cx=(x+side*(v/2+sw*.82)).toFixed(1),r=Math.min(3.4,sw*.29);
+    green+='<circle cx="'+cx+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+(from===11?'#d1a8ad':'#8da97d')+'" opacity=".64"/>';
+   }
+  }
+ }
 }
 svg.setAttribute('viewBox','0 0 '+w+' '+h);
 svg.innerHTML='<defs><linearGradient id="river-meander" gradientUnits="userSpaceOnUse" x1="'+(mid-nominal*.65)+'" y1="0" x2="'+(mid+nominal*.65)+'" y2="0"><stop stop-color="#b0d1d5"/><stop offset=".22" stop-color="#99c5d3"/><stop offset=".52" stop-color="#80b4ca"/><stop offset=".78" stop-color="#91bfce"/><stop offset="1" stop-color="#bfddda"/></linearGradient><pattern id="water-ripples" patternUnits="userSpaceOnUse" width="57" height="103"><g stroke="#e6f3ef" fill="none" stroke-linecap="round" opacity=".65"><path d="M4 14q5 -2 10 0t10 0" stroke-width="1.5"/><path d="M35 36q4 -1.5 8 0t8 0" stroke-width="1.2"/><path d="M17 62q5 -2 10 0t10 0" stroke-width="1.5"/><path d="M1 88q3 -1 6 0t6 0M44 94h7" stroke-width="1.1"/></g></pattern></defs><path d="'+leftBank+' M'+rightBank.slice(1)+'" stroke="#c6c5ab" stroke-width="5" fill="none" stroke-linejoin="round"/>'+green+'<path d="'+water+'" fill="url(#river-meander)" stroke="#a0bdc2" stroke-width=".9"/><path d="'+water+'" fill="url(#water-ripples)"/>';
