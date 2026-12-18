@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 265" role="img" aria-label="松尾芭蕉の旅姿と江戸時代の木橋を想像したイラスト"><defs><linearGradient id="bs-sky" x2="0" y2="1"><stop stop-color="#c3dce0"/><stop offset="1" stop-color="#f1ead4"/></linearGradient><linearGradient id="bs-river" x2="0" y2="1"><stop stop-color="#91bfc7"/><stop offset="1" stop-color="#618e9e"/></linearGradient></defs>
+<rect width="420" height="265" rx="7" fill="url(#bs-sky)"/>
+<circle cx="332" cy="54" r="26" fill="#eed3a2"/><path d="M22 61Q50 45 76 62T139 62M240 29Q260 20 290 31" stroke="#fff8e5" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M0 122Q62 82 120 110T237 105T420 102V181H0Z" fill="#a2b6a2"/><path d="M0 139Q65 106 111 129T224 127T420 120V175H0Z" fill="#788f7e"/>
+<path d="M0 147H420V265H0Z" fill="url(#bs-river)"/>
+<g stroke="#d3e4da" stroke-width="2" opacity=".75"><path d="M10 173h38m40 30h49m176-33h51m-77 67h70m-196-20h17m112-29h24"/></g>
+<path d="M0 143Q170 85 420 107L420 119Q182 104 0 155Z" fill="#a78b60" stroke="#6f624b" stroke-width="2"/>
+<path d="M0 131Q170 73 420 95M0 137Q170 79 420 101" fill="none" stroke="#786a4b" stroke-width="3"/>
+<path d="M0 131.0v13" stroke="#786a4b" stroke-width="3"/><path d="M24 127.8v13" stroke="#786a4b" stroke-width="3"/><path d="M48 124.7v13" stroke="#786a4b" stroke-width="3"/><path d="M72 121.7v13" stroke="#786a4b" stroke-width="3"/><path d="M96 118.9v13" stroke="#786a4b" stroke-width="3"/><path d="M120 116.2v13" stroke="#786a4b" stroke-width="3"/><path d="M144 113.7v13" stroke="#786a4b" stroke-width="3"/><path d="M168 111.3v13" stroke="#786a4b" stroke-width="3"/><path d="M192 109.1v13" stroke="#786a4b" stroke-width="3"/><path d="M216 107.0v13" stroke="#786a4b" stroke-width="3"/><path d="M240 105.0v13" stroke="#786a4b" stroke-width="3"/><path d="M264 103.2v13" stroke="#786a4b" stroke-width="3"/><path d="M288 101.6v13" stroke="#786a4b" stroke-width="3"/><path d="M312 100.1v13" stroke="#786a4b" stroke-width="3"/><path d="M336 98.7v13" stroke="#786a4b" stroke-width="3"/><path d="M360 97.4v13" stroke="#786a4b" stroke-width="3"/><path d="M384 96.4v13" stroke="#786a4b" stroke-width="3"/><path d="M408 95.4v13" stroke="#786a4b" stroke-width="3"/><path d="M49 137v51m8-54v48" stroke="#79684e" stroke-width="5"/><path d="M49 170l8 -17" stroke="#a18a62" stroke-width="2"/><path d="M134 118v51m8-54v48" stroke="#79684e" stroke-width="5"/><path d="M134 151l8 -17" stroke="#a18a62" stroke-width="2"/><path d="M221 107v51m8-54v48" stroke="#79684e" stroke-width="5"/><path d="M221 140l8 -17" stroke="#a18a62" stroke-width="2"/><path d="M308 105v51m8-54v48" stroke="#79684e" stroke-width="5"/><path d="M308 138l8 -17" stroke="#a18a62" stroke-width="2"/><path d="M396 112v51m8-54v48" stroke="#79684e" stroke-width="5"/><path d="M396 145l8 -17" stroke="#a18a62" stroke-width="2"/><path d="M0 220Q67 169 143 181Q205 183 250 265H0Z" fill="#99a482"/><path d="M0 250Q75 208 143 219L225 265H0Z" fill="#d5c3a0"/>
+<ellipse cx="120" cy="248" rx="62" ry="9" fill="#607d71" opacity=".22"/>
+<!-- traveler, original imagined depiction -->
+<path d="M88 139Q81 126 97 116L125 116Q148 131 148 150L143 186L87 184Z" fill="#857c5f" stroke="#5d665c" stroke-width="2"/>
+<path d="M87 145L70 164 78 175 99 157M143 148L161 166 153 173 134 159" fill="#687f82" stroke="#4d6265" stroke-width="2"/>
+<path d="M89 140Q114 149 137 141L133 183 148 219Q126 231 106 218L90 227 78 219 94 179Z" fill="#536f77" stroke="#3e5359" stroke-width="2"/>
+<path d="M95 148L124 176M135 148L104 179M104 182L94 215M119 185L128 215" stroke="#a5b7b0" stroke-width="2" fill="none"/>
+<path d="M99 218L95 240 83 246 83 251 108 251 111 222M127 222L135 241 150 246 152 251 128 251 119 225" fill="#e0cfad" stroke="#665e4b" stroke-width="2"/>
+<path d="M77 251h34m14 0h31" stroke="#776345" stroke-width="4"/>
+<path d="M103 119Q99 103 110 96Q128 95 131 110L128 124 118 131 106 125Z" fill="#d8b38a" stroke="#786950" stroke-width="1.5"/>
+<path d="M111 120q7 4 14 0" stroke="#655d4e" fill="none"/>
+<path d="M78 104Q95 94 110 73Q126 91 150 103Q116 113 78 104Z" fill="#c3a472" stroke="#7d694c" stroke-width="2"/>
+<path d="M88 101L110 77 121 105M102 106L110 77 137 103" stroke="#9a8057" stroke-width="1.5" fill="none"/>
+<path d="M155 162L174 250" stroke="#81694a" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="166" r="5" fill="#d8b38a"/>
+<path d="M198 198L224 191 238 231 209 240Z" fill="#9da08a" stroke="#71786a" stroke-width="2"/><path d="M204 202L224 197 232 226 212 233Z" fill="#c5c7b1"/>
+<path d="M21 228q-7 -15 0 -30m-6 22l-11 -11m21 8l13 -14M250 253l5 -31m0 21l11 -19m-11 29l-12 -19" stroke="#66806b" stroke-width="3" fill="none"/>
+</svg>
