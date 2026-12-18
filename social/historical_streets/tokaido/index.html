@@ -125,13 +125,13 @@ figure{margin:0}
 .scene-section.sea::after{background:repeating-linear-gradient(to bottom,#e8f3fc 0 8px,transparent 8px 18px)}
 .scene-section.sea .distance{background:#e6f0f8;color:#365b75;border-color:#5487ab}
 .scene{border:1px solid #cbc3ac;background:#f9f6ed;border-radius:11px;padding:8px;box-shadow:0 2px 8px #403c2410;position:relative}
-.scene-placeholder{aspect-ratio:3.6;background:#e1e8d9;border:1px dashed #a3b49e;border-radius:6px;display:grid;place-content:center;text-align:center;color:#63765f;min-height:88px;padding:8px;font-size:13px}
-.sea .scene-placeholder{background:#e1eaf0;border-color:#98b8cc;color:#4c748e}
+
+
 .scene figcaption{font-size:14px;font-weight:700;padding:6px 4px 2px;line-height:1.4}
 .scene figcaption small{font-size:11px;display:block;font-weight:400;color:var(--muted);margin-top:3px}
 .scene-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--road-w) minmax(0,1fr);column-gap:var(--gap);align-items:stretch}
 .scene-grid .scene{grid-column:1}.scene-grid .guide{grid-column:3}
-.scene-grid .scene-placeholder{aspect-ratio:.85;min-height:160px}
+
 .guide{min-width:0;border:1px solid #b9c7b6;background:var(--sage);border-radius:11px;padding:13px}
 .guide h3{margin:0 0 9px;font-size:15px;color:var(--green);line-height:1.4;overflow-wrap:anywhere}
 .guide p{font-size:13px;margin:0;line-height:1.6}
@@ -173,8 +173,8 @@ main{padding:0 9px 25px}.intro{padding:22px 0 12px}.intro small{font-size:11px}
 .node{width:10px;height:10px}
 .art{padding:4px;border-radius:8px}.art-slot{aspect-ratio:1.25;min-height:66px;padding:4px}.art-slot span{font-size:11px}.art figcaption{font-size:10px;margin:4px 0 1px}
 .interval{min-height:28px;padding:3px 0}.distance{font-size:10px;padding:2px 8px}
-.scene-section{padding:5px 0}.scene{padding:5px;border-radius:8px}.scene-placeholder{aspect-ratio:2.6;min-height:75px;font-size:11px}.scene figcaption{font-size:12px;padding:4px 2px 1px}.scene figcaption small{font-size:10px}
-.scene-grid .scene-placeholder{aspect-ratio:.72;min-height:120px}
+.scene-section{padding:5px 0}.scene{padding:5px;border-radius:8px}.scene figcaption{font-size:12px;padding:4px 2px 1px}.scene figcaption small{font-size:10px}
+
 .guide{padding:7px;border-radius:8px}.guide h3{font-size:12px;margin-bottom:6px}.guide p,.guide dl{font-size:10px}.guide dl{margin-top:6px}.guide dt{margin-top:6px}
 .end{padding:10px 0}.end button{font-size:14px;padding:7px 14px}
 dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-width:none;max-height:85dvh;border-radius:17px 17px 0 0;padding-bottom:env(safe-area-inset-bottom)}
@@ -183,9 +183,9 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
 @media(max-width:350px){.brand{display:none}.summary{font-size:10px}.card-body{padding:7px 5px}.card-band small{display:none}.num{width:23px;height:23px;font-size:12px}.name{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* 規模は色・カードの余白・面積・街道ノードで表現。街道の中心線は維持する。 */
-.scale-legend{text-align:center;padding:4px 0 13px;color:var(--muted);font-size:11px}
-.scale-legend-items{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
-.scale-key{font-size:11px;padding:4px 8px;border-radius:5px;font-weight:700;color:white;background:var(--tier-color)}
+
+
+
 .scale-explain{margin:6px 0 2px}
 .scale-more{font-size:11px;line-height:1.45;max-width:420px;margin:auto;text-align:center}.scale-more summary{cursor:pointer;color:var(--green)}.scale-more p{margin:3px 0}
 .tier-xl{--tier-color:#174d39;--tier-edge:#957744}
@@ -214,7 +214,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
 .station.right .station-card,.station.left .art{justify-self:start}
 }
 @media(max-width:600px){
-.scale-key{font-size:10px;padding:3px 6px}.scale-legend{padding:3px 0 9px}
+
 .scale-stats{font-size:10px;gap:3px 5px;padding:5px 4px;margin-top:6px}
 .station.tier-xl{padding-block:16px}.station.tier-xl .card-body{padding-block:19px}
 .station.tier-xl .card-band{min-height:35px;font-size:12px}
@@ -618,7 +618,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
 <main>
   <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。道中の名画10点を収録。現代写真は追加予定です。</small></section>
   <div class="route" id="route"></div>
-  <footer class="footer">Visual Lab Social｜試作 v2.2<br>所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画10点はWikimedia Commonsの個別画像ページでCC0またはPublic Domainを確認。作者・画題・出典・利用条件は各拡大画面および landscape_manifest.json に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></footer>
+  <footer class="footer">Visual Lab Social｜試作 v2.3<br>所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画10点はWikimedia Commonsの個別画像ページでCC0またはPublic Domainを確認。作者・画題・出典・利用条件は各作品の拡大鑑賞画面に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></footer>
 </main>
 <dialog id="detail" aria-labelledby="detailName">
   <div class="detail-head"><span id="detailNumber" class="num"></span><span class="name-block"><span id="detailName" class="name"></span><span id="detailReading" class="reading"></span></span><button class="close" id="closeDetail" type="button" aria-label="詳細を閉じる">×</button></div>
@@ -1121,7 +1121,21 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "commonsPageId": 191435214,
         "sourceLicenseLabel": "Public domain",
         "checked": "2026-12-18"
-      }
+      },
+      "guide": [
+        [
+          "地形・街道",
+          "山が駿河湾に迫り、海と崖に挟まれた狭い地形。現在も交通が集中する場所です。"
+        ],
+        [
+          "江戸の旅",
+          "由比と興津を結ぶ難所。旅人は峠道を進み、眼下の海と富士山を望みました。"
+        ],
+        [
+          "今に残る見どころ",
+          "薩埵峠の展望台から、富士山・駿河湾と東海道本線、国道1号、東名高速道路を見渡せます。"
+        ]
+      ]
     },
     {
       "after": 20,
@@ -1231,7 +1245,21 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "commonsPageId": 67986064,
         "sourceLicenseLabel": "Public domain",
         "checked": "2026-12-18"
-      }
+      },
+      "guide": [
+        [
+          "地形・街道",
+          "浜名湖が遠州灘とつながる今切口。水路が街道を隔てます。"
+        ],
+        [
+          "江戸の旅",
+          "橋がなかったため、舞阪と新居を渡し舟で結びました。新居では関所の検査がありました。"
+        ],
+        [
+          "今に残る見どころ",
+          "舞坂宿脇本陣や北雁木の渡船場跡、新居関所。現在は橋で今切口を越えられます。"
+        ]
+      ]
     },
     {
       "after": 41,
@@ -1259,7 +1287,21 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "commonsPageId": 52730895,
         "sourceLicenseLabel": "Public domain",
         "checked": "2026-12-18"
-      }
+      },
+      "guide": [
+        [
+          "地形・街道",
+          "尾張の熱田から伊勢の桑名へ。伊勢湾北部を渡る海上区間です。"
+        ],
+        [
+          "江戸の旅",
+          "宮宿と桑名宿を海路で結ぶ渡し船。風や潮に左右される船旅でした。"
+        ],
+        [
+          "今に残る見どころ",
+          "熱田・宮の渡し公園の常夜灯と鐘楼、桑名・七里の渡跡の伊勢国一の鳥居。"
+        ]
+      ]
     },
     {
       "after": 48,
@@ -2889,7 +2931,8 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "accession": "PR.972.63.1",
       "museum": "Hood Museum of Art, Dartmouth College",
       "rights": "Public Domain Mark 1.0",
-      "museumUrl": "https://hoodmuseum.dartmouth.edu/objects/pr.972.63.1"
+      "museumUrl": "https://hoodmuseum.dartmouth.edu/objects/pr.972.63.1",
+      "note": "朝焼けの日本橋を渡る大名行列と、手前で行き交う魚売り。江戸の一日の始まりと東海道の旅の始まりが重なります。"
     },
     {
       "title": "品川 日之出",
@@ -3536,13 +3579,22 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "accession": "PR.972.63.55",
       "museum": "Hood Museum of Art, Dartmouth College",
       "rights": "Public Domain Mark 1.0",
-      "museumUrl": "https://hoodmuseum.dartmouth.edu/objects/pr.972.63.55"
+      "museumUrl": "https://hoodmuseum.dartmouth.edu/objects/pr.972.63.55",
+      "note": "橋の上を行き交う人々、鴨川の流れと京都の町並み、遠くの山々。長い街道の旅が都の風景へとつながります。"
     }
   ],
   "artSources": [
     {
       "name": "知足美術館「東海道五十三次」歌川広重・保永堂版（画題・作品解説）",
       "url": "https://chisoku.jp/collection/utagawa/"
+    },
+    {
+      "name": "知足美術館「日本橋 朝之景」",
+      "url": "https://chisoku.jp/tokaido/00_nihombashi/"
+    },
+    {
+      "name": "知足美術館「京師 三条大橋」",
+      "url": "https://chisoku.jp/tokaido/54_keishi/"
     }
   ],
   "sceneSources": [
@@ -3581,6 +3633,26 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     {
       "name": "日本歴史地名大系「鈴鹿峠」",
       "url": "https://kotobank.jp/word/%E9%88%B4%E9%B9%BF%E5%B3%A0-83821"
+    },
+    {
+      "name": "静岡市観光ナビ「薩埵峠」",
+      "url": "https://www.visit-shizuoka.com/feature/detail_16.html"
+    },
+    {
+      "name": "浜松市「まいさか歴史散歩」",
+      "url": "https://www.city.hamamatsu.shizuoka.jp/w-shinko/yeel/2021/vol9/maisaka.html"
+    },
+    {
+      "name": "湖西市「新居関所について」",
+      "url": "https://www.city.kosai.shizuoka.jp/soshikiichiran/kanko/1_2/bunkazai/15497.html"
+    },
+    {
+      "name": "名古屋市熱田区「七里の渡し」",
+      "url": "https://www.city.nagoya.jp/atsuta/miryoku/1022287/1022299/1022302.html"
+    },
+    {
+      "name": "三重県観光連盟「七里の渡跡」",
+      "url": "https://www.kankomie.or.jp/spot/1851"
     }
   ],
   "profileSources": [

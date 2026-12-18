@@ -1,4 +1,4 @@
-# Visual Lab Social｜東海道五十三次 v2.2
+# Visual Lab Social｜東海道五十三次 v2.3
 
 ## 開き方
 ZIPを解凍し、index.html を開いてください。images フォルダは index.html と同じ階層に配置します。GitHub Pagesへはこのフォルダの中身をそのまま配置できます。
@@ -25,3 +25,9 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - 参考： [文化庁 著作権制度](https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/) / [Met Open Access](https://www.metmuseum.org/hubs/open-access) / [Commons PD-Art](https://commons.wikimedia.org/wiki/Template:PD-Art) / [国立国会図書館 転載](https://www.ndl.go.jp/help/utilizing)
 - 権太坂、箱根、鈴鹿峠など、画題と挿入地点が完全に同一と断定できない作品には、範囲や違いの説明を付記。
 - GitHubで既存のv2.1から更新する場合は index.html、README.md、landscape_manifest.json、images/landscape/ の10点を追加・上書き。既存 images/ukiyoe/ は変更不要。
+
+## v2.3
+- 日本橋・三条大橋の鑑賞ポイントを補完。55作品すべてに短い作品解説を収録。
+- 薩埵峠・今切の渡し・七里の渡しの道中案内に地形、江戸の旅、現代の見どころを追加。参考資料を追記。数値のない標高・勾配グラフは追加していません。
+- フッターの内部ファイル名を読者向け表現に修正。未使用の画像プレースホルダーと規模凡例のCSSのみ削除し、他のCSSは維持。
+- v2.2からGitHubを更新する場合は index.html の上書きのみで表示に反映されます（README.md は任意更新）。画像・画像マニフェスト変更なし。
