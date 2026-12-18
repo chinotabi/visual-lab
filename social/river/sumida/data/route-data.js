@@ -920,43 +920,49 @@ const ROUTE_DATA = {
       ],
       [
         "左",
-        "grass",
+        "meadow",
         ""
       ]
     ],
     "1": [
       [
         "左",
-        "apartments",
+        "levee",
         ""
       ]
     ],
     "2": [
       [
         "左",
-        "trees",
+        "sports",
         ""
       ]
     ],
     "3": [
       [
         "左",
-        "houses",
+        "residential",
         ""
       ]
     ],
     "4": [
       [
         "左",
-        "grass",
+        "meadow",
         ""
       ]
     ],
-    "5": [],
+    "5": [
+      [
+        "左",
+        "residential",
+        ""
+      ]
+    ],
     "6": [
       [
         "左",
-        "houses",
+        "warehouse",
         ""
       ]
     ],
@@ -968,7 +974,7 @@ const ROUTE_DATA = {
       ],
       [
         "左",
-        "apartments",
+        "downtown",
         ""
       ]
     ],
@@ -980,7 +986,7 @@ const ROUTE_DATA = {
       ],
       [
         "右",
-        "terrace",
+        "parkview",
         ""
       ]
     ],
@@ -988,6 +994,11 @@ const ROUTE_DATA = {
       [
         "右",
         "terrace",
+        ""
+      ],
+      [
+        "左",
+        "parkview",
         ""
       ]
     ],
@@ -1012,7 +1023,13 @@ const ROUTE_DATA = {
         "東京ミズマチ"
       ]
     ],
-    "14": [],
+    "14": [
+      [
+        "左",
+        "downtown",
+        ""
+      ]
+    ],
     "15": [
       [
         "左",
@@ -1023,7 +1040,7 @@ const ROUTE_DATA = {
     "16": [
       [
         "左",
-        "trees",
+        "walk",
         ""
       ]
     ],
@@ -1039,6 +1056,11 @@ const ROUTE_DATA = {
         "右",
         "terrace",
         "浜町の水辺"
+      ],
+      [
+        "左",
+        "downtown",
+        ""
       ]
     ],
     "19": [
@@ -1080,7 +1102,7 @@ const ROUTE_DATA = {
       ],
       [
         "右",
-        "terrace",
+        "walk",
         ""
       ]
     ],
@@ -1094,11 +1116,25 @@ const ROUTE_DATA = {
     "25": [
       [
         "左",
-        "apartments",
+        "towers",
         ""
       ]
     ],
     "26": [
+      [
+        "左",
+        "bayfront",
+        ""
+      ]
+    ],
+    "8": [
+      [
+        "左",
+        "shopping",
+        ""
+      ]
+    ],
+    "21": [
       [
         "左",
         "offices",
