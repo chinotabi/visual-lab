@@ -1,4 +1,4 @@
-# Visual Lab Social｜東海道五十三次 v2.6
+# Visual Lab Social｜東海道五十三次 v2.7
 
 ## 開き方
 ZIPを解凍し、index.html を開いてください。images フォルダは index.html と同じ階層に配置します。GitHub Pagesへはこのフォルダの中身をそのまま配置できます。
@@ -49,3 +49,7 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - 琵琶湖、江の島（参詣道の先）、潮見坂、豊川、間の宿有松、木曽三川河口域、逢坂山の簡易SVGを追加。御油の松並木・天竜川・矢作川の既存描画は維持。模式図は方角・縮尺非準拠。
 - 公開画像の利用条件を2026年12月18日に確認。MetのJP70・JP49はCC0、箱根はCommonsのPublic Domain Mark、御油はMK&GのPublic Domain Mark。JP70と御油は作品外の撮影チャートのみ除去。作品部分は切り抜かず、色補正なしでWebP変換。
 - v2.5からのGitHub更新：index.html、landscape_manifest.json、README.md、images/landscape/02_gontazaka.webp、03_hakone.webp、11_himekaido.webp、12_seta.webp を上書き・追加。既存保永堂版55点は変更不要。
+
+## v2.7
+- 全幅の道中案内（琵琶湖・瀬田の唐橋）にも案内見出しと本文のCSSを適用。既定のdd字下げを解除し、スマホの文字サイズと余白を他の鑑賞ポイントと統一。
+- v2.6からの更新は index.html の上書きのみで反映（README.mdは任意）。画像・データは変更なし。
