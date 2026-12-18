@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e5641">
-<title>東海道五十三次｜Visual Lab Social</title>
+<title>東海道五十三次 街道絵巻｜Visual Lab Social</title>
 <style>
 :root{--paper:#f4f1e6;--green:#1e5641;--deep:#174333;--sage:#e3ebde;--ink:#263d31;--muted:#687267;--line:#d4cbbb;--road:#b9aa86;--sea:#5487ab;--road-w:30px;--gap:15px;--header-h:120px;color-scheme:light}
 *{box-sizing:border-box}
@@ -14,10 +14,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-ap
 button,select{font:inherit;color:inherit} button{cursor:pointer} button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bb8836;outline-offset:3px}
 header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #123527;box-shadow:0 2px 8px #17352818;padding-top:env(safe-area-inset-top)}
 .header-inner{max-width:1000px;margin:auto;padding:10px 18px 12px}
-.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand-row{display:block}
 .brand-row h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.2vw,30px);margin:0;line-height:1.2;letter-spacing:.06em}
 .brand-row small{font-size:10px;color:#d6e0d4;letter-spacing:.04em;display:block;margin-top:5px}
-.brand{font-size:11px;border:1px solid #aebfa6;border-radius:22px;padding:5px 10px;color:#e3ebde;white-space:nowrap}
+.brand{display:block;font-size:11px;font-weight:650;letter-spacing:.07em;color:#d6e0d4;margin:0 0 5px;line-height:1.2}
 .controls{display:flex;align-items:center;gap:8px;margin-top:10px}
 .controls select{flex:1;min-width:0;appearance:auto;border:1px solid #73917e;border-radius:7px;background:#285e48;color:#fff;padding:7px 8px;font-size:13px}
 .jump{border:1px solid #73917e;border-radius:7px;background:transparent;color:#fff;padding:7px 10px;font-size:13px;white-space:nowrap}
@@ -158,7 +158,7 @@ dialog::backdrop{background:#142c23aa}
 .detail-return{margin-top:20px;border:1px solid var(--green);background:var(--green);color:white;width:100%;padding:12px;border-radius:8px;font-weight:650}
 @media(max-width:600px){
 :root{--road-w:17px;--gap:6px}
-.header-inner{padding:9px 12px 10px}.brand{font-size:9px;padding:4px 7px}.brand-row small{font-size:10px}
+.header-inner{padding:9px 12px 10px}.brand{font-size:10px;margin-bottom:4px}.brand-row small{font-size:10px}
 .controls{gap:5px;margin-top:8px}.controls select{font-size:12px;padding:7px 4px}.jump{font-size:12px;padding:7px}.progress{font-size:11px}
 main{padding:0 9px 25px}.intro{padding:22px 0 12px}.intro small{font-size:11px}
 .region{padding:13px 0 8px}.region span{font-size:11px;padding:4px 9px}
@@ -180,7 +180,7 @@ main{padding:0 9px 25px}.intro{padding:22px 0 12px}.intro small{font-size:11px}
 dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-width:none;max-height:85dvh;border-radius:17px 17px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 .detail-head{padding:15px}.detail-body{padding:15px}.detail-head .name{font-size:21px}
 }
-@media(max-width:350px){.brand{display:none}.summary{font-size:10px}.card-body{padding:7px 5px}.card-band small{display:none}.num{width:23px;height:23px;font-size:12px}.name{font-size:14px}}
+@media(max-width:350px){.brand-row h1{font-size:19px;letter-spacing:.035em}.summary{font-size:10px}.card-body{padding:7px 5px}.card-band small{display:none}.num{width:23px;height:23px;font-size:12px}.name{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* 規模は色・カードの余白・面積・街道ノードで表現。街道の中心線は維持する。 */
 
@@ -714,14 +714,20 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
  .branch-scene-tag{font-size:11px}
 }
 
+ .controls select,.controls .jump{height:auto;min-height:38px;line-height:1.4;padding-block:4px}
+.controls select{appearance:auto;font:14px sans-serif;height:40px;padding:0 5px}
+.footer .notice{margin:0 auto 16px;text-align:left;color:var(--ink);background:var(--sage);border-left:3px solid var(--green);border-radius:4px;padding:13px 16px;font-size:13px;line-height:1.8}
+.notice strong{display:block;color:var(--green);font-size:14px}
+.footer a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header id="header">
   <div class="header-inner">
     <div class="brand-row">
-      <div><h1>東海道五十三次</h1><small>江戸から京へ、絵で旅する五十五景</small></div>
-      <span class="brand">知の旅 · Social</span>
+      <span class="brand">Visual Lab Social</span>
+      <h1>東海道五十三次 街道絵巻</h1>
+      <small>浮世絵でたどる、江戸から京への旅</small>
     </div>
     <nav class="controls" aria-label="街道ナビゲーション">
       <select id="area" aria-label="エリアへ移動"><option value="">エリア選択</option></select>
@@ -732,11 +738,12 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   </div>
 </header>
 <main>
-  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。道中の名画12点（本街道11点・脇街道1点）を収録。現代写真は追加予定です。</small></section>
+  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。道中の名画12点（本街道11点・脇街道1点）を収録。</small></section>
   <div class="route" id="route"></div>
   <footer class="footer">
-    <details class="footer-sources"><summary>参考資料・画像出典・利用条件</summary><div class="footer-sources-content">所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画12点は所蔵機関またはWikimedia CommonsでCC0またはPublic Domainを確認。撮影用カラーチャートがある2点は作品外のチャートのみを除去。作者・画題・出典・利用条件は各作品の拡大鑑賞画面に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></div></details>
-    <p class="footer-version">Visual Lab Social｜試作 v2.7</p>
+    <aside class="notice" aria-label="ご利用にあたって"><strong>ご利用にあたって</strong>この絵巻は、街道の歴史や地理を学び、浮世絵を楽しむためのガイドです。掲載情報の正確性・完全性・最新性を保証するものではありません。距離は江戸時代の里程を換算した目安で、図は実際の道順とは異なります。お出かけの際は、交通機関や自治体の公式情報で運行状況や通行規制をご確認ください。</aside>
+    <details class="footer-sources"><summary>参考資料・画像出典・利用条件</summary><div class="footer-sources-content">所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>ふりがなは地名部分の読みを示します。宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>秋野よう・350ml.netの距離表を<a href="https://creativecommons.org/licenses/by/2.1/jp/">CC BY 2.1 JP</a>に基づき利用し、里程を間・kmに換算して区間距離と京からの距離を算出しました。端数処理のため合計が一致しない場合があります。<br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画12点は所蔵機関またはWikimedia Commonsの権利表示に基づいて掲載しています。<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>は権利放棄等のための仕組みで、Public Domain Markは著作権による制約が知られていないことを示す表示です。撮影用カラーチャートがある2点は作品外のチャートのみを除去。作者・画題・出典・利用条件は各作品の拡大鑑賞画面に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></div></details>
+    <p class="footer-version">Visual Lab Social｜v2.9</p>
   </footer>
 </main>
 <dialog id="detail" aria-labelledby="detailName">
@@ -853,7 +860,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "summary": "浜名湖の東側の宿。\n今切の渡しの船が出た。"
     },
     "31": {
-      "summary": "浜名湖西側の渡船の宿。\n新居関所で通行を改めた。"
+      "summary": "浜名湖西岸の渡し場。\n新居関所で通行を調べた。"
     },
     "41": {
       "summary": "熱田神宮の門前町。\n七里の渡しの出発地。"
@@ -874,7 +881,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "summary": "遊行寺の門前町。\n江の島参詣の道が分かれる。"
     },
     "7": {
-      "summary": "相模川を越えた平地の宿。\n八幡宮の門前に市が立つ。"
+      "summary": "相模川を渡った先の宿。\n高麗山を望む道が続く。"
     },
     "8": {
       "summary": "相模湾に面する宿。\n松並木の道が旅人を迎える。"
@@ -910,16 +917,16 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "summary": "宇津ノ谷峠の手前の宿。\nとろろ汁が名物。"
     },
     "21": {
-      "summary": "宇津ノ谷峠を越えた宿。\n朝比奈川沿いに開けた。"
+      "summary": "宇津ノ谷峠を越えた宿。\n大旅籠の柏屋が残る。"
     },
     "22": {
-      "summary": "田中城の城下に発展。\n市が立つ商業の町だった。"
+      "summary": "問屋場で人馬を継いだ宿。\n市が立つ商業の町だった。"
     },
     "23": {
       "summary": "大井川の東岸にある宿。\n川留めで旅人が滞在した。"
     },
     "24": {
-      "summary": "大井川西岸の宿場。\nここから遠江国へ進む。"
+      "summary": "遠江国に入って最初の宿。\n西には金谷坂が続く。"
     },
     "25": {
       "summary": "小夜の中山の麓の宿。\n夜泣石の伝説が伝わる。"
@@ -1251,7 +1258,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         ],
         [
           "今に残る見どころ",
-          "薩埵峠の展望台から、富士山・駿河湾と東海道本線、国道1号、東名高速道路を見渡せます。"
+          "薩埵峠の展望台から富士山と駿河湾を一望できます。訪問前に静岡市の通行規制情報をご確認ください。"
         ]
       ]
     },
@@ -1331,7 +1338,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "originalImage": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E9%87%91%E8%B0%B7%E3%81%AE%E4%B8%8D%E4%BA%8C-Fuji_Seen_from_Kanaya_on_the_T%C5%8Dkaid%C5%8D_%28T%C5%8Dkaid%C5%8D_Kanaya_no_Fuji%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei_MET_DP141070.jpg",
         "rights": "CC0 1.0",
         "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "museumUrl": "https://www.metmuseum.org/",
+        "museumUrl": "https://www.metmuseum.org/art/collection/search/56365",
         "commonsPageId": 58778131,
         "sourceLicenseLabel": "CC0",
         "checked": "2026-12-18"
@@ -1393,7 +1400,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "date": "1855年",
         "museum": "ハンブルク美術工芸博物館（MK&G）",
         "accession": "IE1898.57",
-        "note": "柳のある水辺、山道と旅人。御油付近から本坂通を望む風景で、浜名湖北岸を通る脇往還を紹介します。東海道本線上の峠ではありません。",
+        "note": "柳のある水辺から、山道を行く旅人へと目を移してみましょう。本坂峠は浜名湖の北を通る脇街道、本坂通の峠です。",
         "image": "images/landscape/11_himekaido.webp",
         "width": 643,
         "height": 969,
@@ -1503,7 +1510,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "series": "諸国瀧廻り",
         "date": "1832年頃",
         "museum": "メトロポリタン美術館",
-        "accession": "DP141258",
+        "accession": "JP2926",
         "note": "崖から流れ落ちる滝と参拝者。北斎が描いたのは鈴鹿峠頂上ではなく、坂下宿の清滝観音。峠越えを控えた宿場の信仰と景観を伝えます。",
         "image": "images/landscape/10_suzuka.webp",
         "width": 1130,
@@ -1512,7 +1519,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "originalImage": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Kiyotaki_Kannon_Waterfall_at_Sakanoshita_on_the_T%C5%8Dkaid%C5%8D_MET_DP141258.jpg",
         "rights": "CC0 1.0",
         "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "museumUrl": "https://www.metmuseum.org/",
+        "museumUrl": "https://www.metmuseum.org/art/collection/search/56141",
         "commonsPageId": 110567108,
         "sourceLicenseLabel": "CC0",
         "checked": "2026-12-18"
@@ -2489,8 +2496,8 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   ],
   "landmarkSources": [
     {
-      "name": "川崎宿起立400年・東海道の名所資料",
-      "url": "https://kawasakishuku400.jp/wp-content/uploads/2023/10/a1ca7af796f42cf3d4f3bcb1a985457d.pdf"
+      "name": "川崎市「江戸時代から明治時代へ」",
+      "url": "https://www.city.kawasaki.jp/kawasakiu18/page/0000001399.html"
     },
     {
       "name": "国土交通省・神奈川の東海道名所",
@@ -2782,7 +2789,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   ],
   "distanceSources": [
     {
-      "name": "秋野よう・350ml.net「東海道53次距離表」（宿村大概帳に基づく集計、CC BY 2.1 JP）",
+      "name": "秋野よう・350ml.net「東海道53次 距離表」",
       "url": "https://350ml.net/labo/tokaido/kyori.html"
     },
     {
@@ -3255,7 +3262,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     },
     {
       "title": "戸塚 元町別道",
-      "note": "「左かまくら道」の道標に注目。馬を降りる客と茶屋の人々が休憩のひとときを伝えます。",
+      "note": "鎌倉への道を示す道標に注目。茶屋の前には馬を囲んで人々が集まっています。",
       "image": "images/ukiyoe/05_totsuka.webp",
       "width": 1200,
       "height": 810,
@@ -3555,7 +3562,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     },
     {
       "title": "舞坂 今切真景",
-      "note": "手前の帆や杭、遠くの富士山が水辺の奥行きをつくります。",
+      "note": "手前の杭から水面をたどると、岩山の向こうに富士山が小さく見えます。",
       "image": "images/ukiyoe/30_maisaka.webp",
       "width": 1200,
       "height": 824,
@@ -3567,7 +3574,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     },
     {
       "title": "荒井 渡舟ノ図",
-      "note": "船に掲げた旗や吹き流しから、舟旅の風を感じ取れます。",
+      "note": "手前の舟から奥の帆柱へと目を移すと、水路を進む一行の長さがわかります。",
       "image": "images/ukiyoe/31_arai.webp",
       "width": 1200,
       "height": 750,
@@ -3795,7 +3802,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     },
     {
       "title": "水口 名物干瓢",
-      "note": "夕顔の皮をむき、干す人々から、名物の干瓢づくりが見えてきます。",
+      "note": "ユウガオの実を細長くむいて干す人々。水口名物のかんぴょうができるまでを一枚に描いています。",
       "image": "images/ukiyoe/50_minakuchi.webp",
       "width": 1200,
       "height": 815,
@@ -3910,8 +3917,8 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "url": "https://www.visit-shizuoka.com/feature/detail_16.html"
     },
     {
-      "name": "浜松市「まいさか歴史散歩」",
-      "url": "https://www.city.hamamatsu.shizuoka.jp/w-shinko/yeel/2021/vol9/maisaka.html"
+      "name": "浜松市「舞阪支所地域カルテ」",
+      "url": "https://www.city.hamamatsu.shizuoka.jp/ms-kyodo/chiiki-karte.html"
     },
     {
       "name": "湖西市「新居関所について」",
@@ -4091,7 +4098,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     {
       "station": "藤枝駅・静岡駅",
       "line": "JR東海道線",
-      "access": "中部国道線のバスで岡部宿大旅籠柏屋方面へ。",
+      "access": "中部国道線のバスで「岡部宿柏屋前」へ。",
       "source": "https://visit-suruga.com/spots/history-culture/kashibaya/"
     },
     {
@@ -4288,7 +4295,7 @@ const distanceText=k=>oldDistance(k)+'（約'+km(k)+'）';
 const distanceLabel=i=>distanceText(segment(i));
 const locationOf=i=>data.locations[i];
 const modern=i=>locationOf(i).prefecture+locationOf(i).municipality;
-const reading=i=>locationOf(i).reading+(endpoints(i)?"":"じゅく");
+const reading=i=>locationOf(i).reading;
 const landmarksFor=i=>data.landmarks.filter(l=>l.station===i);
 const scaleOf=i=>data.stationScale[i];
 const tierOf=i=>{const v=scaleOf(i);return v?data.scaleRules.find(r=>v.houses>=r.houses||v.hatago>=r.hatago):null};
