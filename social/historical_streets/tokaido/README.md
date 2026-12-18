@@ -1,4 +1,4 @@
-# Visual Lab Social｜東海道五十三次 v2.1
+# Visual Lab Social｜東海道五十三次 v2.2
 
 ## 開き方
 ZIPを解凍し、index.html を開いてください。images フォルダは index.html と同じ階層に配置します。GitHub Pagesへはこのフォルダの中身をそのまま配置できます。
@@ -8,7 +8,7 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - Hood Museum of Art, Dartmouth College 所蔵、収蔵番号 PR.972.63.1–55。
 - Wikimedia Commons各ファイルページのPublic Domain Mark 1.0を確認。画像の出典・収蔵番号・美術館の作品情報は image_manifest.json とHTMLの拡大鑑賞画面に収録。
 - 画像はWikimedia Commonsの1280pxサムネイルから横幅1200pxに縮小し、WebP（品質86）に変換。作品のトリミングや色補正は行っていません。高解像度原画像は出典リンクから参照できます（ZIPにTIFF原画像は含みません）。
-- images/landscape と images/modern は後日追加用のフォルダです。
+- images/landscape に道中の名画10点を収録。images/modern は後日追加用です。
 - HTMLの画像は相対パス参照。初期表示で不要な画像は遅延読み込み。
 
 出典カテゴリ：[Hood Museum of Art, Hōeidō edition](https://commons.wikimedia.org/wiki/Category:The_Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D_(Hoeid%C5%8D_Edition,_Hood_Museum_of_Art))
@@ -17,3 +17,11 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - 宿場詳細を絵巻に合わせて再構成（額装された浮世絵、旧国・現住所、里程、宿場規模、史跡、現代交通）。
 - 全55地点に鉄道のアクセス拠点・路線・宿場への行き方を収録。具体的なバス停などを確認した地点には参考リンクを付記しました。最寄り駅の厳密な距離計測、時刻表、運賃、IC情報は未収録です。
 - 名物・現代写真の仮表示は詳細から一旦省略しました。
+
+## v2.2 道中の名画
+- 道中の風景画10ヶ所を、広重・北斎の実在する別作品で収録（保永堂版55点は維持）。原画を忠実に表示するため切り抜き・色補正はせず、WebPに縮小変換。長辺最大1600px。
+- 各作品の画像ページ、作者、所蔵機関、利用条件を拡大表示および landscape_manifest.json に収録。出典画像はリンク先で確認可。
+- 著作権確認日：2026年12月18日。北斎1849年没、広重1858年没。日本の著作権保護期間は満了。画像はWikimedia Commonsの各ファイルのライセンス表示・公開情報を確認し、CC0 1.0またはPublic Domainを選定。日本の保護期間は文化庁、国会図書館の案内参照。画像の出典を明示し、所蔵機関の推奨するクレジットにも配慮。
+- 参考： [文化庁 著作権制度](https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/) / [Met Open Access](https://www.metmuseum.org/hubs/open-access) / [Commons PD-Art](https://commons.wikimedia.org/wiki/Template:PD-Art) / [国立国会図書館 転載](https://www.ndl.go.jp/help/utilizing)
+- 権太坂、箱根、鈴鹿峠など、画題と挿入地点が完全に同一と断定できない作品には、範囲や違いの説明を付記。
+- GitHubで既存のv2.1から更新する場合は index.html、README.md、landscape_manifest.json、images/landscape/ の10点を追加・上書き。既存 images/ukiyoe/ は変更不要。

@@ -579,6 +579,25 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
  .detail-counts{gap:4px}
 }
 
+
+/* v2.2: 道中の名画。作品の縦横比を保つ。 */
+.scene-art .scene-art-button{border:1px solid #c7b99e;background:#f1ead9}
+.scene-art .scene-art-button img{display:block;width:100%;height:auto;object-fit:contain}
+.scene-art figcaption{text-align:left;display:block;padding:8px 5px 2px;overflow-wrap:anywhere}
+.scene-place{display:block;font-size:clamp(14px,2.6vw,21px);color:var(--green);font-weight:750}
+.scene-art .scene-range{font-size:11px;color:var(--muted);margin:2px 0 7px}
+.scene-work-title{display:block;color:var(--ink);font-size:clamp(13px,2vw,17px);font-weight:750}
+.scene-art .scene-work-credit{font-size:11px;color:var(--green);line-height:1.5;margin-top:3px}
+.scene-art .scene-work-rights{font-size:10px;line-height:1.4;margin-top:4px;color:var(--muted)}
+.scene-wide-note{margin:7px 4px 3px;padding:8px 10px;border-radius:6px;background:#e3ebde;color:var(--ink);font-size:13px;line-height:1.65}
+.guide .scene-comment{margin:8px 0 0}
+@media(max-width:600px){
+ .scene-art figcaption{padding:6px 2px 2px}
+ .scene-art .scene-range,.scene-art .scene-work-credit{font-size:10px}
+ .scene-art .scene-work-rights{font-size:9px}
+ .scene-wide-note{font-size:12px;padding:7px}
+}
+
 </style>
 </head>
 <body>
@@ -597,16 +616,16 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   </div>
 </header>
 <main>
-  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。SVG風景画・現代写真は追加予定です。</small></section>
+  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。道中の名画10点を収録。現代写真は追加予定です。</small></section>
   <div class="route" id="route"></div>
-  <footer class="footer">Visual Lab Social｜試作 v2.1<br>所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>風景画の道中案内の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></footer>
+  <footer class="footer">Visual Lab Social｜試作 v2.2<br>所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画10点はWikimedia Commonsの個別画像ページでCC0またはPublic Domainを確認。作者・画題・出典・利用条件は各拡大画面および landscape_manifest.json に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></footer>
 </main>
 <dialog id="detail" aria-labelledby="detailName">
   <div class="detail-head"><span id="detailNumber" class="num"></span><span class="name-block"><span id="detailName" class="name"></span><span id="detailReading" class="reading"></span></span><button class="close" id="closeDetail" type="button" aria-label="詳細を閉じる">×</button></div>
   <div class="detail-body" id="detailContent"></div>
 </dialog>
 <dialog id="artZoom" aria-labelledby="zoomTitle">
-  <div class="detail-head zoom-head"><div><h2 id="zoomTitle"></h2><small>歌川広重・保永堂版</small></div><button type="button" class="close" id="closeZoom" aria-label="浮世絵の拡大表示を閉じる">×</button></div>
+  <div class="detail-head zoom-head"><div><h2 id="zoomTitle"></h2><small id="zoomSubtitle">歌川広重・保永堂版</small></div><button type="button" class="close" id="closeZoom" aria-label="浮世絵の拡大表示を閉じる">×</button></div>
   <div class="zoom-body" id="zoomBody"></div>
 </dialog>
 <script type="application/json" id="route-data">
@@ -868,7 +887,27 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "title": "多摩川・六郷の渡し",
       "range": "品川〜川崎",
       "layout": "wide",
-      "theme": "旅立ちの大河"
+      "theme": "旅立ちの大河",
+      "artwork": {
+        "title": "川崎 六郷のわたし",
+        "artist": "歌川広重",
+        "series": "東海道五十三次（隷書版）",
+        "date": "1847〜1852年頃",
+        "museum": "ボストン美術館",
+        "accession": "",
+        "note": "岸を離れた渡し舟と川岸の木々。広重が保永堂版とは異なる構図で六郷の渡しを描きました。",
+        "image": "images/landscape/01_rokugo.webp",
+        "width": 1400,
+        "height": 891,
+        "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Reisho_Tokaido.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/6/67/Kawasaki_Reisho_Tokaido.jpg",
+        "rights": "Public Domain Mark 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "museumUrl": "https://www.mfa.org/",
+        "commonsPageId": 58255137,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
+      }
     },
     {
       "after": 4,
@@ -911,6 +950,26 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "source": [
           0
         ]
+      },
+      "artwork": {
+        "title": "東海道程ヶ谷",
+        "artist": "葛飾北斎",
+        "series": "冨嶽三十六景",
+        "date": "1830〜1832年頃",
+        "museum": "メトロポリタン美術館",
+        "accession": "DP141025",
+        "note": "松の幹が作る奥行きの先に富士山。保土ケ谷から戸塚へ向かう坂の風景と考えられています。権太坂の特定地点を描いたとは断定できません。",
+        "image": "images/landscape/02_gontazaka.webp",
+        "width": 1400,
+        "height": 962,
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BF%9D%E5%9C%9F%E3%82%B1%E8%B0%B7-Hodogaya_on_the_T%C5%8Dkaid%C5%8D_(T%C5%8Dkaid%C5%8D_Hodogaya),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141025.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/1/1d/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BF%9D%E5%9C%9F%E3%82%B1%E8%B0%B7-Hodogaya_on_the_T%C5%8Dkaid%C5%8D_%28T%C5%8Dkaid%C5%8D_Hodogaya%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei%29_MET_DP141025.jpg",
+        "rights": "CC0 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "museumUrl": "https://www.metmuseum.org/",
+        "commonsPageId": 58779535,
+        "sourceLicenseLabel": "CC0",
+        "checked": "2026-12-18"
       }
     },
     {
@@ -961,6 +1020,26 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
           1,
           2
         ]
+      },
+      "artwork": {
+        "title": "相州箱根湖水",
+        "artist": "葛飾北斎",
+        "series": "冨嶽三十六景",
+        "date": "1830〜1832年頃",
+        "museum": "メトロポリタン美術館",
+        "accession": "JP17",
+        "note": "芦ノ湖と周囲の山々を一望する構図。箱根八里の石畳そのものではなく、峠越えで出会う箱根の景観を描いた作品です。",
+        "image": "images/landscape/03_hakone.webp",
+        "width": 1400,
+        "height": 943,
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%9B%B8%E5%B7%9E%E7%AE%B1%E6%A0%B9%E6%B9%96%E6%B0%B4-The_Lake_at_Hakone_in_Sagami_Province_(S%C5%8Dsh%C5%AB_Hakone_kosui),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140992.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/6/63/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%9B%B8%E5%B7%9E%E7%AE%B1%E6%A0%B9%E6%B9%96%E6%B0%B4-The_Lake_at_Hakone_in_Sagami_Province_%28S%C5%8Dsh%C5%AB_Hakone_kosui%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei%29_MET_DP140992.jpg",
+        "rights": "CC0 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "museumUrl": "https://www.metmuseum.org/",
+        "commonsPageId": 58758931,
+        "sourceLicenseLabel": "CC0",
+        "checked": "2026-12-18"
       }
     },
     {
@@ -995,14 +1074,54 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "source": [
           3
         ]
+      },
+      "artwork": {
+        "title": "東海道左り不二",
+        "artist": "歌川広重",
+        "series": "冨士三十六景",
+        "date": "1858年頃（翌年刊行）",
+        "museum": "米国議会図書館",
+        "accession": "",
+        "note": "大きな松の向こうに富士が見えます。京へ向かう道で富士が左手に現れる場所を、竪絵の奥行きで表現しています。",
+        "image": "images/landscape/04_hidari_fuji.webp",
+        "width": 1099,
+        "height": 1600,
+        "source": "https://commons.wikimedia.org/wiki/File:25_-_Fuji_on_the_Left_of_Tokaido_Road.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/f/fb/25_-_Fuji_on_the_Left_of_Tokaido_Road.jpg",
+        "rights": "Public Domain Mark 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "museumUrl": "https://www.loc.gov/exhibits/ukiyo-e/",
+        "commonsPageId": 5028061,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
       }
     },
     {
       "after": 16,
       "title": "薩埵峠",
       "range": "由比〜興津",
-      "layout": "wide",
-      "theme": "駿河湾と富士山"
+      "layout": "portrait",
+      "theme": "駿河湾と富士山",
+      "artwork": {
+        "title": "駿河薩多海上",
+        "artist": "歌川広重",
+        "series": "冨士三十六景",
+        "date": "1858年頃（翌年刊行）",
+        "museum": "米国議会図書館",
+        "accession": "LC-DIG-jpd-01316",
+        "note": "大きく砕ける波、岩壁と遠くの富士。薩埵峠の海岸を描いた広重晩年の作品です。",
+        "image": "images/landscape/05_satta.webp",
+        "width": 848,
+        "height": 1238,
+        "source": "https://commons.wikimedia.org/wiki/File:Hiroshige-Sea-at-Satta-Suruga-Province.png",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Hiroshige-Sea-at-Satta-Suruga-Province.png",
+        "rights": "Public Domain Mark 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "museumUrl": "https://www.loc.gov/item/2004666332/",
+        "commonsPageId": 191435214,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
+      }
     },
     {
       "after": 20,
@@ -1037,6 +1156,26 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "source": [
           4
         ]
+      },
+      "artwork": {
+        "title": "岡部 うつの山 蔦の細道",
+        "artist": "歌川広重",
+        "series": "五十三次名所図会（竪絵東海道）",
+        "date": "1855年",
+        "museum": "ロサンゼルス郡立美術館",
+        "accession": "M.66.35.21",
+        "note": "霧がかかる谷、細い道を歩く人々。宇津ノ谷に伝わる蔦の細道の景観を、縦長の画面で表現しています。江戸期の本街道と古道は区別して捉えましょう。",
+        "image": "images/landscape/06_utsunoya.webp",
+        "width": 1029,
+        "height": 1600,
+        "source": "https://commons.wikimedia.org/wiki/File:The_Road_through_the_Ivy_at_Mt._Utsu_near_Okabe_LACMA_M.66.35.21.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/1/17/The_Road_through_the_Ivy_at_Mt._Utsu_near_Okabe_LACMA_M.66.35.21.jpg",
+        "rights": "Public Domain（LACMA公開画像）",
+        "rightsUrl": "https://commons.wikimedia.org/wiki/File:The_Road_through_the_Ivy_at_Mt._Utsu_near_Okabe_LACMA_M.66.35.21.jpg",
+        "museumUrl": "https://collections.lacma.org/node/190123",
+        "commonsPageId": 27339273,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
       }
     },
     {
@@ -1044,23 +1183,83 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "title": "大井川",
       "range": "島田〜金谷",
       "layout": "wide",
-      "theme": "大河を渡る"
+      "theme": "大河を渡る",
+      "artwork": {
+        "title": "東海道金谷ノ不二",
+        "artist": "葛飾北斎",
+        "series": "冨嶽三十六景",
+        "date": "1830〜1832年頃",
+        "museum": "メトロポリタン美術館",
+        "accession": "JP2975",
+        "note": "大井川の荒い流れを人足に担がれて渡る旅人。遠景の静かな富士と、川を渡る人々の動きが対照的です。",
+        "image": "images/landscape/07_oi_river.webp",
+        "width": 1400,
+        "height": 956,
+        "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E9%87%91%E8%B0%B7%E3%81%AE%E4%B8%8D%E4%BA%8C-Fuji_Seen_from_Kanaya_on_the_T%C5%8Dkaid%C5%8D_(T%C5%8Dkaid%C5%8D_Kanaya_no_Fuji),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei_MET_DP141070.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E9%87%91%E8%B0%B7%E3%81%AE%E4%B8%8D%E4%BA%8C-Fuji_Seen_from_Kanaya_on_the_T%C5%8Dkaid%C5%8D_%28T%C5%8Dkaid%C5%8D_Kanaya_no_Fuji%29%2C_from_the_series_Thirty-six_Views_of_Mount_Fuji_%28Fugaku_sanj%C5%ABrokkei_MET_DP141070.jpg",
+        "rights": "CC0 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "museumUrl": "https://www.metmuseum.org/",
+        "commonsPageId": 58778131,
+        "sourceLicenseLabel": "CC0",
+        "checked": "2026-12-18"
+      }
     },
     {
       "after": 30,
       "title": "今切の渡し・浜名湖",
       "range": "舞阪〜新居",
-      "layout": "wide",
+      "layout": "portrait",
       "theme": "湖と海の渡し舟",
-      "sea": true
+      "sea": true,
+      "artwork": {
+        "title": "舞坂 今切海上舟渡",
+        "artist": "歌川広重",
+        "series": "五十三次名所図会（竪絵東海道）",
+        "date": "1855年",
+        "museum": "米国議会図書館",
+        "accession": "LCCN 2009615168",
+        "note": "帆を張った舟が今切の水面を行き交います。宿場から宿場へ舟で渡った旅の場面を描いた別版です。",
+        "image": "images/landscape/08_imagiri.webp",
+        "width": 1105,
+        "height": 1600,
+        "source": "https://commons.wikimedia.org/wiki/File:Maisaka_LCCN2009615168.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Maisaka_LCCN2009615168.jpg",
+        "rights": "Public Domain Mark 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "museumUrl": "https://www.loc.gov/pictures/item/2009615168/",
+        "commonsPageId": 67986064,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
+      }
     },
     {
       "after": 41,
       "title": "七里の渡し",
       "range": "宮〜桑名",
-      "layout": "wide",
+      "layout": "portrait",
       "theme": "伊勢湾を渡る船旅",
-      "sea": true
+      "sea": true,
+      "artwork": {
+        "title": "宮 熱田の駅七里の渡口",
+        "artist": "歌川広重",
+        "series": "五十三次名所図会（竪絵東海道）",
+        "date": "1855年",
+        "museum": "国立国会図書館",
+        "accession": "",
+        "note": "大きな鳥居の向こうには渡し場と船。七里の渡しの洋上そのものではなく、熱田側の出発地の風景です。",
+        "image": "images/landscape/09_shichiri.webp",
+        "width": 1144,
+        "height": 1600,
+        "source": "https://commons.wikimedia.org/wiki/File:Goj%C5%ABSanTsugi-MeishoZu%27e,_Miya_by_Hiroshige.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/7/73/Goj%C5%ABSanTsugi-MeishoZu%27e%2C_Miya_by_Hiroshige.jpg",
+        "rights": "Public Domain Mark 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "museumUrl": "https://www.ndl.go.jp/help/utilizing",
+        "commonsPageId": 52730895,
+        "sourceLicenseLabel": "Public domain",
+        "checked": "2026-12-18"
+      }
     },
     {
       "after": 48,
@@ -1095,6 +1294,26 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
         "source": [
           5
         ]
+      },
+      "artwork": {
+        "title": "東海道坂ノ下清滝くわんおん",
+        "artist": "葛飾北斎",
+        "series": "諸国瀧廻り",
+        "date": "1832年頃",
+        "museum": "メトロポリタン美術館",
+        "accession": "DP141258",
+        "note": "崖から流れ落ちる滝と参拝者。鈴鹿峠の頂上ではなく、坂下周辺の清滝観音を描いた作品です。難所の周辺景観として紹介します。",
+        "image": "images/landscape/10_suzuka.webp",
+        "width": 1130,
+        "height": 1600,
+        "source": "https://commons.wikimedia.org/wiki/File:Kiyotaki_Kannon_Waterfall_at_Sakanoshita_on_the_T%C5%8Dkaid%C5%8D_MET_DP141258.jpg",
+        "originalImage": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Kiyotaki_Kannon_Waterfall_at_Sakanoshita_on_the_T%C5%8Dkaid%C5%8D_MET_DP141258.jpg",
+        "rights": "CC0 1.0",
+        "rightsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "museumUrl": "https://www.metmuseum.org/",
+        "commonsPageId": 110567108,
+        "sourceLicenseLabel": "CC0",
+        "checked": "2026-12-18"
       }
     }
   ],
@@ -3716,7 +3935,7 @@ let lastFocus=null, savedY=0, pendingBranchJump=null;
 const zoomDlg=document.getElementById('artZoom');
 let zoomLastFocus=null,zoomPreviousOverflow='',zoomScroll=0;
 function artImage(work,lazy=true){
-  const img=el('img');img.alt=work.title+'（歌川広重・保永堂版）';img.width=work.width;img.height=work.height;
+  const img=el('img');img.alt=work.title+'（'+(work.artist||'歌川広重')+'・'+(work.series||'保永堂版')+'）';img.width=work.width;img.height=work.height;
   img.loading=lazy?'lazy':'eager';img.decoding='async';img.src=work.image;return img;
 }
 function externalArtLink(text,url){
@@ -3726,6 +3945,7 @@ function openArtwork(i,btn){
   const work=data.artwork[i],body=document.getElementById('zoomBody');
   zoomLastFocus=btn;zoomPreviousOverflow=document.body.style.overflow;zoomScroll=window.scrollY;
   document.getElementById('zoomTitle').textContent=work.title;
+  document.getElementById('zoomSubtitle').textContent='歌川広重・保永堂版';
   body.replaceChildren(artImage(work,false));
   if(work.note)body.append(el('p','zoom-note',work.note));
   add(body,el('p','zoom-meta',work.museum+'｜'+work.accession+'｜'+work.rights),
@@ -4028,24 +4248,43 @@ function elevationProfile(p){
   add(card,el('p','profile-grade',p.grade),el('p','profile-note',p.note));
   return card;
 }
+function openSceneArtwork(work,btn){
+  const body=document.getElementById('zoomBody');
+  zoomLastFocus=btn;zoomPreviousOverflow=document.body.style.overflow;zoomScroll=window.scrollY;
+  document.getElementById('zoomTitle').textContent=work.title;
+  document.getElementById('zoomSubtitle').textContent=work.artist+'｜'+work.series;
+  body.replaceChildren(artImage(work,false),el('p','zoom-note',work.note));
+  add(body,el('p','zoom-meta',[work.date,work.museum,work.accession,work.rights].filter(Boolean).join('｜')),
+    add(el('div','zoom-source'),externalArtLink('作品画像・出典',work.source),externalArtLink('所蔵機関の情報',work.museumUrl),externalArtLink('画像の利用条件',work.rightsUrl)));
+  document.body.style.overflow='hidden';zoomDlg.showModal();zoomDlg.scrollTop=0;
+}
+function sceneArtButton(work){
+  const btn=el('button','art-image-button scene-art-button');btn.type='button';btn.setAttribute('aria-label',work.title+'を拡大');
+  const icon=el('span','art-zoom-icon','⌕');icon.setAttribute('aria-hidden','true');
+  add(btn,artImage(work),icon);btn.addEventListener('click',()=>openSceneArtwork(work,btn));return btn;
+}
 function sceneBlock(i,s){
-  let wrap=el('div','route-block scene-section'+(s.sea?' sea':''));
+  const wrap=el('div','route-block scene-section'+(s.sea?' sea':''));
   if(s.sea)wrap.append(add(el('div','interval'),el('span','distance','渡船区間 · '+distanceLabel(i))));
-  let fig=el('figure','scene');
-  const slot=el('div','scene-placeholder','SVG風景画｜追加予定');
-  const caption=add(el('figcaption','',s.title),el('small','',s.range+' — '+s.theme));
-  add(fig,slot,caption);
-  if(s.layout==='tall'){
-    let guide=el('aside','guide');
+  const work=s.artwork,fig=el('figure','scene scene-art');
+  const caption=add(el('figcaption'),el('span','scene-place',s.title),el('small','scene-range',s.range+' — '+s.theme),
+      el('strong','scene-work-title',work.title),el('small','scene-work-credit',work.artist+'｜'+work.series),
+      el('small','scene-work-rights',work.museum+' · '+work.rights));
+  add(fig,sceneArtButton(work),caption);
+  if(s.layout==='tall'||s.layout==='portrait'){
+    const guide=el('aside','guide');
     const dl=el('dl','guide-facts');
-    for(const [label,detail] of s.guide){
+    for(const [label,detail] of (s.guide||[])){
       dl.append(add(el('div','guide-fact'),el('dt','',label),el('dd','',detail)));
     }
-    add(guide,el('h3','','道中案内'));
+    add(guide,el('h3','',s.guide?'道中案内':'道中の名画'));
     if(s.profile)guide.append(elevationProfile(s.profile));
-    guide.append(dl);
+    if(s.guide)guide.append(dl);
+    guide.append(add(el('dl','guide-fact scene-comment'),el('dt','', '絵の見どころ'),el('dd','',work.note)));
     wrap.append(add(el('div','scene-grid'),fig,guide));
-  }else wrap.append(fig);
+  }else{
+    fig.append(el('p','scene-wide-note',work.note));wrap.append(fig);
+  }
   if(s.sea)wrap.append(add(el('div','interval'),el('span','distance','海上・渡船ルート')));
   return wrap;
 }
