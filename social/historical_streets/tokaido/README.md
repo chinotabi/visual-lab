@@ -1,4 +1,4 @@
-# Visual Lab Social｜東海道五十三次 v2.5
+# Visual Lab Social｜東海道五十三次 v2.6
 
 ## 開き方
 ZIPを解凍し、index.html を開いてください。images フォルダは index.html と同じ階層に配置します。GitHub Pagesへはこのフォルダの中身をそのまま配置できます。
@@ -8,7 +8,7 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - Hood Museum of Art, Dartmouth College 所蔵、収蔵番号 PR.972.63.1–55。
 - Wikimedia Commons各ファイルページのPublic Domain Mark 1.0を確認。画像の出典・収蔵番号・美術館の作品情報は image_manifest.json とHTMLの拡大鑑賞画面に収録。
 - 画像はWikimedia Commonsの1280pxサムネイルから横幅1200pxに縮小し、WebP（品質86）に変換。作品のトリミングや色補正は行っていません。高解像度原画像は出典リンクから参照できます（ZIPにTIFF原画像は含みません）。
-- images/landscape に道中の名画10点を収録。images/modern は後日追加用です。
+- images/landscape に道中の名画12点（本街道11点・脇街道1点）を収録。images/modern は後日追加用です。
 - HTMLの画像は相対パス参照。初期表示で不要な画像は遅延読み込み。
 
 出典カテゴリ：[Hood Museum of Art, Hōeidō edition](https://commons.wikimedia.org/wiki/Category:The_Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D_(Hoeid%C5%8D_Edition,_Hood_Museum_of_Art))
@@ -41,3 +41,11 @@ ZIPを解凍し、index.html を開いてください。images フォルダは i
 - 宿場規模による浮世絵の幅の差を廃止。全53宿の浮世絵カードを左右の列いっぱいに表示し、画題・鑑賞ポイントの文字と余白も統一。起終点と道中の名画は既存レイアウトを維持。宿場情報カードの規模表現は変更なし。
 - ページ末尾の全参考資料・画像出典・利用条件をネイティブdetailsで折りたたみ（初期状態は閉じる）。出典・注記は削除せず、開いて閲覧可能。
 - v2.4からのGitHub更新は index.html の上書きのみで反映（README.mdは任意）。画像・画像マニフェスト・データの変更なし。
+
+
+## v2.6
+- 権太坂と箱根八里の名画を、広重の「保土ヶ谷」（狂歌入東海道）と「はこね 山中夜行の図」に差し替え。
+- 御油の姫街道合流点に「御油 本野が原本坂ごへ」（脇街道の名画）、草津〜大津に「近江八景 瀬田夕照」を追加。鈴鹿峠の見出しは清滝観音を含む名称へ調整。
+- 琵琶湖、江の島（参詣道の先）、潮見坂、豊川、間の宿有松、木曽三川河口域、逢坂山の簡易SVGを追加。御油の松並木・天竜川・矢作川の既存描画は維持。模式図は方角・縮尺非準拠。
+- 公開画像の利用条件を2026年12月18日に確認。MetのJP70・JP49はCC0、箱根はCommonsのPublic Domain Mark、御油はMK&GのPublic Domain Mark。JP70と御油は作品外の撮影チャートのみ除去。作品部分は切り抜かず、色補正なしでWebP変換。
+- v2.5からのGitHub更新：index.html、landscape_manifest.json、README.md、images/landscape/02_gontazaka.webp、03_hakone.webp、11_himekaido.webp、12_seta.webp を上書き・追加。既存保永堂版55点は変更不要。
