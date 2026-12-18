@@ -719,6 +719,43 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
 .footer .notice{margin:0 auto 16px;text-align:left;color:var(--ink);background:var(--sage);border-left:3px solid var(--green);border-radius:4px;padding:13px 16px;font-size:13px;line-height:1.8}
 .notice strong{display:block;color:var(--green);font-size:14px}
 .footer a{overflow-wrap:anywhere}
+
+/* v2.10 — モバイルの下部パネルと街道表現 */
+.mobile-sheet-hint{display:none}
+.intro-distance{display:block}
+.branch-row.water-join{min-height:104px}
+.zoom-kicker{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:650;margin-bottom:3px}
+.branch-row.water-join .branch-label{color:#355e7b}
+.branch-row.water-join .branch-destination{color:#355e7b}
+.branch-row.water-join .branch-sign{width:37px;height:35px}
+@media(max-width:600px){
+ .mobile-sheet-hint{display:block}
+ #artZoom[open],#detail[open]{animation:sheet-enter .26s cubic-bezier(.2,.8,.2,1) both;overscroll-behavior:contain}
+ #artZoom .zoom-head{padding-top:12px;gap:7px}
+ #artZoom .zoom-kicker{color:#526c60}
+ #artZoom .zoom-head .close{flex-shrink:0}
+ #artZoom{max-height:90dvh;padding-bottom:env(safe-area-inset-bottom)}
+ .branch-row.water-join .branch-sign{width:29px;height:28px}
+ @keyframes sheet-enter{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+}
+@media(prefers-reduced-motion:reduce){#artZoom[open],#detail[open]{animation:none}}
+
+.terrain.terrain-left .terrain-svg{transform:scaleX(-1)}
+.terrain.terrain-left .terrain-label{right:4px;left:calc(50% + var(--road-w)/2 + 5px)}
+.branch-row.shared-branch{min-height:116px}
+.shared-label{cursor:default;gap:3px}
+.shared-label .shared-title{font-weight:600;font-size:11px;color:var(--muted)}
+.shared-road-button{padding:3px 7px;font-weight:700;font-size:13px;color:var(--green);background:var(--sage);border:1px solid #a8baaa;border-radius:5px;line-height:1.35}
+@media(max-width:600px){.branch-row.shared-branch{min-height:110px}.shared-label .shared-title{font-size:10px}.shared-road-button{font-size:12px;padding:2px 6px}}
+/* 分岐ラベルの折り返しと道路線の干渉を防ぐ */
+.branch-row{min-height:110px}
+#branch-hime-join{min-height:130px}
+@media(max-width:600px){
+ .branch-row{min-height:100px}
+ #branch-hime{min-height:114px}
+ #branch-hime-join{min-height:130px}
+ .branch-row.shared-branch{min-height:124px}
+}
 </style>
 </head>
 <body>
@@ -738,12 +775,12 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   </div>
 </header>
 <main>
-  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>宿場をタップすると詳細、浮世絵をタップすると拡大画像が開きます。<br>距離は江戸時代末期の里程を換算。道中の名画12点（本街道11点・脇街道1点）を収録。</small></section>
+  <section class="intro" id="intro"><p>日本橋から三条大橋へ <strong id="totalDistance"></strong></p><small>広重の浮世絵とともに、宿場の歴史や街道の風景をたどります。<br>宿場をタップすると詳細、浮世絵をタップすると拡大鑑賞できます。<span class="mobile-sheet-hint">スマートフォンでは画面の下から開きます。</span><span class="intro-distance">距離は江戸時代末期の里程を換算した目安です。</span></small></section>
   <div class="route" id="route"></div>
   <footer class="footer">
     <aside class="notice" aria-label="ご利用にあたって"><strong>ご利用にあたって</strong>この絵巻は、街道の歴史や地理を学び、浮世絵を楽しむためのガイドです。掲載情報の正確性・完全性・最新性を保証するものではありません。距離は江戸時代の里程を換算した目安で、図は実際の道順とは異なります。お出かけの際は、交通機関や自治体の公式情報で運行状況や通行規制をご確認ください。</aside>
-    <details class="footer-sources"><summary>参考資料・画像出典・利用条件</summary><div class="footer-sources-content">所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>ふりがなは地名部分の読みを示します。宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>秋野よう・350ml.netの距離表を<a href="https://creativecommons.org/licenses/by/2.1/jp/">CC BY 2.1 JP</a>に基づき利用し、里程を間・kmに換算して区間距離と京からの距離を算出しました。端数処理のため合計が一致しない場合があります。<br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>分岐の左右・間隔は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画12点は所蔵機関またはWikimedia Commonsの権利表示に基づいて掲載しています。<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>は権利放棄等のための仕組みで、Public Domain Markは著作権による制約が知られていないことを示す表示です。撮影用カラーチャートがある2点は作品外のチャートのみを除去。作者・画題・出典・利用条件は各作品の拡大鑑賞画面に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></div></details>
-    <p class="footer-version">Visual Lab Social｜v2.9</p>
+    <details class="footer-sources"><summary>参考資料・画像出典・利用条件</summary><div class="footer-sources-content">所在地は2026年12月18日時点の行政区名で表示。<br>現代の交通は旧宿場への代表的なアクセス拠点です。参考：<a href="https://kaido-walking.com/kaido/kaido.php?kaido_id=1001" target="_blank" rel="noopener noreferrer">街道歩きの情報</a>、各地の観光情報（詳細画面に掲載）。<br>ふりがなは地名部分の読みを示します。宿場の読み・旧国・現在地の参考：<span id="locationSources"></span><br>距離は『東海道宿村大概帳』の里程に基づき、1里＝36町、1町＝60間、1間＝20/11 mとして換算（小数第1位に丸め）。現代の道路距離ではありません。分岐・迂回路の距離は未収録です。<br>距離の参考：<span id="distanceSources"></span><br>秋野よう・350ml.netの距離表を<a href="https://creativecommons.org/licenses/by/2.1/jp/">CC BY 2.1 JP</a>に基づき利用し、里程を間・kmに換算して区間距離と京からの距離を算出しました。端数処理のため合計が一致しない場合があります。<br>宿場の紹介文は各地の歴史・地理・浮世絵に基づく短い要約です。<br>宿場紹介の参考：<span id="summarySources"></span><br>カードの大きさは『東海道宿村大概帳』（主に天保14年・1843年の調査）の家数・旅籠数をもとに、本作品独自の4段階で表現しています。当時の制度上の区分ではありません。<br>規模データの参考：<span id="scaleSources"></span><br>簡易地形図は街道上の地形を示す模式図です。縮尺・方角・形状は実際とは異なります。<br>地形・渡河の参考：<span id="terrainSources"></span><br>名所の建築等も簡易模式図です。宿場との関係を表し、正確な建物の形状・街道上の位置を示すものではありません。<br>名所の参考：<span id="landmarkSources"></span><br>分岐・迂回路の参考：<span id="branchSources"></span><br>宿場カードは宿場の中心付近を代表します。分岐は江戸から京へ向かう順序を優先し、左右は進行方向に対するおおよその分岐側を示します。間隔や道の曲がり方は模式的な表現です。<br>浮世絵の画題・鑑賞ポイントの参考：<span id="artSources"></span>。画題の表記は参照先に準拠し、鑑賞ポイントは本作品独自の短い解説です。<br>道中の名画・地理解説の参考：<span id="sceneSources"></span>。<br>標高・勾配の参考：<span id="profileSources"></span>。地点間の補間線および模式図は実測の連続標高データではありません。<br>宿場の浮世絵画像：Hood Museum of Art, Dartmouth College 所蔵（PR.972.63.1–55）、Wikimedia Commons掲載・Public Domain Mark 1.0。各作品の画像拡大画面に収蔵番号と画像の出典を掲載。画像はWebP変換・縮小のみ。<br>道中の名画12点は所蔵機関またはWikimedia Commonsの権利表示に基づいて掲載しています。<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>は権利放棄等のための仕組みで、Public Domain Markは著作権による制約が知られていないことを示す表示です。撮影用カラーチャートがある2点は作品外のチャートのみを除去。作者・画題・出典・利用条件は各作品の拡大鑑賞画面に記録。作品は地形を写実的に記録した写真ではありません。<br><a href="https://hoodmuseum.dartmouth.edu/news/2023/10/hood-museum-joins-open-access-community" target="_blank" rel="noopener noreferrer">美術館のオープンアクセス方針</a> ／ <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark 1.0</a></div></details>
+    <p class="footer-version">Visual Lab Social｜v2.11</p>
   </footer>
 </main>
 <dialog id="detail" aria-labelledby="detailName">
@@ -751,7 +788,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
   <div class="detail-body" id="detailContent"></div>
 </dialog>
 <dialog id="artZoom" aria-labelledby="zoomTitle">
-  <div class="detail-head zoom-head"><div><h2 id="zoomTitle"></h2><small id="zoomSubtitle">歌川広重・保永堂版</small></div><button type="button" class="close" id="closeZoom" aria-label="浮世絵の拡大表示を閉じる">×</button></div>
+  <div class="detail-head zoom-head"><div><span class="zoom-kicker">浮世絵の拡大鑑賞</span><h2 id="zoomTitle"></h2><small id="zoomSubtitle">歌川広重・保永堂版</small></div><button type="button" class="close" id="closeZoom" aria-label="浮世絵の拡大表示を閉じる">×</button></div>
   <div class="zoom-body" id="zoomBody"></div>
 </dialog>
 <script type="application/json" id="route-data">
@@ -2056,10 +2093,11 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "crossing": "boat"
     },
     {
-      "after": 6,
       "type": "island",
       "title": "江の島",
-      "mode": "江の島道の先（街道外）"
+      "mode": "分岐先の名所（街道外）",
+      "afterBranch": "enoshima",
+      "side": "left"
     },
     {
       "after": 7,
@@ -2079,6 +2117,12 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "type": "mountain",
       "title": "箱根の山",
       "mode": "山道"
+    },
+    {
+      "before": 10,
+      "type": "lake",
+      "title": "芦ノ湖",
+      "mode": "湖畔を進む"
     },
     {
       "after": 10,
@@ -2212,6 +2256,13 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "type": "mountain",
       "title": "逢坂山",
       "mode": "京へ向かう山越え"
+    },
+    {
+      "afterBranch": "hime-join",
+      "type": "river",
+      "title": "音羽川・御油橋",
+      "mode": "橋",
+      "crossing": "bridge"
     }
   ],
   "terrainSources": [
@@ -2266,6 +2317,14 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     {
       "name": "東京富士美術館「大津 走井茶店」",
       "url": "https://www.fujibi.or.jp/collection/artwork/04374"
+    },
+    {
+      "name": "箱根町「箱根の歴史回廊を歩く4」",
+      "url": "https://www.town.hakone.kanagawa.jp/www/contents/1100000001496/simple/MAP4_20231001.pdf#page=1"
+    },
+    {
+      "name": "豊川市観光協会「御油橋」",
+      "url": "https://www.toyokawa-map.net/spot/000849.html"
     }
   ],
   "landmarks": [
@@ -2289,9 +2348,11 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "station": 6,
       "kind": "temple",
       "title": "遊行寺",
-      "note": "時宗総本山の門前町",
+      "note": "遊行寺橋の江戸側にある時宗総本山",
       "roadside": true,
-      "nearby": false
+      "nearby": false,
+      "beforeStation": true,
+      "beforeBranches": true
     },
     {
       "station": 9,
@@ -2305,9 +2366,10 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "station": 10,
       "kind": "gate",
       "title": "箱根関所",
-      "note": "街道の通行を管理した関所",
+      "note": "芦ノ湖畔で街道の通行を管理",
       "roadside": true,
-      "nearby": false
+      "nearby": false,
+      "beforeStation": true
     },
     {
       "station": 11,
@@ -2555,15 +2617,16 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     },
     {
       "id": "enoshima",
-      "after": 6,
       "title": "江の島道",
       "reading": "えのしまみち",
-      "place": "藤沢宿",
+      "place": "藤沢宿・遊行寺橋を渡った先",
       "destination": "江の島・江島神社方面",
-      "side": "right",
+      "side": "left",
       "kind": "参詣道",
-      "note": "藤沢宿から江の島に向かう参詣の道。江の島一の鳥居が分岐の目印となった。",
-      "source": 0
+      "note": "遊行寺橋を渡ると、江の島道は南へ分かれ、東海道は西へ続く。分岐の目印は江島神社一の鳥居。宿場中心部より江戸側に位置する。",
+      "source": 0,
+      "before": 6,
+      "viaSource": 15
     },
     {
       "id": "oyama",
@@ -2572,9 +2635,9 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "reading": "おおやまみち",
       "place": "藤沢宿西方・四ツ谷の追分",
       "destination": "大山阿夫利神社方面",
-      "side": "left",
+      "side": "right",
       "kind": "参詣道",
-      "note": "四ツ谷から大山方面へ向かう道。江戸時代の大山詣でに利用された。",
+      "note": "藤沢宿を出た先の四ツ谷の追分から、北西へ大山へ向かう道。宿場の外にある立場でもあった。",
       "source": 1
     },
     {
@@ -2583,27 +2646,32 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "join": 35,
       "title": "姫街道（本坂通）",
       "reading": "ひめかいどう・ほんざかどおり",
-      "place": "見付宿から浜松宿にかけての区間",
-      "joinPlace": "御油宿付近",
+      "place": "見附宿西方・西坂町の池田近道分岐",
+      "joinPlace": "御油宿手前・御油の追分",
       "destination": "浜名湖北岸経由・御油宿方面",
-      "side": "left",
+      "side": "right",
       "kind": "脇往還・迂回路",
-      "note": "浜名湖の北岸を通り、本坂峠を越えて東海道に戻る道。実際の分岐・接続には複数の経路があった。ここでは見付〜御油の概略を示す。",
+      "note": "見附宿西方で池田近道に分かれる経路を図示。浜名湖の北岸を回り、本坂峠を越え、御油橋の手前の追分で合流する。安間・浜松で分かれる道や吉田で合流する道もあった。",
       "source": 2,
       "viaSource": 3,
-      "diagram": "hime"
+      "diagram": "hime",
+      "joinBefore": true,
+      "joinSource": 16,
+      "additionalSource": 17
     },
     {
       "id": "mino",
       "after": 41,
       "title": "美濃路",
       "reading": "みのじ",
-      "place": "宮宿周辺",
+      "place": "宮宿・伝馬町西端の三叉路",
       "destination": "名古屋・大垣・垂井宿方面",
       "side": "right",
       "kind": "脇往還",
-      "note": "宮宿と中山道の垂井宿を結び、名古屋や大垣を経由した街道。",
-      "source": 4
+      "note": "伝馬町西端で東海道から北へ分かれる。佐屋路と同じ三叉路から熱田神宮方面へ進み、名古屋・大垣を経て中山道の垂井宿へ通じた。",
+      "source": 4,
+      "viaSource": 18,
+      "sharedStart": "miya"
     },
     {
       "id": "saya",
@@ -2611,15 +2679,19 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "join": 42,
       "title": "佐屋路",
       "reading": "さやじ",
-      "place": "宮宿周辺",
-      "joinPlace": "桑名宿",
+      "place": "宮宿・伝馬町西端の三叉路",
+      "joinPlace": "桑名宿の渡船場",
       "destination": "佐屋宿・三里の渡し経由",
-      "side": "left",
+      "side": "right",
       "kind": "脇往還・迂回路",
-      "note": "七里の渡しを避ける別経路。佐屋宿までは陸路、佐屋から桑名までは三里の渡しを利用した。",
+      "note": "美濃路と同じ三叉路から北へ分かれ、佐屋宿まで陸路を進む。三里の渡しで桑名の渡船場に着き、七里の渡しと同じ桑名宿の入口で東海道に合流する。",
       "source": 5,
       "viaSource": 6,
-      "diagram": "saya"
+      "diagram": "saya",
+      "joinBefore": true,
+      "joinSource": 14,
+      "additionalSource": 18,
+      "sharedStart": "miya"
     },
     {
       "id": "ise",
@@ -2628,10 +2700,11 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "reading": "いせかいどう",
       "place": "日永の追分（四日市〜石薬師）",
       "destination": "津・松阪・伊勢神宮方面",
-      "side": "right",
+      "side": "left",
       "kind": "参宮道",
-      "note": "日永の追分で東海道から分かれ、伊勢への参詣者が利用した街道。",
-      "source": 7
+      "note": "四日市宿の先、日永の追分で伊勢街道が左へ分かれ、東海道は右へ向かう。伊勢街道は白子・津・松阪を経て伊勢へ続く。",
+      "source": 7,
+      "viaSource": 19
     },
     {
       "id": "isebetsu",
@@ -2640,10 +2713,12 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "reading": "いせべつかいどう",
       "place": "関宿・東の追分",
       "destination": "津・伊勢神宮方面",
-      "side": "right",
+      "side": "left",
       "kind": "参宮道",
-      "note": "関宿東の追分から津へ向かい、伊勢街道へつながった。",
-      "source": 8
+      "note": "関宿の江戸側入口、東の追分で南東の津方面へ分かれる。椋本・一身田を経て津の江戸橋で伊勢街道へ合流する。",
+      "source": 8,
+      "viaSource": 20,
+      "additionalSource": 21
     },
     {
       "id": "yamato",
@@ -2655,7 +2730,8 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       "side": "left",
       "kind": "連絡街道",
       "note": "関宿西の追分で分かれ、伊賀から大和方面へつながる街道。",
-      "source": 8
+      "source": 8,
+      "viaSource": 20
     },
     {
       "id": "nakasendo",
@@ -2728,6 +2804,38 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
     {
       "name": "草津市観光ボランティアガイド協会「草津から南草津へ東海道を歩く」",
       "url": "https://note.com/932_vg/n/n3688455f71f3"
+    },
+    {
+      "name": "三重県文化財ガイド「七里の渡し跡」",
+      "url": "https://www.pref.mie.lg.jp/common/content/000429352.pdf#page=2"
+    },
+    {
+      "name": "ふじさわ宿交流館「江島神社一の鳥居跡・高札場跡」",
+      "url": "https://fujisawashuku-kouryukan.com/kyutoukaido/osusume/06-osusume.html"
+    },
+    {
+      "name": "豊川市観光協会「御油橋」",
+      "url": "https://www.toyokawa-map.net/spot/000849.html"
+    },
+    {
+      "name": "日本観光振興協会「姫街道（静岡県磐田市）」",
+      "url": "https://www.japan47go.travel/ja/detail/1dc73c79-7633-47fe-8e25-c29be91bb07e"
+    },
+    {
+      "name": "名古屋市熱田区「東海道の道しるべ」",
+      "url": "https://www.city.nagoya.jp/_res/projects/default_project/_page_/001/022/026/toukaidounomitisirube.pdf#page=2"
+    },
+    {
+      "name": "三重県「日永の追分の道標」",
+      "url": "https://www.bunka.pref.mie.lg.jp/Miebunka/detail?cls=mica_col04&pkey=0000000703"
+    },
+    {
+      "name": "三重県「東の追分・西の追分」",
+      "url": "https://www.bunka.pref.mie.lg.jp/Miebunka/detail?cls=cult_col01&pkey=0000000803"
+    },
+    {
+      "name": "三重県「伊勢別街道のルート」",
+      "url": "https://www.bunka.pref.mie.lg.jp/kaidou/rekisi/rekisi5/index2.htm"
     }
   ],
   "distanceKen": [
@@ -4507,6 +4615,7 @@ function landmarkRoad(i,l){
 }
 function terrainBlock(t){
   const wrap=el('div','route-block terrain '+(['sea','estuary'].includes(t.type)?'sea-route '+t.type:t.type));
+  if(t.side==='left')wrap.classList.add('terrain-left');
   wrap.dataset.terrain=t.type;wrap.setAttribute('role','img');wrap.setAttribute('aria-label',t.title+'・'+t.mode+'（模式図）');
   const label=add(el('div','terrain-label',t.title),el('small','terrain-mode',t.mode));
   const svg=svgEl('svg',{class:'terrain-svg',viewBox:'0 0 600 58',preserveAspectRatio:'none','aria-hidden':'true'});
@@ -4548,33 +4657,47 @@ function branchSign(){
   icon.append(svgEl('path',{d:'M8 43V13L16 4L24 13V43Z',fill:'#b5b3a2',stroke:'#8c9180','stroke-width':'1.2'}),svgEl('path',{d:'M12 21H20 M12 26H20 M12 31H20',stroke:'#697c66','stroke-width':'1.3','stroke-linecap':'round'}));return icon;
 }
 function branchRow(b,merge=false){
-  const row=el('div','route-block branch-row '+b.side);row.id='branch-'+b.id+(merge?'-join':'');row.dataset.branch=b.id;row.dataset.branchRole=merge?'join':'start';
+  const row=el('div','route-block branch-row '+b.side);row.id='branch-'+b.id+(merge?'-join':'');row.dataset.branch=b.id;row.dataset.branchRole=(merge||b.direction==='merge')?'join':'start';
   const sv=svgEl('svg',{class:'branch-track',viewBox:'0 0 600 88',preserveAspectRatio:'none','aria-hidden':'true'});
   const isMerge=merge||b.direction==='merge';
   const sign=b.side==='left'?-1:1;
+  const waterJoin=isMerge&&b.id==='saya';
+  if(waterJoin)row.classList.add('water-join');
   const d=isMerge?`M${300+sign*270} 53 H${300+sign*35} Q300 53 300 82`:`M300 39 Q300 66 ${300+sign*35} 66 H${300+sign*270}`;
-  sv.append(svgEl('path',{d,stroke:'#a2b297','stroke-width':'8',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),svgEl('path',{d,stroke:'#f7f6ed','stroke-width':'1.5',fill:'none','stroke-dasharray':'6 7','stroke-linecap':'round'}));
-  if(!isMerge){const x=300+sign*270;sv.append(svgEl('path',{d:`M${x-sign*8} 59 L${x+sign*9} 66 L${x-sign*8} 73Z`,fill:'#a2b297'}))}else{sv.append(svgEl('path',{d:'M294 73 L300 81 L306 73Z',fill:'#6a8060'}))}
+  sv.append(svgEl('path',{d,stroke:waterJoin?'#5487ab':'#a2b297','stroke-width':'8',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),svgEl('path',{d,stroke:'#f7f6ed','stroke-width':'1.5',fill:'none','stroke-dasharray':'6 7','stroke-linecap':'round'}));
+  if(!isMerge){const x=300+sign*270;sv.append(svgEl('path',{d:`M${x-sign*8} 59 L${x+sign*9} 66 L${x-sign*8} 73Z`,fill:'#a2b297'}))}else{sv.append(svgEl('path',{d:'M294 73 L300 81 L306 73Z',fill:waterJoin?'#5487ab':'#6a8060'}))}
   sv.append(svgEl('circle',{cx:300,cy:isMerge?82:39,r:4,fill:'#6a8060',stroke:'#f4f1e6','stroke-width':1}));
   const btn=el('button','branch-label',b.title+(isMerge?' 合流':''));
   btn.type='button';btn.setAttribute('aria-label',b.title+'の詳細を開く');
-  btn.append(el('span','branch-destination',merge?b.joinPlace+'で東海道に合流':b.destination),el('small','',merge?'迂回路の合流点':b.place+' · '+b.kind));
+  btn.append(el('span','branch-destination',merge?(waterJoin?'三里の渡しから桑名へ':b.joinPlace+'で東海道に合流'):b.destination),el('small','',merge?(waterJoin?'渡船場で合流':'迂回路の合流点'):b.place+' · '+b.kind));
   btn.addEventListener('click',()=>openBranch(b,btn,merge));
-  return add(row,sv,branchSign(),btn);
+  const marker=waterJoin?svgEl('svg',{class:'branch-sign',viewBox:'0 0 42 34','aria-hidden':'true'}):branchSign();
+  if(waterJoin)marker.append(svgEl('path',{d:'M3 21Q21 29 39 21L32 28H10Z',fill:'#a88d5a',stroke:'#745e3d','stroke-width':1.2}),svgEl('path',{d:'M20 3V23M20 4L33 19H20Z',fill:'#fff6de',stroke:'#745e3d','stroke-width':1.2}),svgEl('path',{d:'M3 32Q10 29 17 32T31 32',fill:'none',stroke:'#99c7d8','stroke-width':1.5}));
+  return add(row,sv,marker,btn);
+}
+function sharedMiyaRow(saya,mino){
+  const row=branchRow(saya);row.classList.add('shared-branch');
+  const original=row.querySelector('.branch-label');
+  const panel=el('div','branch-label shared-label');
+  const title=el('small','shared-title','伝馬町西端の三叉路 · 北へ分岐');
+  const button=(b)=>{const btn=el('button','shared-road-button',b.title+' ›');btn.type='button';btn.setAttribute('aria-label',b.title+'の詳細を開く');btn.addEventListener('click',()=>openBranch(b,btn));return btn};
+  const minoBtn=button(mino);minoBtn.id='branch-mino';
+  panel.append(title,minoBtn,button(saya));original.replaceWith(panel);
+  return row;
 }
 function bypassDiagram(b){
   const hime=b.diagram==='hime', h=hime?217:161;
   const svg=svgEl('svg',{class:'bypass-diagram',viewBox:`0 0 340 ${h}`,role:'img','aria-label':b.title+'と東海道の接続を示す略図'});
-  const p=(d,stroke,width,extra={})=>svgEl('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',...extra});
-  function txt(x,y,t,size=11,color='#375c47',anchor='start'){let n=svgEl('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-family':'system-ui,sans-serif'});n.textContent=t;svg.append(n)}
-  function dot(x,y,fill){svg.append(svgEl('circle',{cx:x,cy:y,r:4,fill,stroke:'#f7f6ed','stroke-width':1.4}))}
+  const p=(d,stroke,width,extra={})=>svgEl('path',{d,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate(340 0) scale(-1 1)',...extra});
+  function txt(x,y,t,size=11,color='#375c47',anchor='start'){let n=svgEl('text',{x:340-x,y,'font-size':size,fill:color,'text-anchor':anchor==='start'?'end':anchor==='end'?'start':'middle','font-family':'system-ui,sans-serif'});n.textContent=t;svg.append(n)}
+  function dot(x,y,fill){svg.append(svgEl('circle',{cx:340-x,cy:y,r:4,fill,stroke:'#f7f6ed','stroke-width':1.4}))}
   svg.append(p(`M170 0V${h}`,'#b9aa86',12),p(`M170 0V${h}`,'#fffdf3',1.4,{'stroke-dasharray':'5 6'}));
   if(hime){
-    svg.append(svgEl('path',{d:'M97 67Q118 47 141 69Q156 83 142 105Q153 130 128 148Q110 162 101 137Q112 108 97 94Z',fill:'#b8dae4'}));
+    svg.append(svgEl('path',{d:'M97 67Q118 47 141 69Q156 83 142 105Q153 130 128 148Q110 162 101 137Q112 108 97 94Z',fill:'#b8dae4',transform:'translate(340 0) scale(-1 1)'}));
     txt(122,112,'浜名湖',10,'#406d84','middle');
     svg.append(p('M170 20Q58 20 58 49V165Q58 196 170 196','#9fb294',7),p('M170 20Q58 20 58 49V165Q58 196 170 196','#f7f6ed',1.2,{'stroke-dasharray':'4 5'}));
     for(const [y,label] of [[54,'市野宿'],[84,'気賀宿'],[115,'三ヶ日宿'],[153,'嵩山宿']]){dot(58,y,'#597a54');txt(49,y+4,label,10,'#486e44','end')}
-    for(const [y,label] of [[20,'見付宿方面'],[66,'浜松宿'],[98,'舞阪宿'],[136,'新居宿'],[196,'御油宿付近']]){dot(170,y,'#1e5641');txt(182,y+4,label,11)}
+    for(const [y,label] of [[20,'見附宿西方'],[66,'浜松宿'],[98,'舞阪宿'],[136,'新居宿'],[196,'御油の追分']]){dot(170,y,'#1e5641');txt(182,y+4,label,11)}
     svg.append(p('M170 106V128','#5487ab',12),p('M170 106V128','#e6f1f7',1.5,{'stroke-dasharray':'3 4'}));txt(182,119,'今切の渡し',10,'#487e9b');
     txt(62,12,'姫街道',11,'#44623f','middle');txt(257,12,'東海道',11,'#74664b','middle');
   }else{
@@ -4601,7 +4724,7 @@ function openBranch(b,btn,merge=false){
   add(content,fields,el('h3','','街道の役割'),el('p','',b.note));
   if(b.join){content.append(bypassDiagram(b));const j=el('button','branch-detail-jump',merge?'分岐地点へ戻る':b.joinPlace+'の合流地点へ');j.type='button';j.addEventListener('click',()=>{pendingBranchJump='branch-'+b.id+(merge?'':'-join');dlg.close()});content.append(j)}
   content.append(el('h3','','参考資料'));
-  for(const i of [b.source,b.viaSource].filter(i=>i!==undefined)){const item=data.branchSources[i];const a=el('a','branch-detail-source',item.name);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';content.append(a)}
+  for(const i of [b.source,b.viaSource,b.joinSource,b.additionalSource].filter(i=>i!==undefined)){const item=data.branchSources[i];const a=el('a','branch-detail-source',item.name);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';content.append(a)}
   content.append(el('p','detail-note','模式図は位置関係を概略化したものです。左右の向き・距離を正確に示していません。'));
   const back=el('button','detail-return','絵巻に戻る');back.type='button';back.addEventListener('click',()=>dlg.close());content.append(back);
   document.body.style.overflow='hidden';dlg.showModal();dlg.scrollTop=0;
@@ -4689,13 +4812,24 @@ function render(){
     data.terrain.filter(t=>t.after===i).forEach(t=>route.append(terrainBlock(t)));
     if(scene)route.append(sceneBlock(i,scene));
     const next=i+1;
-    data.branches.filter(b=>b.before===next).forEach(b=>route.append(branchRow(b)));
     const r=data.regions.find(r=>r.start===next);
     if(r){let marker=add(el('div','route-block region'),el('span','',r.name));marker.id='a'+r.start;route.append(marker)}
+    data.terrain.filter(t=>t.before===next).forEach(t=>route.append(terrainBlock(t)));
+    landmarksFor(next).filter(l=>l.roadside&&l.beforeStation&&l.beforeBranches).forEach(l=>route.append(landmarkRoad(next,l)));
+    data.branches.filter(b=>b.before===next).forEach(b=>{route.append(branchRow(b));data.terrain.filter(t=>t.afterBranch===b.id).forEach(t=>route.append(terrainBlock(t)))});
+    data.branches.filter(b=>b.join===next&&b.joinBefore).forEach(b=>{
+      const extra=data.scenes.find(s=>s.branchId===b.id);if(extra)route.append(sceneBlock(next,extra));
+      route.append(branchRow(b,true));
+      data.terrain.filter(t=>t.afterBranch===b.id+'-join').forEach(t=>route.append(terrainBlock(t)));
+    });
+    landmarksFor(next).filter(l=>l.roadside&&l.beforeStation&&!l.beforeBranches).forEach(l=>route.append(landmarkRoad(next,l)));
     route.append(next===54?endPoint(next):stationRow(next));
-    landmarksFor(next).filter(l=>l.roadside).forEach(l=>route.append(landmarkRoad(next,l)));
-    data.branches.filter(b=>b.join===next).forEach(b=>{route.append(branchRow(b,true));const extra=data.scenes.find(s=>s.branchId===b.id);if(extra)route.append(sceneBlock(next,extra))});
-    data.branches.filter(b=>b.after===next).forEach(b=>{route.append(branchRow(b));if(b.join)route.append(bypassPanel(b))});
+    landmarksFor(next).filter(l=>l.roadside&&!l.beforeStation).forEach(l=>route.append(landmarkRoad(next,l)));
+    data.branches.filter(b=>b.join===next).forEach(b=>{if(!b.joinBefore)route.append(branchRow(b,true));const extra=data.scenes.find(s=>s.branchId===b.id);if(extra&&!b.joinBefore)route.append(sceneBlock(next,extra))});
+    data.branches.filter(b=>b.after===next).forEach(b=>{
+      if(b.sharedStart==='miya'){if(b.id==='saya'){route.append(sharedMiyaRow(b,data.branches.find(x=>x.id==='mino')),bypassPanel(b))}}
+      else{route.append(branchRow(b));if(b.join)route.append(bypassPanel(b))}
+    });
   }
   data.regions.forEach(r=>option(area,'a'+r.start,r.name));
   data.names.forEach((n,i)=>option(stationSelect,'s'+i,(endpoints(i)?(i===0?'起点 ':'終点 '):pad(i)+' ')+name(i)));
