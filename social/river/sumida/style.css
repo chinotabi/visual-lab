@@ -1,0 +1,309 @@
+:root{--paper:#f4f1e6;--green:#1e5641;--deep:#174333;--sage:#e3ebde;--ink:#263d31;--muted:#687267;--line:#d4cbbb;--road:#b9aa86;--sea:#5487ab;--road-w:30px;--gap:15px;--header-h:120px;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
+button,select{font:inherit;color:inherit} button{cursor:pointer} button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bb8836;outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #123527;box-shadow:0 2px 8px #17352818;padding-top:env(safe-area-inset-top)}
+.header-inner{max-width:1000px;margin:auto;padding:10px 18px 12px}
+.brand-row{display:block}
+.brand-row h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(21px,4.2vw,30px);margin:0;line-height:1.2;letter-spacing:.06em}
+.brand-row small{font-size:10px;color:#d6e0d4;letter-spacing:.04em;display:block;margin-top:5px}
+.brand{display:block;font-size:11px;font-weight:650;letter-spacing:.07em;color:#d6e0d4;margin:0 0 5px;line-height:1.2}
+.controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.controls select{flex:1;min-width:0;appearance:auto;border:1px solid #73917e;border-radius:7px;background:#285e48;color:#fff;padding:7px 8px;font-size:13px}
+.jump{border:1px solid #73917e;border-radius:7px;background:transparent;color:#fff;padding:7px 10px;font-size:13px;white-space:nowrap}
+.progress{font-variant-numeric:tabular-nums;font-size:12px;color:#d9e7d7;white-space:nowrap}
+
+:root{--river:#82b5cb;--river-deep:#4e94ae;--water:#d9edf1}
+main{max-width:820px;margin:auto;padding:0 14px 34px}
+.intro{text-align:center;padding:25px 0 19px}.intro h2{font:600 clamp(19px,4vw,25px) "Yu Mincho",serif;margin:0 0 6px}.intro p{font-size:12px;color:var(--muted);margin:0 auto;max-width:430px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:11px;font-weight:600;color:#386b7f;margin-top:12px}.legend span{border:1px solid #b4c9ca;border-radius:20px;padding:4px 9px;background:#f9faf3}
+.route{position:relative;isolation:isolate}.route:before{content:"";position:absolute;z-index:-2;top:0;bottom:0;left:50%;width:clamp(38px,12vw,100px);transform:translateX(-50%);background:linear-gradient(90deg,#b4d2d4 0%,#91c0d1 12%,#75afc7 48%,#8ebed1 88%,#bad6da 100%);border-inline:1px solid #9ebec1}
+.route:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#eaf8fa99 0 15px,transparent 15px 48px);mask:linear-gradient(90deg,transparent,#000 44%,#000 52%,transparent)}
+.endpoint{position:relative;text-align:center;width: min(94%,390px);margin:0 auto;padding:17px 16px;border-radius:14px;background:var(--deep);color:#fff;border:2px solid var(--paper)}.endpoint h2{font-size:22px;margin:0 0 5px}.endpoint p{font-size:13px;margin:0;color:#e4efe4}.endpoint svg{max-width:190px;width:100%;display:block;margin:auto}
+.region{position:relative;text-align:center;margin:22px 0 12px;scroll-margin-top:8px}.region span{display:inline-block;background:#32647c;color:white;border:2px solid var(--paper);border-radius:24px;padding:5px 14px;font-size:13px;font-weight:700}
+.bridge{position:relative;padding:10px 0 12px;scroll-margin-top:8px}
+.bridge-title{display:grid;justify-items:start;gap:2px;position:relative;margin:0;background:transparent;color:var(--green);border:0;width:100%;min-width:0;padding:2px 14px 2px 4px;text-align:left}.bridge-title .num{border:0;min-width:0;height:auto;display:block;color:#6e867b;font-weight:500;font-size:11px;letter-spacing:.10em;line-height:1.4}.bridge-title strong{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(17px,4.5vw,26px);font-weight:700;letter-spacing:.015em;line-height:1.25;overflow-wrap:anywhere;word-break:break-all}.bridge-title small{display:block;font-size:11px;color:#697b6e;margin-top:2px}.bridge-title .more{position:absolute;right:1px;top:50%;transform:translateY(-50%);font-size:17px;color:#608376}
+.structure{width:100%;max-width:740px;display:block;margin:3px auto 0;height:clamp(44px,13vw,77px);overflow:visible}.kind{display:table;margin:0 0 5px;border:1px solid #9caeb0;border-radius:99px;background:#f7f6ed;color:#49636b;font-size:11px;padding:2px 10px}
+.bridge-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,12vw,100px) minmax(0,1fr);gap:6px;align-items:center}.bridge-info{grid-column:3;min-width:0;padding:4px 2px}.bridge-info .kind{white-space:normal;font-size:10px;line-height:1.35;padding:3px 6px}.banks{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,12vw,100px) minmax(0,1fr);gap:6px;align-items:stretch}.bank{min-width:0;border:1px solid #b5c8b6;background:#fffef8;border-radius:9px;overflow:hidden;text-align:left;padding:0;box-shadow:0 2px 6px #263d3110}.bank:last-child{grid-column:3}.bank-head{display:block;padding:7px 9px;background:#e3ebde;color:#1e5641;font-size:10px;line-height:1.35}.bank strong{display:block;font-size:clamp(12px,3.2vw,17px);font-weight:780;overflow-wrap:anywhere}.bank-body{display:block;padding:8px 9px;font-size:11px;line-height:1.5;color:#536456}.bridge .note{margin:0;padding:0;text-align:left;font-size:12px;line-height:1.55;color:#536456;overflow-wrap:anywhere}
+.event{position:relative;padding:12px 0;text-align:center}.event-label{display:block;background:transparent;color:#315e71;margin:0 auto 0 0;padding:4px 3px;font-size:12px;font-weight:700;width:calc((100% - clamp(38px,12vw,100px))/2 - 6px);text-align:left;overflow-wrap:anywhere}.event small{display:block;margin:3px 0 0 auto;padding:2px 3px;background:transparent;font-size:10px;color:#5e716a;width:calc((100% - clamp(38px,12vw,100px))/2 - 6px);text-align:left;overflow-wrap:anywhere}.event svg{display:block;width:100%;height:43px;overflow:visible}.event.branch svg{height:52px}.event.branch.right .event-label{margin-left:auto;margin-right:0}.event.branch.right small{margin-right:0;margin-left:auto}.event.branch.left small{margin-left:0;margin-right:auto}
+.sea{background:linear-gradient(#82b5cb,#4f92ae);color:white;text-align:center;border-radius:0 0 18px 18px;padding:6px 16px 18px;margin-top:10px}.sea svg{width:100%;height:65px;display:block}.sea h2{font-size:26px;margin:0}.sea p{font-size:12px;margin:4px 0}
+footer{font-size:12px;color:#596c62;margin-top:24px}footer details{border:1px solid #baccb9;border-radius:8px;padding:12px}footer a{color:var(--green)}footer p{margin:8px 0}
+dialog{border:1px solid #b6c5b6;border-radius:13px;background:var(--paper);color:var(--ink);width:min(94vw,560px);max-height:85dvh;padding:0;overflow:auto;margin:auto;box-shadow:0 10px 40px #17352850}dialog::backdrop{background:#142f29aa}.d-head{position:sticky;top:0;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;z-index:2}.d-head h2{font-size:22px;margin:0}.d-head small{font-size:12px}.d-head button{border:1px solid #a5c5b5;border-radius:50%;background:transparent;color:white;font-size:23px;width:38px;height:38px}.d-body{padding:15px}.d-body h3{font-size:16px;color:var(--green);border-left:4px solid var(--green);padding-left:8px}.d-body .banks{grid-template-columns:1fr 1fr;gap:8px}.d-body .bank:last-child{grid-column:2}.d-body p{font-size:14px}.d-body .structure{height:100px;background:#e1eeec;border-radius:10px}
+@media(max-width:450px){main{padding:0 9px 27px}.header-inner{padding:10px 10px 11px}.controls{gap:5px}.controls select{font-size:12px;padding:7px 4px}.jump{padding:7px}.bank-head{padding:7px}.bank-body{padding:7px}.bridge .note{font-size:11px}.progress{font-size:10px}.legend{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.bridge .bank-body{display:none}.bridge .bank-head{padding:7px 8px}.bridge .banks{margin-top:4px}
+.bridge.featured{padding:14px 0 15px}.bridge.featured .structure{height:clamp(64px,17vw,100px)}.bridge.featured .bridge-title strong{font-size:clamp(20px,5vw,29px)}
+.landmarks{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,12vw,100px) minmax(0,1fr);align-items:center;gap:6px;padding:12px 0 16px;position:relative}
+.landmark-card{border:1px solid #c8cbb7;background:#faf8ef;min-width:0;border-radius:10px;overflow:hidden;box-shadow:0 2px 7px #193d2910;grid-column:1;grid-row:1}
+.landmark-card.right{grid-column:3}.landmark-card :is(svg,img.external-art){width:100%;height:auto;display:block;aspect-ratio:1.6;background:#dce9e0}
+.landmark-card .lmtext{padding:7px 9px 9px}.landmark-card strong{font-size:clamp(14px,3.7vw,20px);line-height:1.3;color:#1e5641;display:block}.landmark-card small{font-size:10px;color:#66776c;display:block;margin:2px 0 4px}.landmark-card p{font-size:11px;line-height:1.5;margin:0;color:#485c50}.riverboat{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:80%;max-width:42px;height:auto;pointer-events:none}
+.landmarks:has(.landmark-card:only-child){min-height:105px}.bridge-title small{font-size:10px}.bridge-title .num{font-size:10px}
+.transport{padding:8px 0 7px}.transport-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,12vw,100px) minmax(0,1fr);gap:6px;align-items:center}.transport-name{font-size:12px;line-height:1.4;font-weight:750;color:#3a5656;overflow-wrap:anywhere;padding:1px 3px}.swatch{display:inline-block;vertical-align:middle;width:12px;height:8px;border:1px solid #82948f66;border-radius:2px;margin-right:4px}.transport-stations{grid-column:3;font-size:10px;line-height:1.45;color:#53665c;overflow-wrap:anywhere;padding:1px 3px}.transport-stations small{display:block;color:#687c74;font-size:9px}.transport svg{display:block;width:100%;height:32px}.transport.tunnel svg{height:18px}.transport.tunnel{padding:6px 0}
+
+.station-sign{grid-column:1;min-width:0;display:flex;flex-direction:column;background:#fffefb;border:1px solid #bac9c0;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px #263d3110;color:#263d31;text-align:center}
+.station-sign.right{grid-column:3}
+.station-line{display:block;min-height:2.4em;font-size:10px;line-height:1.2;font-weight:650;color:#53665c;padding:5px 4px 0;overflow-wrap:anywhere}
+.station-sign strong{display:flex;align-items:center;justify-content:center;min-height:2.4em;font-size:clamp(14px,3.8vw,21px);line-height:1.18;overflow-wrap:anywhere;padding:3px 4px 5px;font-weight:800}
+.station-band{display:block;height:7px;position:relative}.station-band i{display:block;height:2px;position:absolute;bottom:0;left:0;right:0}
+.station-bank{display:block;text-align:center;font-size:9px;color:#63766a;padding:2px 3px}
+.transport-top{align-items:stretch}.transport-caption{font-size:10px;color:#647870;text-align:right;margin-left:auto;width:calc((100% - clamp(38px,12vw,100px))/2 - 6px);padding-right:3px}
+.transport{padding:9px 0 8px}.transport.tunnel{padding:7px 0 8px}.transport svg{height:36px}.transport.tunnel svg{height:21px}
+
+/* compact station signs */
+.transport{padding:5px 0 5px}.transport.tunnel{padding:4px 0 4px}
+.transport-top{align-items:center;row-gap:3px}
+.station-sign{grid-row:2;justify-self:end;width:max-content;max-width:100%;border-radius:3px;box-shadow:none;border:1px solid #c2cec2}
+.station-sign.right{justify-self:start}
+.station-sign strong{display:block;min-height:0;font-size:clamp(11px,3vw,14px);line-height:1.2;padding:3px 6px 2px;overflow-wrap:anywhere}
+.station-band{height:3px}.station-band i{height:1px}
+.mini-route{grid-column:1;grid-row:1;text-align:right;font-size:10px;line-height:1.3;color:#53665c;overflow-wrap:anywhere;font-weight:600}
+.mini-route i{display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:3px}
+.mini-kind{grid-column:3;grid-row:1;font-size:9px;line-height:1.3;color:#687c74}
+.transport svg{height:29px}.transport.tunnel svg{height:15px}
+
+/* Modern waterfront infrastructure */
+:root{--river-w:clamp(38px,12vw,100px)}
+.route{margin-inline:0}
+.route-section{position:relative;display:flow-root}
+.infra-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 13px;color:#52665a;font-size:10px;margin-top:9px}
+.infra-legend span{display:flex;align-items:center;gap:4px}.infra-legend i{display:inline-block;width:11px;height:7px;border-radius:2px}
+.key-dock{background:#4489ac}.key-gate{background:#9a7959}.key-road{background:#68757c}
+.facilities{display:grid;grid-template-columns:minmax(0,1fr) var(--river-w) minmax(0,1fr);gap:4px 6px;align-items:center;padding:6px 0;position:relative}
+.facility{display:flex;align-items:center;gap:5px;padding:5px 5px;background:#f9faf3;border:1px solid #a9c9ce;border-radius:6px;min-width:0;position:relative;grid-column:1}
+.facility.east{grid-column:3}.facility.gate{border-color:#c7bb9d;background:#fbf8ee}
+.facility svg{width:27px;height:30px;flex:0 0 27px}.facility strong{display:block;color:#315f72;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.facility small{display:block;color:#62736d;font-size:9px;line-height:1.35;margin-top:2px}.facility.gate strong{color:#806043}
+.facility:after{content:"";position:absolute;top:50%;width:8px;border-top:2px solid #78aab8;right:-9px}.facility.east:after{left:-9px;right:auto}.facility.gate:after{border-color:#a79776}
+.facility-boat{width:65%;height:45px;max-width:35px;grid-column:2;grid-row:1;justify-self:center}
+/* A continuous expressway on the riverbank, with road markings. */
+.hwy{position:absolute;top:0;bottom:0;width:14px;background:#59636a;border-inline:2px solid #e6e0cc;box-shadow:0 0 0 1px #59636a;z-index:-1;pointer-events:none}
+.hwy.east{left:calc(50% + var(--river-w)/2 - 7px)}.hwy.west{right:calc(50% + var(--river-w)/2 - 7px)}
+.hwy:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed #fff1d5}
+.hwy-label{display:grid;grid-template-columns:minmax(0,1fr) var(--river-w) minmax(0,1fr);gap:6px;padding:8px 0;align-items:center;position:relative}
+.hwy-sign{grid-column:3;justify-self:start;display:inline-flex;align-items:center;gap:5px;color:#fff;background:#28644e;border:1px solid #fffdf2;border-radius:5px;padding:4px 6px;font-size:10px;font-weight:700;line-height:1.25;box-shadow:0 0 0 1px #28644e;max-width:100%}
+.hwy-sign b{display:inline-flex;justify-content:center;align-items:center;flex:none;border:1px solid #f6faf1;border-radius:3px;min-width:19px;height:20px;font-size:13px;font-weight:800}
+.hwy-label.west .hwy-sign{grid-column:1;justify-self:end}.hwy-sign>span{display:block;min-width:0;overflow-wrap:anywhere}
+.hwy-junction{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--river-w) minmax(0,1fr);gap:6px;align-items:center;min-height:94px}
+.hwy-junction svg{grid-row:1;width:calc(var(--river-w) + 14px);height:94px;overflow:visible;grid-column:2;justify-self:center}
+.hwy-junction .jct-label{grid-column:1;grid-row:1;text-align:right;line-height:1.4;color:#425258;font-size:11px;font-weight:750}
+.hwy-junction .jct-label small{display:block;font-weight:400;font-size:10px;color:#68746c}
+.hwy-junction .hwy-sign{grid-column:3;grid-row:1}
+.bridge-info .hwy-sign{display:inline-flex;margin:0 0 5px;vertical-align:middle}
+@media(min-width:650px){.facility{padding:7px 9px}.facility strong{font-size:13px}.facility small{font-size:11px}}
+/* Expressway enters/leaves the schematic river corridor without an abrupt end. */
+.hwy-terminal{display:grid;grid-template-columns:minmax(0,1fr) var(--river-w) minmax(0,1fr);position:relative;height:83px}
+.hwy-terminal svg{display:block;width:100%;height:83px;overflow:visible;grid-row:1}
+.hwy-terminal.east svg{grid-column:3}
+.hwy-terminal.west svg{grid-column:1}
+.hwy-terminal .hwy-sign{position:absolute;top:2px;z-index:1;max-width:calc((100% - var(--river-w))/2 - 4px)}
+.hwy-terminal.east .hwy-sign{right:3px}
+.hwy-terminal.west .hwy-sign{left:3px;top:auto;bottom:1px}
+.hwy-junction:after{content:"";position:absolute;left:calc(50% + var(--river-w)/2 + 6px);right:5px;top:50%;height:10px;transform:translateY(-50%);background:linear-gradient(#e6e0cc 0 1px,transparent 1px 9px,#e6e0cc 9px),#59636a;z-index:-1;border-radius:0 5px 5px 0}
+.hwy-junction .hwy-sign{z-index:1}
+
+/* Signature landmark and local food */
+.landmark-card.tower{border-color:#a9bdb5}
+.landmark-card.tower :is(svg,img.external-art){aspect-ratio:280/540;max-height:540px;background:#d8e8e8}
+.landmark-card.tower strong{font-size:clamp(16px,4.2vw,24px);letter-spacing:-.02em}
+.landmark-card.tower .lmtext{padding:9px}
+.landmarks.signature{align-items:center;padding-block:14px 18px}
+.landmark-card.food{background:#fbf5e7;border-color:#d6c0a2}
+.landmark-card.food strong{color:#7f5436}
+.landmark-card.food :is(svg,img.external-art){background:#eddcc0}
+
+/* Schematic bends follow the scroll without moving the cards or crossings. */
+.route.river-ready:before,.route.river-ready:after{display:none}
+.river-backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;overflow:hidden}
+.fork-map{position:relative;height:clamp(146px,43vw,235px);margin:0 auto 0;isolation:isolate}
+.fork-map svg{width:100%;height:100%;display:block;overflow:visible}
+.fork-label{position:absolute;color:#35667a;font-size:clamp(11px,3vw,15px);font-weight:750;line-height:1.3;background:#f4f1e6e8;border-radius:4px;padding:3px 5px}
+.fork-label.up{top:0;left:2px}.fork-label.mainstream{top:1%;right:1px;text-align:right}
+.fork-label.branch{bottom:5%;left:calc(50% + var(--river-w)/2 + 5px);font-size:clamp(11px,3vw,14px)}
+.fork-label.gate{top:55%;left:calc(50% + var(--river-w)/2 + 5px);text-align:left;color:#426c7b}.fork-label.old-gate{top:56%;left:3%;max-width:calc(50% - var(--river-w)/2 - 8px);text-align:left;color:#994c42}
+.fork-label small{display:block;font-size:10px;font-weight:500;margin-top:2px}
+.endpoint{width:min(94%,390px);padding:12px 14px}
+
+.photo-thumb{display:block;width:100%;border:0;padding:0;background:transparent;color:#245e4a;cursor:pointer;text-align:left}
+.photo-thumb img,.photo-figure img{display:block;width:100%;height:auto;object-fit:contain;background:#e3e8dd}
+.photo-thumb span{display:block;text-align:right;padding:4px 8px;font-size:10px;color:#315f56}
+.photo-mini-credit{font-size:9px;line-height:1.45;padding:0 8px 7px;color:#576b60;overflow-wrap:anywhere}
+.photo-mini-credit a,.photo-figure a, .photo-sources a{color:#245e4a;text-underline-offset:2px}
+.photo-link{display:inline-block;border:1px solid #9fb6a7;border-radius:5px;background:#f7f8ed;color:#245e4a;padding:5px 7px;margin:5px 2px 0;font:inherit;font-size:11px;cursor:pointer}
+.endpoint .photo-link{color:#eaf0e7;background:#2b624f;border-color:#8cae9c}
+.photo-figure{margin:0 0 18px;border:1px solid #c7cabb;border-radius:9px;overflow:hidden;background:#fbfaf2}
+.photo-figure figcaption{padding:9px 11px;font-size:12px;line-height:1.55;overflow-wrap:anywhere;color:#526458}
+.photo-figure figcaption strong{color:#245d47}
+.photo-sources{font-size:12px;overflow-wrap:anywhere}
+.photo-sources li{margin:7px 0}
+.d-head button{flex-shrink:0}
+
+/* River scroll series — indigo interface palette, independent of map colors. */
+:root{--indigo:#264760;--indigo-dark:#203f56;--indigo-control:#355b76;--indigo-border:#7894a6;--indigo-light:#d3e3ed;--deep:var(--indigo);--green:var(--indigo)}
+header{border-bottom-color:var(--indigo-dark);box-shadow:0 2px 8px #203f5618;color:#fffdf4}
+.brand-row small,.brand,.progress{color:var(--indigo-light)}
+.controls select{background:var(--indigo-control);border-color:var(--indigo-border)}
+.jump{border-color:var(--indigo-border)}
+.endpoint p,.d-head small{color:var(--indigo-light)}
+.endpoint .photo-link{color:#f4f8fc;background:var(--indigo-control);border-color:var(--indigo-border)}
+.sea{background:linear-gradient(#82b5cb 0%,#5487ab 38%,var(--indigo) 78%,var(--indigo-dark) 100%)}
+dialog{border-color:#b0c4cf;box-shadow:0 10px 40px #203f5650}
+dialog::backdrop{background:#142e40aa}
+.d-head button{border-color:#9eb9ca}
+.d-body .bank-head{background:#dfeaf0;color:var(--indigo)}
+.photo-thumb,.photo-thumb span,.photo-mini-credit a,.photo-figure a,.photo-sources a,.photo-link,.photo-figure figcaption strong{color:var(--indigo)}
+.photo-link{border-color:#a4bcc9;background:#f1f5f5}
+.bridge-title .num,.bridge-title small,.bridge-title .more{color:#557284}
+
+/* Compact riverbank labels; named streets are secondary to the bridge title. */
+.bridge .bank-head{padding:4px 7px;font-size:9px;line-height:1.35}
+.bridge .bank strong{font-size:clamp(10px,2.8vw,13px);font-weight:650;line-height:1.35}
+.bridge .bank{box-shadow:none}
+.street-name{display:table;max-width:100%;margin:0 0 5px;padding:2px 6px;border:1px solid #a6b9c8;border-radius:4px;background:#e5edf0;color:#264760;font-size:clamp(10px,2.8vw,12px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.d-body .road-detail{font-size:14px;font-weight:650;color:#264760}
+
+/* Bridge title, street and note share a single column. Bank names are map annotation. */
+.bridge-top{align-items:start}
+.bridge-copy{grid-column:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.bridge-copy .bridge-title{padding-bottom:0}
+.bridge-copy .street-name{margin:1px 0 1px 4px;align-self:flex-start}
+.bridge-copy .note{padding:0 4px;font-size:clamp(10px,2.8vw,12px);line-height:1.5}
+.bridge-info{align-self:center}
+.bridge .banks{margin-top:1px;align-items:start}
+.bridge .bank{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;text-align:right}
+.bridge .bank:last-child{text-align:left}
+.bridge .bank-head{background:none;color:#78817d;padding:1px 5px 2px;font-size:9px;font-weight:400;line-height:1.35}
+.bridge .bank strong{font-size:clamp(10px,2.7vw,12px);font-weight:500;line-height:1.4;color:#606d6d}
+
+/* Map-style place labels: district hierarchy, light leader toward the river. */
+.bridge .banks{margin-top:0;align-items:center;gap:6px;padding-bottom:2px}
+.bridge .map-place{position:relative;min-width:0;grid-column:1;text-align:right;padding:3px 19px 4px 1px;line-height:1.3}
+.bridge .map-place:last-child{grid-column:3;text-align:left;padding:3px 1px 4px 19px}
+.map-place .district{display:block;color:#687a7e;font-size:clamp(9px,2.4vw,11px);font-weight:500;letter-spacing:.025em}
+.map-place .town{display:block;color:#3d5964;font-size:clamp(12px,3.2vw,15px);line-height:1.35;font-weight:680;letter-spacing:.035em;margin:1px 0 0;overflow-wrap:anywhere}
+.map-place::before{content:"";position:absolute;right:2px;top:50%;width:12px;height:1px;background:#a7b9b9}
+.map-place::after{content:"";position:absolute;right:0;top:calc(50% - 2px);width:5px;height:5px;border-radius:50%;background:#92a9ab}
+.map-place:last-child::before{right:auto;left:2px}
+.map-place:last-child::after{right:auto;left:0}
+
+/* Compact scrolling rhythm; preserve content and landmark artwork sizes. */
+.intro{padding:17px 0 13px}
+.legend{margin-top:8px;gap:5px}
+.infra-legend{margin-top:6px}
+.region{margin:13px 0 7px}
+.region span{padding:3px 12px}
+.bridge{padding:5px 0 6px}
+.bridge.featured{padding:7px 0 8px}
+.bridge-copy{gap:2px}
+.bridge-top{row-gap:0}
+.bridge-title{grid-template-columns:max-content minmax(0,1fr);align-items:baseline;column-gap:5px;row-gap:0;padding-top:0}
+.bridge-title .num{font-size:10px;letter-spacing:.02em}
+.bridge-title small{margin-top:1px;line-height:1.3}
+.bridge-copy .street-name{margin:0 0 0 4px;padding:1px 5px}
+.bridge-copy .note{line-height:1.4}
+.bridge .structure{margin-top:0;height:clamp(41px,11.8vw,70px)}
+.bridge.featured .structure{height:clamp(56px,15vw,88px)}
+.bridge .banks{padding-bottom:0}
+.bridge .map-place{padding-block:1px 2px}
+.map-place .town{margin-top:0}
+.landmarks{padding:5px 0 7px}
+.landmarks:has(.landmark-card:only-child){min-height:0}
+.landmarks.signature{padding-block:7px 9px}
+.landmark-card .lmtext{padding:5px 8px 7px}
+.photo-thumb span{padding-block:2px}
+.photo-mini-credit{padding-bottom:4px}
+.transport{padding:3px 0}
+.transport.tunnel{padding:2px 0}
+.transport-top{row-gap:1px}
+.transport svg{height:26px}
+.transport.tunnel svg{height:14px}
+.facilities{padding:3px 0}
+.facility{padding-block:4px}
+.facility-boat{height:38px}
+.event{padding:6px 0}
+.event-label{padding-block:2px}
+.event small{margin-top:1px;padding-block:1px}
+.event svg{height:37px}
+.event.branch svg{height:46px}
+.hwy-label{padding:4px 0}
+.hwy-terminal{height:68px}
+.hwy-terminal svg{height:68px}
+.hwy-junction{min-height:78px}
+.hwy-junction svg{height:78px}
+footer{margin-top:16px}
+
+/* Bridge-name signs and hierarchy */
+.bridge .bridge-title{background:#e5edf0;color:#264760;border:1px solid #99aeb9;border-radius:5px;min-height:38px;align-items:baseline;padding:5px 12px 4px 6px;column-gap:5px}
+.bridge .bridge-title .num{color:#637e8b;font-size:9px;font-weight:650;line-height:1.3}
+.bridge .bridge-title strong{font-size:clamp(15px,4vw,23px);letter-spacing:.025em;line-height:1.2;word-break:normal;overflow-wrap:anywhere}
+.bridge .bridge-title small{color:#526d7c;line-height:1.2;font-size:9px;margin-top:2px}
+.bridge .bridge-title .more{right:4px;font-size:13px;color:#526d7c}
+.bridge .bridge-copy{gap:3px}
+.bridge .bridge-copy .street-name{margin-left:4px}
+.bridge .bridge-copy .note{padding-left:4px}
+.bridge .structure{height:clamp(38px,10.5vw,65px)}
+.bridge.featured{padding:11px 0 10px}
+.bridge.featured .bridge-title{background:var(--indigo);color:#fffdf4;border-color:#284e67;min-height:46px;padding:7px 14px 6px 7px;box-shadow:0 2px 4px #203f561a}
+.bridge.featured .bridge-title .num,.bridge.featured .bridge-title small,.bridge.featured .bridge-title .more{color:#d3e3ed}
+.bridge.featured .bridge-title strong{font-size:clamp(19px,4.85vw,28px);line-height:1.22}
+.bridge.featured .structure{height:clamp(61px,16vw,96px)}
+.bridge.featured .bridge-copy .note{line-height:1.5}
+.bridge.featured .map-place .town{color:#36545f}
+.sea{margin-top:0}
+
+/* Riverbank illustrations: not every place needs a card. */
+.landmarks{align-items:center;gap:4px 7px;padding:4px 0 6px}
+.landmark-bank{min-width:0;grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.landmark-bank.east{grid-column:3}
+.landmark-bank .landmark-card{width:100%;grid-column:auto;grid-row:auto}
+.landmark-card.photo-place,.landmark-card.tower,.landmark-card.food{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.landmark-card.photo-place .photo-thumb img{border-radius:5px;border:1px solid #c4c8b6}
+.landmark-card.photo-place .photo-mini-credit{padding:0 2px 1px}
+.landmark-card.photo-place .lmtext,.landmark-card.tower .lmtext,.landmark-card.food .lmtext{padding:3px 2px 4px}
+.landmark-card.photo-place strong{font-size:clamp(13px,3.4vw,18px)}
+.landmark-card.tower :is(svg,img.external-art){background:transparent}
+.landmark-card.food :is(svg,img.external-art){border-radius:8px;max-width:150px;margin:auto}
+.landmark-card.sketch{border:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible;display:flex;flex-direction:column;align-items:center}
+.landmark-card.sketch svg{background:transparent;width:100%;max-width:156px;max-height:77px;aspect-ratio:auto}
+.landmark-card.sketch .lmtext{padding:0 3px 2px;text-align:center}
+.landmark-card.sketch strong{font-size:clamp(12px,3.2vw,16px)}
+.landmark-card.sketch small{display:none}
+.landmark-card.sketch p{font-size:10px;line-height:1.35;margin-top:2px}
+.bank-scene{margin:0;min-width:0;text-align:center;align-self:center;width:100%;padding:0 3px}
+.bank-scene svg{display:block;width:100%;height:clamp(35px,10vw,64px);overflow:visible}
+.bank-scene figcaption{font-size:clamp(10px,2.6vw,13px);font-weight:650;line-height:1.25;color:#4c6856;overflow-wrap:anywhere;margin-top:0}
+.bank-scene.unlabelled{opacity:.86}
+.bridge-top>.bank-scene{grid-column:3;grid-row:1;max-width:230px;justify-self:center}
+.landmarks.scenery-only{padding:0 0 2px}
+.landmarks.scenery-only .bank-scene svg{height:clamp(30px,8.9vw,55px)}
+.facility{background:transparent;border:0;box-shadow:none;border-radius:0}
+.facility.gate{background:transparent;border:0}
+@media(max-width:380px){.bank-scene figcaption{font-size:10px}.landmark-card.sketch p{font-size:9px}}
+/* Detailed signature buildings; full bank width, no card border. */
+.landmark-card.detailed-place{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.landmark-card.detailed-place .lmtext{padding:3px 2px 4px;text-align:center}
+.landmark-card.detailed-place .lmtext strong{font-size:clamp(14px,3.8vw,21px)}
+.landmark-card.detailed-place .lmtext p{font-size:11px;line-height:1.45}
+.art-zoom{display:block;width:100%;position:relative;border:0;background:transparent;padding:0;cursor:zoom-in}
+.landmark-card.detailed-place .art-zoom :is(svg,img.external-art){display:block;width:100%;height:auto;aspect-ratio:auto;background:transparent;max-height:none}
+.art-zoom>span{position:absolute;bottom:1px;right:1px;background:#f4f1e6eb;border:1px solid #a8b6a5;font-size:11px;line-height:18px;width:18px;height:18px;border-radius:50%;color:#466459}
+.art-detail :is(svg,img.external-art){display:block;width:100%;height:auto;max-height:70vh}
+.art-detail.tower-detail :is(svg,img.external-art){width:min(100%,36vh,380px);width:min(100%,36dvh,380px);height:auto;max-height:70vh;max-height:70dvh;margin-inline:auto}
+.origin-art{position:relative;margin:5px auto 6px;width:min(94%,380px);background:var(--paper);padding:0 2px 3px}
+.origin-art :is(svg,img.external-art){display:block;width:100%;height:auto}
+.origin-art figcaption{color:var(--indigo);text-align:center;font-size:14px;font-weight:700;margin-top:1px}
+.event.yanagi-branch svg{height:clamp(63px,18vw,105px)}.event.yanagi-branch .event-label{color:#315e71}.event.yanagi-branch small{font-size:11px;line-height:1.4}.event.yanagi-branch small b{font-size:14px;color:#426853}
+.landmark-card.food .art-zoom{max-width:150px;margin-inline:auto}.landmark-card.food .art-zoom :is(svg,img.external-art){width:100%;height:auto;aspect-ratio:auto}
+.bridge .structure.individual{height:clamp(46px,13.2vw,83px)}
+.bridge.featured .structure.individual{height:clamp(60px,16vw,96px)}
+#detail-body .structure.individual{height:auto;max-height:180px;width:100%;margin:6px auto}
+.panorama{position:relative;z-index:2;margin:20px 0 22px;background:var(--paper);padding:5px;border:1px solid #b7c1b1;border-radius:9px;box-shadow:0 2px 6px #4d695318;overflow:hidden}
+.panorama .art-zoom :is(svg,img.external-art){display:block;width:100%;height:auto;border-radius:5px}
+.panorama .art-zoom>span{width:24px;height:24px;line-height:22px;font-size:15px;bottom:6px;right:6px}
+.panorama figcaption{padding:6px 7px 3px}.panorama figcaption>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.panorama strong{font-size:clamp(15px,4vw,22px);color:var(--indigo);font-family:serif}.panorama small{color:#697b74;font-size:10px}.panorama p{margin:3px 0 2px;color:#475e59;font-size:clamp(11px,2.8vw,14px);line-height:1.45}
+
+/* External SVG images retain intrinsic aspect ratios and stay within their slots. */
+.external-art{object-fit:contain}.bridge .external-art.structure{object-fit:contain}.landmark-card .external-art{max-width:100%}
