@@ -4,10 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#24465f">
-<title>新幹線絵巻 GPS測位テスト</title>
+<title>新幹線絵巻 GPS測位テスト v0.2</title>
 <style>
 :root{color-scheme:light;--ink:#24465f;--paper:#f4f1e6;--muted:#64777b;--line:#c8d1ce;--accent:#276f83}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:14px}header{background:var(--ink);color:white;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}.brand{font-size:11px;letter-spacing:.12em;color:#c5dbe6}h1{font-size:22px;margin:4px 0 0;line-height:1.35;font-weight:750}main{max-width:590px;margin:auto;padding:14px 16px 30px}.status{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:0 0 10px}.dot{width:10px;height:10px;border-radius:50%;background:#87979a;flex:none}.status[data-state=good] .dot{background:#30845e}.status[data-state=wait] .dot{background:#c48b31}.status[data-state=error] .dot{background:#ac4945}.controls{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:12px 0}button{appearance:none;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:white;font:inherit;font-weight:700;padding:13px 10px;min-height:48px}button.secondary{background:transparent;color:var(--ink)}button:disabled{opacity:.37}.status-note{font-size:12px;color:var(--muted);margin:0;min-height:2.8em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.metric{background:#faf9f2;border:1px solid var(--line);border-radius:10px;padding:12px 10px;min-width:0}.metric small{font-size:11px;display:block;color:var(--muted);font-weight:600}.value{font-size:clamp(21px,6vw,32px);font-weight:750;line-height:1.35;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted)}.coord{font-variant-numeric:tabular-nums;font-size:clamp(15px,4.5vw,20px);font-weight:650}.full{grid-column:1/-1}.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.label{font-size:12px;color:var(--muted)}h2{font-size:15px;margin:20px 0 8px;border-left:3px solid var(--accent);padding-left:8px}.history{background:#faf9f2;border:1px solid var(--line);border-radius:9px;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid #e0e3db}th{background:#e4ece9;color:#526770;font-size:11px}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}.empty{text-align:center!important;color:var(--muted)}.note{font-size:12px;line-height:1.7;color:var(--muted)}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.summary button{min-height:40px;padding:8px 12px;font-size:12px}.copymsg{font-size:12px;color:var(--accent);margin:4px 0}.quality{font-size:11px;color:var(--muted);margin-top:2px}.warn{color:#a15e2b}.error{color:#9c3f3f}
+
+.place-card{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#faf9f2}
+.place-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.place-top strong{font-size:13px}.place-top span{font-size:11px;color:var(--muted)}
+.place-name{font-size:clamp(20px,5.4vw,26px);font-weight:750;line-height:1.35;margin:6px 0;overflow-wrap:anywhere}
+.place-detail{font-size:12px;color:var(--muted);margin:4px 0 10px;line-height:1.55}
+.place-card button{width:100%;min-height:42px;padding:8px;font-size:13px}
+.place-map{width:100%;height:240px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#e4ece9;display:block}
+.place-meta{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.place-meta a{color:var(--accent)}.place-card [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -23,22 +33,87 @@
  <div class="metric"><small>測位成功回数</small><span class="value" id="count">0</span> <span class="unit">回</span><div class="quality">エラー <span id="errors">0</span> 回</div></div>
  <div class="metric full"><div class="row"><span class="label">緯度</span><span class="coord" id="lat">—</span></div><div class="row"><span class="label">経度</span><span class="coord" id="lon">—</span></div><div class="row"><span class="label">進行方向（端末の報告値）</span><span class="coord" id="heading">—</span></div></div>
 </div>
+<section class="place-card" aria-labelledby="placeTitle">
+ <div class="place-top"><strong id="placeTitle">現在地の地名・地図</strong><span>v0.2</span></div>
+ <div class="place-name" id="placeName">未取得</div>
+ <p class="place-detail" id="placeDetail" role="status">測位後にボタンを押すと、その時点の位置を確認できます。</p>
+ <button class="secondary" id="lookPlace" disabled>地名・地図を表示</button>
+ <p class="place-meta">ボタンを押した場合のみ、緯度・経度を約1km単位に丸めてOpenStreetMapへ送信します。地図は測位した瞬間の概略位置で、自動追従しません。</p>
+ <iframe id="placeMap" class="place-map" title="取得時点の概略位置のOpenStreetMap" hidden referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+ <p class="place-meta" id="placeAt"></p>
+ <p class="place-meta"><a id="mapLink" href="#" hidden target="_blank" rel="noopener noreferrer">地図を別画面で開く ↗</a><span id="mapCredit" hidden> ｜ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span></p>
+</section>
 <h2>最近の測位履歴</h2>
 <div class="history"><table><thead><tr><th>時刻</th><th>精度 m</th><th>速度 km/h</th><th>間隔 秒</th></tr></thead><tbody id="history"><tr><td class="empty" colspan="4">まだ記録はありません</td></tr></tbody></table></div>
 <div class="summary"><button class="secondary" id="copy">テスト結果をコピー</button><button class="secondary" id="reset">記録をリセット</button></div><p class="copymsg" id="copyMsg" role="status"></p>
 <h2>テスト方法</h2>
 <p class="note">窓側で開始し、走行中に測位の精度と更新頻度を確認してください。トンネルなどでは更新が止まることがあります。画面を開いたまま、不要になったら停止してください。速度が「—」でも測位自体は成功しています。精度はブラウザ報告値であり、実際の誤差を保証しません。</p>
-<p class="note">位置情報は画面表示のみに使い、サーバーへの送信・端末への永続保存は行いません。コピーするテスト結果にも緯度・経度は含めません。HTTPSでの公開が必要です。</p>
+<p class="note">位置情報は通常、画面表示のみに使用します。地名・地図ボタンを押したときだけ概略位置を外部サービスへ送信し、端末への永続保存は行いません。コピーするテスト結果にも緯度・経度は含めません。HTTPSでの公開が必要です。</p>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 let watchId=null, fixes=[], count=0, errors=0, last=null, running=false, generation=0;
+let lastLookup=0, placeBusy=false, lookupToken=0;
+const placeCache=new Map();
+const LOOKUP_INTERVAL=15000;
+const townEndpoint='https://nominatim.openstreetmap.org/reverse';
+function updatePlaceButton(){
+ $('lookPlace').disabled=!last||placeBusy||Date.now()-lastLookup<LOOKUP_INTERVAL;
+}
+function clearPlace(){
+ lookupToken++;placeBusy=false;lastLookup=0;placeCache.clear();
+ $('placeName').textContent='未取得';$('placeDetail').textContent='測位後にボタンを押すと、その時点の位置を確認できます。';$('placeAt').textContent='';
+ $('placeMap').hidden=true;$('placeMap').removeAttribute('src');$('mapLink').hidden=true;$('mapCredit').hidden=true;
+ updatePlaceButton();
+}
+function showMapSnapshot(lat,lon,t){
+ const bounds=[lon-.038,lat-.026,lon+.038,lat+.026].map(n=>n.toFixed(5)).join(',');
+ const marker=lat.toFixed(2)+','+lon.toFixed(2);
+ const url='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({bbox:bounds,layer:'mapnik',marker});
+ $('placeMap').src=url;$('placeMap').hidden=false;
+ $('mapLink').href='https://www.openstreetmap.org/?'+new URLSearchParams({mlat:lat,mlon:lon})+'#map=13/'+lat+'/'+lon;
+ $('mapLink').hidden=false;$('mapCredit').hidden=false;
+ $('placeAt').textContent='測位時刻 '+time(t)+' の概略位置（約1km単位）。';
+}
+function placeLabel(a){
+ const parts=[a.state,a.city||a.town||a.village||a.municipality,a.city_district||a.borough||a.suburb].filter(Boolean);
+ return [...new Set(parts)].filter((v,i,all)=>!all.slice(0,i).some(prev=>prev===v||prev.endsWith(v))).join(' ');
+}
+async function lookupPlace(){
+ if(!last||placeBusy||Date.now()-lastLookup<LOOKUP_INTERVAL)return;
+ const token=++lookupToken;placeBusy=true;lastLookup=Date.now();updatePlaceButton();
+ const lat=Math.round(last.lat*100)/100,lon=Math.round(last.lon*100)/100,t=last.t,key=lat+','+lon;
+ $('placeName').textContent='地名を取得中…';$('placeDetail').textContent='地図は今回の測位地点を表示します。';
+ showMapSnapshot(lat,lon,t);
+ try{
+  let name=placeCache.get(key);
+  if(!name){
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+   try{
+    const params=new URLSearchParams({format:'jsonv2',lat,lon,zoom:'10',addressdetails:'1','accept-language':'ja'});
+    const resp=await fetch(townEndpoint+'?'+params,{signal:controller.signal,referrerPolicy:'strict-origin-when-cross-origin'});
+    if(!resp.ok)throw Error('HTTP '+resp.status);
+    const data=await resp.json();
+    name=placeLabel(data.address||{});
+    if(!name)throw Error('住所なし');
+    if(token===lookupToken)placeCache.set(key,name);
+   }finally{clearTimeout(timeout)}
+  }
+  if(token===lookupToken){$('placeName').textContent=name;$('placeDetail').textContent='OpenStreetMapの近隣地名。境界付近では異なる市町村が表示される場合があります。'}
+ }catch(e){
+  if(token===lookupToken){$('placeName').textContent='地名を取得できませんでした';$('placeDetail').textContent='通信状況やサービスの制限による可能性があります。地図または別画面の地図で確認できます。'}
+ }finally{
+  if(token===lookupToken){placeBusy=false;updatePlaceButton()}
+ }
+}
+$('lookPlace').addEventListener('click',lookupPlace);
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const fmt=(v,n=0)=>finite(v)?v.toFixed(n):'—';
 const time=t=>new Date(t).toLocaleTimeString('ja-JP',{hour12:false});
 function state(kind,title,msg){$('status').dataset.state=kind;$('statusText').textContent=title;$('message').textContent=msg}
 function tick(){
+ updatePlaceButton();
  $('age').textContent=last?String(Math.max(0,Math.floor((Date.now()-last.t)/1000))):'—';
  if(running&&last&&Date.now()-last.t>20000&&$('status').dataset.state==='good')state('wait','更新待ち','最後の位置が20秒以上前です。トンネル内や車内では測位が途切れることがあります。');
 }
@@ -49,7 +124,7 @@ function renderHistory(){
 }
 function success(p){
  const c=p.coords,t=p.timestamp||Date.now();
- const f={t,acc:c.accuracy,speed:finite(c.speed)&&c.speed>=0?c.speed*3.6:null,interval:last?Math.max(0,(t-last.t)/1000):null};
+ const f={t,lat:c.latitude,lon:c.longitude,acc:c.accuracy,speed:finite(c.speed)&&c.speed>=0?c.speed*3.6:null,interval:last?Math.max(0,(t-last.t)/1000):null};
  last=f;fixes.unshift(f);if(fixes.length>1000)fixes.pop();count++;
  $('accuracy').textContent=fmt(f.acc);
  $('quality').textContent=!finite(f.acc)?'不明':f.acc<=50?'良好：車窓案内に使えそう':f.acc<=200?'中程度：近隣の推定向け':'粗い：位置のずれに注意';
@@ -76,7 +151,7 @@ function start(){
 }
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{stopWatch();state('idle','測位停止中','再開できます。画面には最後に取得したデータを残しています。')});
-$('reset').addEventListener('click',()=>{fixes=[];last=null;count=0;errors=0;for(const id of ['accuracy','speed','age','lat','lon','heading'])$(id).textContent='—';$('count').textContent='0';$('errors').textContent='0';$('quality').textContent='未取得';$('speedNote').textContent='未取得';$('lastAt').textContent='測位時刻 —';$('copyMsg').textContent='';renderHistory();if(running)state('wait','測位待機中','次の測位結果を待っています。')});
+$('reset').addEventListener('click',()=>{fixes=[];last=null;count=0;errors=0;clearPlace();for(const id of ['accuracy','speed','age','lat','lon','heading'])$(id).textContent='—';$('count').textContent='0';$('errors').textContent='0';$('quality').textContent='未取得';$('speedNote').textContent='未取得';$('lastAt').textContent='測位時刻 —';$('copyMsg').textContent='';renderHistory();if(running)state('wait','測位待機中','次の測位結果を待っています。')});
 $('copy').addEventListener('click',async()=>{
  const acc=fixes.map(f=>f.acc).filter(finite),interval=fixes.map(f=>f.interval).filter(v=>finite(v)&&v>0);
  const result=['新幹線絵巻 GPSテスト','成功 '+count+'回 / エラー '+errors+'回','精度：'+(acc.length?'最良 '+fmt(Math.min(...acc))+'m / 最悪 '+fmt(Math.max(...acc))+'m':'未取得'),'更新間隔（記録内平均）：'+(interval.length?fmt(interval.reduce((a,b)=>a+b,0)/interval.length,1)+'秒':'未取得'),'最近8件（時刻 / 精度m / 速度km/h / 間隔秒）',...fixes.slice(0,8).map(f=>[time(f.t),fmt(f.acc),fmt(f.speed),fmt(f.interval,1)].join(' / '))].join('\n');
