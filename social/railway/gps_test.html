@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24465f">
+<title>新幹線絵巻 GPS測位テスト</title>
+<style>
+:root{color-scheme:light;--ink:#24465f;--paper:#f4f1e6;--muted:#64777b;--line:#c8d1ce;--accent:#276f83}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;font-size:14px}header{background:var(--ink);color:white;padding:calc(18px + env(safe-area-inset-top)) 20px 18px}.brand{font-size:11px;letter-spacing:.12em;color:#c5dbe6}h1{font-size:22px;margin:4px 0 0;line-height:1.35;font-weight:750}main{max-width:590px;margin:auto;padding:14px 16px 30px}.status{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin:0 0 10px}.dot{width:10px;height:10px;border-radius:50%;background:#87979a;flex:none}.status[data-state=good] .dot{background:#30845e}.status[data-state=wait] .dot{background:#c48b31}.status[data-state=error] .dot{background:#ac4945}.controls{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:12px 0}button{appearance:none;border:1px solid var(--ink);border-radius:9px;background:var(--ink);color:white;font:inherit;font-weight:700;padding:13px 10px;min-height:48px}button.secondary{background:transparent;color:var(--ink)}button:disabled{opacity:.37}.status-note{font-size:12px;color:var(--muted);margin:0;min-height:2.8em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.metric{background:#faf9f2;border:1px solid var(--line);border-radius:10px;padding:12px 10px;min-width:0}.metric small{font-size:11px;display:block;color:var(--muted);font-weight:600}.value{font-size:clamp(21px,6vw,32px);font-weight:750;line-height:1.35;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted)}.coord{font-variant-numeric:tabular-nums;font-size:clamp(15px,4.5vw,20px);font-weight:650}.full{grid-column:1/-1}.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.label{font-size:12px;color:var(--muted)}h2{font-size:15px;margin:20px 0 8px;border-left:3px solid var(--accent);padding-left:8px}.history{background:#faf9f2;border:1px solid var(--line);border-radius:9px;overflow:hidden}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid #e0e3db}th{background:#e4ece9;color:#526770;font-size:11px}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}.empty{text-align:center!important;color:var(--muted)}.note{font-size:12px;line-height:1.7;color:var(--muted)}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.summary button{min-height:40px;padding:8px 12px;font-size:12px}.copymsg{font-size:12px;color:var(--accent);margin:4px 0}.quality{font-size:11px;color:var(--muted);margin-top:2px}.warn{color:#a15e2b}.error{color:#9c3f3f}
+</style>
+</head>
+<body>
+<header><div class="brand">Visual Lab Social</div><h1>新幹線絵巻 GPS測位テスト</h1></header>
+<main>
+<div class="status" id="status" data-state="idle" role="status"><span class="dot"></span><span id="statusText">測位待機中</span></div>
+<p class="status-note" id="message">開始を押し、ブラウザの位置情報利用を許可してください。</p>
+<div class="controls"><button id="start">測位を開始</button><button id="stop" class="secondary" disabled>停止</button></div>
+<div class="grid">
+ <div class="metric"><small>測位精度（誤差の目安）</small><span class="value" id="accuracy">—</span> <span class="unit">m</span><div class="quality" id="quality">未取得</div></div>
+ <div class="metric"><small>速度（端末の報告値）</small><span class="value" id="speed">—</span> <span class="unit">km/h</span><div class="quality" id="speedNote">未取得</div></div>
+ <div class="metric"><small>更新からの経過</small><span class="value" id="age">—</span> <span class="unit">秒</span><div class="quality" id="lastAt">測位時刻 —</div></div>
+ <div class="metric"><small>測位成功回数</small><span class="value" id="count">0</span> <span class="unit">回</span><div class="quality">エラー <span id="errors">0</span> 回</div></div>
+ <div class="metric full"><div class="row"><span class="label">緯度</span><span class="coord" id="lat">—</span></div><div class="row"><span class="label">経度</span><span class="coord" id="lon">—</span></div><div class="row"><span class="label">進行方向（端末の報告値）</span><span class="coord" id="heading">—</span></div></div>
+</div>
+<h2>最近の測位履歴</h2>
+<div class="history"><table><thead><tr><th>時刻</th><th>精度 m</th><th>速度 km/h</th><th>間隔 秒</th></tr></thead><tbody id="history"><tr><td class="empty" colspan="4">まだ記録はありません</td></tr></tbody></table></div>
+<div class="summary"><button class="secondary" id="copy">テスト結果をコピー</button><button class="secondary" id="reset">記録をリセット</button></div><p class="copymsg" id="copyMsg" role="status"></p>
+<h2>テスト方法</h2>
+<p class="note">窓側で開始し、走行中に測位の精度と更新頻度を確認してください。トンネルなどでは更新が止まることがあります。画面を開いたまま、不要になったら停止してください。速度が「—」でも測位自体は成功しています。精度はブラウザ報告値であり、実際の誤差を保証しません。</p>
+<p class="note">位置情報は画面表示のみに使い、サーバーへの送信・端末への永続保存は行いません。コピーするテスト結果にも緯度・経度は含めません。HTTPSでの公開が必要です。</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let watchId=null, fixes=[], count=0, errors=0, last=null, running=false, generation=0;
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const fmt=(v,n=0)=>finite(v)?v.toFixed(n):'—';
+const time=t=>new Date(t).toLocaleTimeString('ja-JP',{hour12:false});
+function state(kind,title,msg){$('status').dataset.state=kind;$('statusText').textContent=title;$('message').textContent=msg}
+function tick(){
+ $('age').textContent=last?String(Math.max(0,Math.floor((Date.now()-last.t)/1000))):'—';
+ if(running&&last&&Date.now()-last.t>20000&&$('status').dataset.state==='good')state('wait','更新待ち','最後の位置が20秒以上前です。トンネル内や車内では測位が途切れることがあります。');
+}
+function renderHistory(){
+ $('history').replaceChildren();
+ if(!fixes.length){const tr=document.createElement('tr'),td=document.createElement('td');td.className='empty';td.colSpan=4;td.textContent='まだ記録はありません';tr.append(td);$('history').append(tr);return}
+ for(const f of fixes.slice(0,8)){const tr=document.createElement('tr');for(const v of [time(f.t),fmt(f.acc),fmt(f.speed),fmt(f.interval,1)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('history').append(tr)}
+}
+function success(p){
+ const c=p.coords,t=p.timestamp||Date.now();
+ const f={t,acc:c.accuracy,speed:finite(c.speed)&&c.speed>=0?c.speed*3.6:null,interval:last?Math.max(0,(t-last.t)/1000):null};
+ last=f;fixes.unshift(f);if(fixes.length>1000)fixes.pop();count++;
+ $('accuracy').textContent=fmt(f.acc);
+ $('quality').textContent=!finite(f.acc)?'不明':f.acc<=50?'良好：車窓案内に使えそう':f.acc<=200?'中程度：近隣の推定向け':'粗い：位置のずれに注意';
+ $('speed').textContent=fmt(f.speed);$('speedNote').textContent=finite(f.speed)?'位置情報サービスによる推定':'端末から速度の報告なし';
+ $('lat').textContent=fmt(c.latitude,6);$('lon').textContent=fmt(c.longitude,6);
+ $('heading').textContent=finite(c.heading)?fmt(c.heading)+'°':'—';$('lastAt').textContent='測位時刻 '+time(t);
+ $('count').textContent=count;
+ state('good','測位中','位置情報を取得しました。走行中の更新間隔を確認できます。');
+ renderHistory();tick();
+}
+function failure(err){
+ errors++;$('errors').textContent=errors;
+ if(err.code===1){stopWatch();state('error','位置情報が許可されていません','SafariやiPhoneの位置情報設定を確認し、再度開始してください。')}
+ else state('wait','測位を待っています',err.code===3?'測位のタイムアウトです。窓の近くで継続してください。':'位置情報を取得できませんでした。受信可能な場所でお試しください。');
+}
+function stopWatch(){running=false;generation++;if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}$('start').disabled=false;$('stop').disabled=true}
+function start(){
+ if(running)return;
+ if(!window.isSecureContext||!navigator.geolocation){state('error','測位機能を利用できません','GitHub Pagesなど、HTTPSのURLからSafariで開いてください。');return}
+ running=true;const token=++generation;$('start').disabled=true;$('stop').disabled=false;
+ state('wait','測位を開始しています','位置情報の許可を求められたら「許可」を選んでください。');
+ try{watchId=navigator.geolocation.watchPosition(p=>{if(running&&token===generation)success(p)},e=>{if(running&&token===generation)failure(e)},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+ catch(e){stopWatch();state('error','測位を開始できません','ブラウザの位置情報設定を確認してください。')}
+}
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',()=>{stopWatch();state('idle','測位停止中','再開できます。画面には最後に取得したデータを残しています。')});
+$('reset').addEventListener('click',()=>{fixes=[];last=null;count=0;errors=0;for(const id of ['accuracy','speed','age','lat','lon','heading'])$(id).textContent='—';$('count').textContent='0';$('errors').textContent='0';$('quality').textContent='未取得';$('speedNote').textContent='未取得';$('lastAt').textContent='測位時刻 —';$('copyMsg').textContent='';renderHistory();if(running)state('wait','測位待機中','次の測位結果を待っています。')});
+$('copy').addEventListener('click',async()=>{
+ const acc=fixes.map(f=>f.acc).filter(finite),interval=fixes.map(f=>f.interval).filter(v=>finite(v)&&v>0);
+ const result=['新幹線絵巻 GPSテスト','成功 '+count+'回 / エラー '+errors+'回','精度：'+(acc.length?'最良 '+fmt(Math.min(...acc))+'m / 最悪 '+fmt(Math.max(...acc))+'m':'未取得'),'更新間隔（記録内平均）：'+(interval.length?fmt(interval.reduce((a,b)=>a+b,0)/interval.length,1)+'秒':'未取得'),'最近8件（時刻 / 精度m / 速度km/h / 間隔秒）',...fixes.slice(0,8).map(f=>[time(f.t),fmt(f.acc),fmt(f.speed),fmt(f.interval,1)].join(' / '))].join('\n');
+ try{await navigator.clipboard.writeText(result);$('copyMsg').textContent='コピーしました（緯度・経度は含みません）。'}catch(e){$('copyMsg').textContent='コピーできませんでした。画面の数値をご確認ください。'}
+});
+setInterval(tick,1000);
+window.addEventListener('pagehide',()=>{if(running)stopWatch()});
+</script>
+</body>
+</html>
