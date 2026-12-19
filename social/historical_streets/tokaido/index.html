@@ -782,6 +782,13 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
 #locateButton svg{flex:none;width:15px;height:15px}
 #locateButton:disabled{opacity:.65;cursor:wait}
 .gps-status{font-size:11px;line-height:1.45;color:#e5efe4;margin:6px 0 0;overflow-wrap:anywhere;text-align:center}
+.gps-result{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:7px;align-items:center;margin-top:6px}
+.gps-result[hidden]{display:none}
+.gps-result .gps-status{margin:0;text-align:center}
+.gps-result .gps-status span{display:block}
+.gps-result .gps-status span:last-child:not(:first-child){font-size:10px;color:#d0ded3}
+#gpsClear{display:grid;place-items:center;width:36px;height:36px;border:1px solid #91ada0;border-radius:50%;background:transparent;color:#fff;font-size:23px;line-height:1;padding:0;cursor:pointer}
+#gpsClear:focus-visible{outline:2px solid #d1ad69;outline-offset:2px}
 .gps-marker{display:flex;flex-direction:column;align-items:center;padding:13px 0;scroll-margin-top:0}
 .gps-pin{width:28px;height:28px;display:grid;place-items:center;background:#a94d36;border:3px solid #fff9e9;border-radius:50%;box-shadow:0 0 0 2px #a94d36;z-index:1}
 .gps-pin::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff9e9}
@@ -825,7 +832,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       <span id="progress" class="progress" aria-live="off">起点</span>
       <button id="topButton" class="jump" type="button" aria-label="街道の起点へ戻る">↑</button>
     </nav>
-    <p class="gps-status" id="gpsStatus" role="status" aria-live="polite" hidden></p><p class="gps-status" id="gpsCredit" hidden><span>市区町村境界：国土数値情報（2025年）</span></p>
+    <div class="gps-result" id="gpsResult" hidden><p class="gps-status" id="gpsStatus" role="status" aria-live="polite"></p><button type="button" id="gpsClear" aria-label="現在地表示を消去・測位を中止" title="現在地表示を消去">×</button></div><p class="gps-status" id="gpsCredit" hidden><span>市区町村境界：国土数値情報（2025年）</span></p>
   </div>
 </header>
 <main>
@@ -845,7 +852,7 @@ dialog{position:fixed;margin:0;top:auto;bottom:0;left:0;right:0;width:100%;max-w
       地名データ：<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html" target="_blank" rel="noopener noreferrer">国土交通省「行政区域データ（2025年版）」</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）を加工した <a href="https://github.com/kyodo-official/japan-choropleth" target="_blank" rel="noopener noreferrer">共同通信 japan-choropleth 0.1.0</a> の境界データ。<br>
       <button type="button" class="gps-reset" id="gpsReset">市町村表示の設定をリセット</button><span id="gpsResetNotice" role="status"></span>
     </div></details>
-    <p class="footer-version">Visual Lab Social｜v2.17</p>
+    <p class="footer-version">Visual Lab Social｜v2.18</p>
   </footer>
 </main>
 <dialog id="detail" aria-labelledby="detailName">
@@ -5080,6 +5087,7 @@ function nearestRoute(lat,lon){
 }
 const locateButton=document.getElementById('locateButton');
 const gpsStatus=document.getElementById('gpsStatus');
+const gpsResult=document.getElementById('gpsResult');
 let gpsMarker=null, gpsCityAllowed=null, gpsRequest=0, gpsStop=null, gpsLastTimestamp=0;
 const gpsCredit=document.getElementById('gpsCredit');
 async function lookupCity(lat,lon,status,marker,request){
@@ -5101,7 +5109,7 @@ async function lookupCity(lat,lon,status,marker,request){
     else gpsMessage(status+' ｜ 市町村の対象範囲外（海上等）');
   }catch(e){if(request===gpsRequest)gpsMessage(status+' ｜ 市町村データを読み込めませんでした');}
 }
-function gpsMessage(text){gpsStatus.hidden=false;gpsStatus.textContent=text}
+function gpsMessage(text){gpsResult.hidden=false;gpsStatus.replaceChildren(...text.split(' ｜ ').map(part=>el('span','',part)))}
 function clearGpsMarker(){if(gpsMarker){gpsMarker.remove();gpsMarker=null}}
 function gpsFail(message){locateButton.disabled=false;locateButton.removeAttribute('aria-busy');gpsMessage(message)}
 function gpsSuccess(pos){
@@ -5128,7 +5136,8 @@ function gpsSuccess(pos){
   if(t<0.5)row.after(gpsMarker);else row.before(gpsMarker);
   lookupCity(latitude,longitude,label+' ｜ '+fixInfo,gpsMarker,gpsRequest);
   // Wait until the sticky header has updated to its new height before jumping.
-  requestAnimationFrame(()=>requestAnimationFrame(()=>jumpTo('gpsMarker')));
+  const request=gpsRequest;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(request===gpsRequest&&gpsMarker)jumpTo('gpsMarker')}));
 }
 function startGps(){
   if(gpsStop)gpsStop();
@@ -5183,9 +5192,18 @@ for(const [id,choice] of [['gpsCityYes',true],['gpsCityNo',false]]){
     gpsCityAllowed=choice;gpsConsent.close();startGps();
   });
 }
+function clearGpsDisplay(){
+  ++gpsRequest;
+  if(gpsStop)gpsStop();
+  locateButton.disabled=false;locateButton.removeAttribute('aria-busy');
+  clearGpsMarker();
+  gpsStatus.replaceChildren();gpsResult.hidden=true;gpsCredit.hidden=true;
+}
+document.getElementById('gpsClear').addEventListener('click',()=>{
+  clearGpsDisplay();locateButton.focus({preventScroll:true});
+});
 document.getElementById('gpsReset').addEventListener('click',()=>{
-  if(gpsStop)gpsStop();locateButton.disabled=false;locateButton.removeAttribute('aria-busy');
-  gpsCityAllowed=null;++gpsRequest;clearGpsMarker();gpsStatus.hidden=true;gpsCredit.hidden=true;
+  clearGpsDisplay();gpsCityAllowed=null;
   document.getElementById('gpsResetNotice').textContent='次に「現在地」を押すと、位置情報の利用確認画面が表示されます。';
 });
 
