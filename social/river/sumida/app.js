@@ -1,9 +1,9 @@
 const {bridges,events,regions,landmarks,facilities,roads,scenery}=ROUTE_DATA;
 const photos=PHOTO_DATA;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function photoCredit(p){return '<a href="'+esc(p.source_url)+'" target="_blank" rel="noopener noreferrer">写真：'+esc(p.attribution||p.author)+'</a> ｜ <a href="'+esc(p.license_url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.license)+'</a>'}
-function photoImg(p){return '<img src="'+esc(p.file)+'" width="'+p.width+'" height="'+p.height+'" alt="'+esc(p.title)+'の写真" loading="lazy" decoding="async">'}
-function photoFigure(name){let p=photos[name];if(!p)return '';return '<figure class="photo-figure">'+photoImg(p)+'<figcaption><strong>'+esc(p.title)+'</strong><br>'+photoCredit(p)+'<br>撮影・公開情報：'+esc(p.date||'不明')+'<br>'+esc(p.changes)+'<br><a href="'+esc(p.original_url)+'" target="_blank" rel="noopener noreferrer">元画像を開く</a></figcaption></figure>'}
+function photoCredit(p){const link=(url,label)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);return link(p.source_url,'写真：'+(p.attribution||p.author))+' ｜ '+link(p.license_url,p.license)}
+function photoImg(p){const file=p.file+(p.revision?'?v='+encodeURIComponent(p.revision):'');return '<img src="'+esc(file)+'" width="'+p.width+'" height="'+p.height+'" alt="'+esc(p.title)+'の写真" loading="lazy" decoding="async">'}
+function photoFigure(name){let p=photos[name];if(!p)return '';return '<figure class="photo-figure">'+photoImg(p)+'<figcaption><strong>'+esc(p.title)+'</strong><br>'+photoCredit(p)+'<br>撮影・公開情報：'+esc(p.date||'不明')+'<br>'+esc(p.changes)+(p.original_url?'<br><a href="'+esc(p.original_url)+'" target="_blank" rel="noopener noreferrer">元画像を開く</a>':'')+'</figcaption></figure>'}
 function photoButton(name,label){return photos[name]?'<button class="photo-link" type="button" data-photo="'+esc(name)+'">'+esc(label||'写真を見る')+' ↗</button>':''}
 document.getElementById('photo-sources').innerHTML=Object.values(photos).map(p=>'<li><strong>'+esc(p.title)+'</strong> ｜ '+photoCredit(p)+'<br>'+esc(p.date||'撮影・公開情報なし')+' ｜ '+esc(p.changes)+'</li>').join('');
 
