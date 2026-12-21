@@ -315,3 +315,30 @@ footer{margin-top:16px}
 .bridge-top>.bank-scene{max-width:270px;align-self:center}
 .bridge-top>.bank-scene svg{max-height:clamp(46px,13vw,78px)}
 .landmarks.scenery-only .bank-scene svg{height:auto;max-height:clamp(36px,11vw,65px)}
+
+/* v0.34 — opening, ending and a compact sticky navigation bar. */
+.intro{padding:22px 7px 18px}
+.intro h2{font-size:clamp(18px,4.7vw,25px);line-height:1.5;margin:0 0 12px;color:var(--indigo)}
+.intro-distance{white-space:nowrap;font-weight:750}
+.intro-break{display:none}
+.intro .intro-story{font-size:clamp(13px,3.5vw,16px);line-height:1.85;color:#405b60;max-width:490px;margin:0 auto 12px}
+.intro .intro-help{font-size:11px;line-height:1.65;color:#67766f;max-width:450px}
+.sea .journey-end{font-size:clamp(12px,3.4vw,15px);line-height:1.85;margin:12px auto 0;max-width:490px;color:#fffdf3}
+.sea{padding-bottom:24px}
+header.compact .header-inner{padding-block:5px 6px}
+header.compact .brand-row{display:flex;align-items:center;gap:10px;line-height:1.1}
+header.compact .brand-row .brand{display:none}
+header.compact .brand-row small{display:none}
+header.compact .brand-row h1{font-size:clamp(14px,3.8vw,19px);line-height:1.18;letter-spacing:.035em}
+header.compact .controls{margin-top:5px}
+header.compact .controls select,header.compact .jump{min-height:40px;padding-block:5px}
+.progress{font-size:clamp(10px,2.8vw,12px);font-weight:550}
+@media(max-width:350px){
+ .intro-break{display:block}
+ .controls{gap:4px}
+ .controls select{font-size:11px;padding-inline:3px}
+ .progress{font-size:10px}
+}
+
+/* v0.35 — quiet version label. */
+footer .footer-version{margin:16px 0 4px;text-align:center;font-size:10px;line-height:1.5;color:#687b78;letter-spacing:.04em}

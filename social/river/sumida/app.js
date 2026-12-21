@@ -122,7 +122,6 @@ function panorama(k){const [title,loc,desc,art]=panoramaData[k];return '<figure 
 function openPanorama(k,el){const [title,loc,desc,art]=panoramaData[k];trigger=el;$('detail-title').textContent=title;$('detail-sub').textContent=loc+' ・ オリジナルSVG';$('detail-body').innerHTML='<div class="art-detail">'+externalArt(art)+'</div><p>'+esc(desc)+'</p><p>実際の景観をモチーフに構成したイメージイラストです。視点・配置・縮尺は簡略化しています。</p>';detail.showModal();detail.scrollTop=0;$('close').focus({preventScroll:true})}
 
 let out='<svg class="river-backdrop" id="river-backdrop" aria-hidden="true"></svg><div class="fork-map"><svg viewBox="0 0 400 190" preserveAspectRatio="none" role="img" aria-label="上流側に旧岩淵水門、下流側に現役の岩淵水門を示す荒川と隅田川の分派模式図"><defs><linearGradient id="fork-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9dc9d8"/><stop offset=".5" stop-color="#6daac3"/><stop offset="1" stop-color="#8bbacf"/></linearGradient></defs><rect width="400" height="190" fill="#f4f1e6"/><path d="M-30 40Q85 35 172 50T430 46" stroke="#c1d0b4" stroke-width="80" fill="none"/><path d="M-30 40Q85 35 172 50T430 46" stroke="url(#fork-water)" stroke-width="63" fill="none"/><path d="M174 45Q194 75 200 104V194" stroke="#a8c5bc" stroke-width="52" fill="none"/><path d="M174 45Q194 75 200 104V194" stroke="#83b6cb" stroke-width="46" fill="none"/><path d="M10 40Q85 35 172 50T389 46M174 45Q194 75 200 104V185" stroke="#d8edf1" stroke-width="2.5" stroke-dasharray="12 8" fill="none"/><path d="M365 43l18 4-18 6M194 176l6 10 6-10" fill="none" stroke="#e9f5f4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 65Q102 80 101 101" stroke="#a8c5bc" stroke-width="31" fill="none"/><path d="M97 65Q102 80 101 101" stroke="#83b6cb" stroke-width="24" fill="none"/><path d="M121 68Q139 60 156 68L163 81Q143 89 121 83Z" fill="#a9bfa0" stroke="#849e86" stroke-width="1.2"/><rect x="77" y="78" width="46" height="20" rx="1" fill="#d8b6a2" stroke="#a14f43"/><path d="M77 101V75H123V101M89 76V100M100 76V100M111 76V100" stroke="#a34f44" stroke-width="3.6" fill="none"/><path d="M77 75H123" stroke="#883f36" stroke-width="4"/><rect x="174" y="105" width="52" height="25" rx="2" fill="#b5c8c5" stroke="#627d81"/><path d="M174 134V102H226V134M191 103V133M209 103V133" fill="none" stroke="#587c8e" stroke-width="4"/><path d="M178 113H188M195 113H205M213 113H222" stroke="#e0eff1" stroke-width="3"/></svg><span class="fork-label up">荒川 上流</span><span class="fork-label mainstream">荒川本流 →<small>東京湾方面</small></span><span class="fork-label old-gate">旧岩淵水門<small>赤水門・旧施設</small></span><span class="fork-label gate">岩淵水門<small>青水門・現役</small></span><span class="fork-label branch">隅田川 ↓</span></div><section class="endpoint"><h2>起点 岩淵水門</h2><p>上流側に旧岩淵水門（赤水門・重要文化財）。<br>現在の青水門から隅田川へ。</p>'+photoButton('旧岩淵水門（赤水門）','赤水門の写真')+photoButton('岩淵水門（青水門）','青水門の写真')+'</section><figure class="origin-art"><button class="art-zoom" type="button" data-art="redgate" aria-label="旧岩淵水門のSVGを拡大">'+detailedLandmarkArt('redgate')+'<span aria-hidden="true">＋</span></button><figcaption>旧岩淵水門（赤水門）</figcaption></figure>';
-out+=panorama("iwabuchi");
 bridges.forEach((b,i)=>{if(i===12)out+=panorama("sakura");if(i===15)out+=panorama("fireworks");if(i===22)out+=panorama("eitai");let [name,reading,r,type,color,l,rr,note]=b;if(i===10)out+=highwayTerminal('east');if(i===18)out+=junction();if(i===21)out+=highwayTerminal('west');out+=sectionStart(i);if(!i||bridges[i-1][2]!==r){out+='<div class="region" id="area-'+r+'"><span>'+regions[r]+'</span></div>'}
 (events[i]||[]).filter(e=>e[0]!=='road').forEach(e=>out+=event(e));
 const localScenes=scenery[i]||[];const inBridge=(i===20?null:localScenes.find(x=>x[0]==='左'&&!x[2]));out+=landmarkRow(landmarks[i]||[],localScenes.filter(x=>x!==inBridge));
@@ -131,7 +130,7 @@ out+='<section class="bridge '+([7,11,13,17,19,21,24].includes(i)?'featured':'')
 $('jump').add(new Option(name+'（'+n(i)+'）','b-'+i))});
 out+=sectionStart(26);out+=landmarkRow(landmarks[bridges.length]||[],scenery[26]||[]);out+=facilityRows(facilities[26])+'</div>';
 out+=panorama('bay');
-out+='<section class="sea" id="bay"><svg viewBox="0 0 400 65" preserveAspectRatio="none"><path d="M0 22 Q50 5 100 22T200 22T300 22T400 22 M0 42Q50 25 100 42T200 42T300 42T400 42" stroke="#d8f0f0" stroke-width="3" fill="none"/></svg><h2>東京湾</h2><p>都市を流れた水は海へ。</p></section>';$('route').innerHTML=out;
+out+='<section class="sea" id="bay"><svg viewBox="0 0 400 65" preserveAspectRatio="none"><path d="M0 22 Q50 5 100 22T200 22T300 22T400 22 M0 42Q50 25 100 42T200 42T300 42T400 42" stroke="#d8f0f0" stroke-width="3" fill="none"/></svg><h2>東京湾へ</h2><p class="journey-end">下町の暮らし、歴史ある橋、鉄道、そして高層ビル群。<br>一つの川をたどることで、東京のさまざまな表情が見えてきます。</p></section>';$('route').innerHTML=out;
 function paintRiver(){
 const root=$('route'),svg=$('river-backdrop'),fork=root.querySelector('.fork-map'),sections=[...root.querySelectorAll('.route-section')],sea=$('bay');if(!svg||!fork||!sea||sections.length<26)return;
 const box=root.getBoundingClientRect(),w=root.clientWidth,h=root.scrollHeight,mid=w/2,nominal=Math.max(38,Math.min(100,window.innerWidth*.12)),amp=Math.min(17,nominal*.23),y0=fork.getBoundingClientRect().bottom-box.top,yEnd=sea.getBoundingClientRect().top-box.top;
@@ -186,6 +185,51 @@ function openArt(kind,el){const item=kind==='redgate'?['右','旧岩淵水門（
 function openPhoto(name,el){trigger=el;$('detail-title').textContent=name;$('detail-sub').textContent='写真・出典情報';$('detail-body').innerHTML=photoFigure(name);detail.showModal();detail.scrollTop=0;$('close').focus({preventScroll:true})}
 $('route').addEventListener('click',e=>{let v=e.target.closest('button[data-panorama]');if(v){openPanorama(v.dataset.panorama,v);return}let a=e.target.closest('button[data-art]');if(a){openArt(a.dataset.art,a);return}let p=e.target.closest('button[data-photo]');if(p){openPhoto(p.dataset.photo,p);return}let b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i,b)});
 $('close').onclick=()=>detail.close();detail.addEventListener('close',()=>trigger?.focus({preventScroll:true}));detail.addEventListener('click',e=>{if(e.target===detail){let r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
-for(const id of ['area','jump'])$(id).addEventListener('change',e=>{if(e.target.value)$(e.target.value)?.scrollIntoView();e.target.selectedIndex=0});
-$('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});const header=document.querySelector('header');new ResizeObserver(()=>document.documentElement.style.setProperty('--header-h',header.offsetHeight+'px')).observe(header);
-let ticking=false;window.addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{let i=-1;for(let k=0;k<bridges.length;k++){if($('b-'+k).getBoundingClientRect().top<header.offsetHeight+90)i=k;else break}$('progress').textContent=i<0?'起点':(i+1)+'/'+bridges.length;ticking=false})},{passive:true});
+// Keep navigation available while giving the river more screen space.
+const header=document.querySelector('header');
+const bridgeElements=bridges.map((_,i)=>$('b-'+i));
+const progress=$('progress');
+function headerSize(){
+ document.documentElement.style.setProperty('--header-h',header.offsetHeight+'px');
+}
+function setCompact(compact){
+ if(header.classList.contains('compact')===compact)return;
+ header.classList.toggle('compact',compact);
+ headerSize();
+}
+function updateNavigation(){
+ // Separate thresholds avoid switching repeatedly near the top.
+ if(window.scrollY>190)setCompact(true);
+ else if(window.scrollY<65)setCompact(false);
+ const line=header.getBoundingClientRect().bottom+90;
+ let i=-1;
+ for(let k=0;k<bridgeElements.length;k++){
+  if(bridgeElements[k].getBoundingClientRect().top<line)i=k;else break;
+ }
+ const text=$('bay').getBoundingClientRect().top<line?'河口':i<0?'起点':'橋 '+(i+1)+'/'+bridges.length;
+ if(progress.textContent!==text)progress.textContent=text;
+}
+for(const id of ['area','jump'])$(id).addEventListener('change',e=>{
+ const target=e.target.value&&$(e.target.value);
+ e.target.selectedIndex=0;
+ if(!target)return;
+ setCompact(true);
+ // Wait one frame for the new sticky-header height before jumping.
+ requestAnimationFrame(()=>{
+  headerSize();
+  target.scrollIntoView({block:'start',behavior:'instant'});
+  updateNavigation();
+ });
+});
+$('top').onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+if(window.ResizeObserver)new ResizeObserver(headerSize).observe(header);
+else window.addEventListener('resize',headerSize);
+let ticking=false;
+window.addEventListener('scroll',()=>{
+ if(ticking)return;
+ ticking=true;
+ requestAnimationFrame(()=>{updateNavigation();ticking=false});
+},{passive:true});
+window.addEventListener('pageshow',()=>{headerSize();updateNavigation()});
+headerSize();
+updateNavigation();
