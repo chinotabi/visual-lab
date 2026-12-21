@@ -2,10 +2,12 @@ const {bridges,events,regions,landmarks,facilities,roads,scenery}=ROUTE_DATA;
 const photos=PHOTO_DATA;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function photoCredit(p){const link=(url,label)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);return link(p.source_url,'写真：'+(p.attribution||p.author))+' ｜ '+link(p.license_url,p.license)}
+function photoSource(p){return p.source_url&&p.source_title?'原作品：<a href="'+esc(p.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.source_title)+'</a>':''}
+function photoDate(p){const raw=p.date||'不明';const iso=raw.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);if(iso){return Number(iso[1])+'年'+Number(iso[2])+'月'+(iso[3]?Number(iso[3])+'日':'')+(raw.includes('画像説明による')?'（画像説明による）':'')}const m=raw.match(/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/);if(m){const months=['January','February','March','April','May','June','July','August','September','October','November','December'];return m[3]+'年'+(months.indexOf(m[2])+1)+'月'+Number(m[1])+'日'+(raw.includes('upload date')?'（公開日）':'')}return raw}
 function photoImg(p){const file=p.file+(p.revision?'?v='+encodeURIComponent(p.revision):'');return '<img src="'+esc(file)+'" width="'+p.width+'" height="'+p.height+'" alt="'+esc(p.title)+'の写真" loading="lazy" decoding="async">'}
-function photoFigure(name){let p=photos[name];if(!p)return '';return '<figure class="photo-figure">'+photoImg(p)+'<figcaption><strong>'+esc(p.title)+'</strong><br>'+photoCredit(p)+'<br>撮影・公開情報：'+esc(p.date||'不明')+'<br>'+esc(p.changes)+(p.original_url?'<br><a href="'+esc(p.original_url)+'" target="_blank" rel="noopener noreferrer">元画像を開く</a>':'')+'</figcaption></figure>'}
+function photoFigure(name){let p=photos[name];if(!p)return '';return '<figure class="photo-figure">'+photoImg(p)+'<figcaption><strong>'+esc(p.title)+'</strong><br>'+photoCredit(p)+(photoSource(p)?'<br>'+photoSource(p):'')+'<br>撮影・公開情報：'+esc(photoDate(p))+'<br>'+esc(p.changes)+(p.original_url?'<br><a href="'+esc(p.original_url)+'" target="_blank" rel="noopener noreferrer">元画像を開く</a>':'')+'</figcaption></figure>'}
 function photoButton(name,label){return photos[name]?'<button class="photo-link" type="button" data-photo="'+esc(name)+'">'+esc(label||'写真を見る')+' ↗</button>':''}
-document.getElementById('photo-sources').innerHTML=Object.values(photos).map(p=>'<li><strong>'+esc(p.title)+'</strong> ｜ '+photoCredit(p)+'<br>'+esc(p.date||'撮影・公開情報なし')+' ｜ '+esc(p.changes)+'</li>').join('');
+document.getElementById('photo-sources').innerHTML=Object.values(photos).map(p=>'<li><strong>'+esc(p.title)+'</strong> ｜ '+photoCredit(p)+(photoSource(p)?'<br>'+photoSource(p):'')+'<br>'+esc(photoDate(p))+' ｜ '+esc(p.changes)+'</li>').join('');
 
 const $=id=>document.getElementById(id), n=i=>String(i+1).padStart(2,'0');
 // External SVGs are reused in the scroll and detail views.
@@ -206,7 +208,9 @@ function updateNavigation(){
  for(let k=0;k<bridgeElements.length;k++){
   if(bridgeElements[k].getBoundingClientRect().top<line)i=k;else break;
  }
- const text=$('bay').getBoundingClientRect().top<line?'河口':i<0?'起点':'橋 '+(i+1)+'/'+bridges.length;
+ const bayTop=$('bay').getBoundingClientRect().top;
+ const atBottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
+ const text=bayTop<line||(atBottom&&bayTop<window.innerHeight)?'河口':i<0?'起点':'橋 '+(i+1)+'/'+bridges.length;
  if(progress.textContent!==text)progress.textContent=text;
 }
 for(const id of ['area','jump'])$(id).addEventListener('change',e=>{
