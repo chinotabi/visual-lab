@@ -157,6 +157,25 @@ const bridgeArtwork = [
   }
 ];
 const detailedLandmarks = {
+
+  "hamarikyu": {
+    "src": "assets/landmarks/hamarikyu.svg",
+    "width": 500,
+    "height": 310,
+    "alt": "潮入の池、お伝い橋、中島の御茶屋と遠景の高層ビル"
+  },
+  "kiyosumi": {
+    "src": "assets/landmarks/kiyosumi.svg",
+    "width": 500,
+    "height": 310,
+    "alt": "清澄庭園の池、涼亭、名石と磯渡り"
+  },
+  "matsuchiyama": {
+    "src": "assets/landmarks/matsuchiyama.svg",
+    "width": 500,
+    "height": 310,
+    "alt": "待乳山聖天の本堂と石段、樹木"
+  },
   "kaminarimon": {
     "src": "assets/landmarks/kaminarimon.svg",
     "width": 420.0,
