@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情報デザイン比較｜Visual Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#26332f;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif}
+main{max-width:530px;margin:0 auto;padding:18px 16px 24px}
+h1{margin:0 0 13px;font-size:20px;font-weight:750;text-align:center;letter-spacing:.035em}
+.switch{display:flex;gap:5px;padding:4px;background:#e1e7e4;border-radius:11px;margin-bottom:12px}
+button{flex:1;min-height:43px;border:0;border-radius:8px;background:transparent;color:#46564e;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button[aria-pressed="true"]{color:white;background:#285f4d;box-shadow:0 1px 3px #1c35232b}
+button:focus-visible{outline:3px solid #0f986f;outline-offset:3px}
+.poster{display:block;width:100%;height:auto;overflow:hidden;border-radius:9px;box-shadow:0 2px 10px #253b3020;background:white}
+.poster[hidden]{display:none}
+svg text{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif}
+.note{font-size:11px;color:#65746c;text-align:center;margin:10px 0 0}
+@media (min-width:700px){main{padding-top:25px}}
+</style>
+</head>
+<body>
+<main>
+<h1>情報デザイン比較</h1>
+<div class="switch" role="group" aria-label="案内のデザイン">
+<button type="button" id="beforeButton" aria-pressed="true" aria-controls="before">整理前</button>
+<button type="button" id="afterButton" aria-pressed="false" aria-controls="after">整理後</button>
+</div>
+<svg class="poster" id="before" viewBox="0 0 400 500" role="img" aria-label="整理前の科学体験イベント案内">
+<rect width="400" height="500" fill="#fffdf9"/>
+<!-- 整列・文字階層・色のルールが不統一な案内 -->
+<rect x="13" y="14" width="374" height="56" rx="3" fill="#e0ebf7"/>
+<text data-field="name" x="200" y="47" text-anchor="middle" font-size="25" font-weight="750" fill="#315c9f">わくわく科学体験</text>
+<line x1="27" y1="64" x2="373" y2="64" stroke="#da885b" stroke-width="2"/>
+<rect x="30" y="84" width="170" height="90" fill="#eee8f6" stroke="#b9a6c9"/>
+<text x="41" y="104" font-size="13" fill="#7b4a87" font-weight="700">体験内容</text>
+<text data-field="activity1" x="41" y="125" font-size="13" fill="#302c32">化学実験</text>
+<text data-field="activity2" x="41" y="144" font-size="13" fill="#302c32">ロボット体験</text>
+<text data-field="activity3" x="41" y="163" font-size="15" font-weight="650" fill="#ad6b27">宇宙の観察</text>
+<text x="244" y="115" font-size="12" fill="#595959">対象年齢</text>
+<rect x="222" y="126" width="165" height="34" rx="3" fill="#e5efdc"/>
+<text data-field="age" x="304" y="148" text-anchor="middle" font-size="14" fill="#43734b">小学生（6〜12歳）</text>
+<text x="15" y="190" font-size="13" font-weight="750" fill="#b34e4a">開催日時</text>
+<path d="m 57.476,213 h 8.01 v -2.16 h -2.502 v -11.178 h -1.962 c -0.846,0.54 -1.746,0.882 -3.096,1.116 v 1.656 h 2.43 v 8.406 h -2.88 z m 12.510003,-14.436 v 5.94 c 0,2.754 -0.234,6.228 -2.988,8.55 0.486,0.306 1.35,1.116 1.674,1.566 1.692,-1.404 2.592,-3.384 3.06,-5.4 h 7.722 v 2.61 c 0,0.378 -0.126,0.522 -0.558,0.522 -0.414,0 -1.908,0.018 -3.186,-0.054 0.342,0.594 0.774,1.638 0.9,2.268 1.872,0 3.132,-0.036 3.996,-0.414 0.828,-0.36 1.152,-0.99 1.152,-2.286 v -13.302 z m 2.232,2.106 h 7.236 v 2.196 h -7.236 z m 0,4.248 h 7.236 v 2.196 h -7.362 c 0.072,-0.756 0.108,-1.512 0.126,-2.196 z m 13.176,8.082 h 8.928 v -2.232 h -2.88 c -0.63,0 -1.512,0.072 -2.196,0.162 2.43,-2.394 4.446,-4.986 4.446,-7.398 0,-2.484 -1.674,-4.104 -4.194,-4.104 -1.818,0 -3.006,0.702 -4.248,2.034 l 1.476,1.422 c 0.666,-0.738 1.458,-1.368 2.43,-1.368 1.278,0 1.998,0.828 1.998,2.142 0,2.07 -2.124,4.572 -5.76,7.812 z m 15.912007,0 h 2.466 v -3.456 h 1.584 v -2.016 h -1.584 v -7.866 h -3.186 l -4.968005,8.082 v 1.8 h 5.688005 z m 0,-5.472 h -3.114005 l 2.070005,-3.312 c 0.378,-0.72 0.738,-1.458 1.062,-2.178 h 0.09 c -0.054,0.792 -0.108,1.998 -0.108,2.772 z m 9.54,-0.558 h 8.028 v 4.068 h -8.028 z m 0,-2.124 v -3.87 h 8.028 v 3.87 z m -2.214,-6.048 v 15.606 h 2.214 v -1.188 h 8.028 v 1.152 h 2.322 v -15.57 z m 27.162,7.362 c 0,3.852 1.602,6.732 3.546,8.64 l 1.71,-0.756 c -1.8,-1.944 -3.222,-4.428 -3.222,-7.884 0,-3.456 1.422,-5.94 3.222,-7.884 l -1.71,-0.756 c -1.944,1.908 -3.546,4.788 -3.546,8.64 z m 11.052,0.81 h 8.028 v 4.068 h -8.028 z m 0,-2.124 v -3.87 h 8.028 v 3.87 z m -2.214,-6.048 v 15.606 h 2.214 v -1.188 h 8.028 v 1.152 h 2.322 v -15.57 z m 21.294,7.362 c 0,-3.852 -1.602,-6.732 -3.546,-8.64 l -1.71,0.756 c 1.8,1.944 3.222,4.428 3.222,7.884 0,3.456 -1.422,5.94 -3.222,7.884 l 1.71,0.756 c 1.944,-1.908 3.546,-4.788 3.546,-8.64 z" id="outline-date" aria-label="1月24日（日）" data-outline-field="date" fill="#bc4d45" />
+  
+<path d="m 247.32,231 h 6.03 v -1.14 h -2.205 v -9.855 h -1.05 c -0.6,0.345 -1.305,0.6 -2.28,0.78 v 0.87 h 1.965 v 8.205 h -2.46 z m 11.175,0.195 c 2.085,0 3.42,-1.89 3.42,-5.73 0,-3.81 -1.335,-5.655 -3.42,-5.655 -2.1,0 -3.42,1.845 -3.42,5.655 0,3.84 1.32,5.73 3.42,5.73 z m 0,-1.11 c -1.245,0 -2.1,-1.395 -2.1,-4.62 0,-3.21 0.855,-4.575 2.1,-4.575 1.245,0 2.1,1.365 2.1,4.575 0,3.225 -0.855,4.62 -2.1,4.62 z m 6.24001,-4.935 c 0.54,0 0.99,-0.42 0.99,-1.05 0,-0.615 -0.45,-1.05 -0.99,-1.05 -0.555,0 -0.99,0.435 -0.99,1.05 0,0.63 0.435,1.05 0.99,1.05 z m 0,6.045 c 0.54,0 0.99,-0.42 0.99,-1.035 0,-0.63 -0.45,-1.05 -0.99,-1.05 -0.555,0 -0.99,0.42 -0.99,1.05 0,0.615 0.435,1.035 0.99,1.035 z m 6.255,0 c 2.085,0 3.42,-1.89 3.42,-5.73 0,-3.81 -1.335,-5.655 -3.42,-5.655 -2.1,0 -3.42,1.845 -3.42,5.655 0,3.84 1.32,5.73 3.42,5.73 z m 0,-1.11 c -1.245,0 -2.1,-1.395 -2.1,-4.62 0,-3.21 0.855,-4.575 2.1,-4.575 1.245,0 2.1,1.365 2.1,4.575 0,3.225 -0.855,4.62 -2.1,4.62 z m 8.325,1.11 c 2.085,0 3.42,-1.89 3.42,-5.73 0,-3.81 -1.335,-5.655 -3.42,-5.655 -2.1,0 -3.42,1.845 -3.42,5.655 0,3.84 1.32,5.73 3.42,5.73 z m 0,-1.11 c -1.245,0 -2.1,-1.395 -2.1,-4.62 0,-3.21 0.855,-4.575 2.1,-4.575 1.245,0 2.1,1.365 2.1,4.575 0,3.225 -0.855,4.62 -2.1,4.62 z m 11.23501,-4.365 c 1.05,1.05 2.01,1.605 3.375,1.605 1.59,0 2.97,-0.915 3.915,-2.625 l -1.065,-0.57 c -0.615,1.185 -1.65,1.98 -2.835,1.98 -1.08,0 -1.74,-0.465 -2.55,-1.23 -1.05,-1.05 -2.01,-1.605 -3.375,-1.605 -1.59,0 -2.97,0.915 -3.915,2.625 l 1.065,0.57 c 0.615,-1.185 1.65,-1.98 2.835,-1.98 1.095,0 1.74,0.465 2.55,1.23 z m 9.24,5.28 h 6.03 v -1.14 h -2.205 v -9.855 h -1.05 c -0.6,0.345 -1.305,0.6 -2.28,0.78 v 0.87 h 1.965 v 8.205 h -2.46 z m 10.935,0.195 c 1.845,0 3.6,-1.365 3.6,-3.765 0,-2.43 -1.5,-3.51 -3.315,-3.51 -0.66,0 -1.155,0.165 -1.65,0.435 l 0.285,-3.18 h 4.14 v -1.17 h -5.34 l -0.36,5.13 0.735,0.465 c 0.63,-0.42 1.095,-0.645 1.83,-0.645 1.38,0 2.28,0.93 2.28,2.505 0,1.605 -1.035,2.595 -2.34,2.595 -1.275,0 -2.085,-0.585 -2.7,-1.215 l -0.69,0.9 c 0.75,0.735 1.8,1.455 3.525,1.455 z m 6.48001,-6.045 c 0.54,0 0.99,-0.42 0.99,-1.05 0,-0.615 -0.45,-1.05 -0.99,-1.05 -0.555,0 -0.99,0.435 -0.99,1.05 0,0.63 0.435,1.05 0.99,1.05 z m 0,6.045 c 0.54,0 0.99,-0.42 0.99,-1.035 0,-0.63 -0.45,-1.05 -0.99,-1.05 -0.555,0 -0.99,0.42 -0.99,1.05 0,0.615 0.435,1.035 0.99,1.035 z m 6.25499,0 c 2.085,0 3.42,-1.89 3.42,-5.73 0,-3.81 -1.335,-5.655 -3.42,-5.655 -2.1,0 -3.42,1.845 -3.42,5.655 0,3.84 1.32,5.73 3.42,5.73 z m 0,-1.11 c -1.245,0 -2.1,-1.395 -2.1,-4.62 0,-3.21 0.855,-4.575 2.1,-4.575 1.245,0 2.1,1.365 2.1,4.575 0,3.225 -0.855,4.62 -2.1,4.62 z m 8.32501,1.11 c 2.085,0 3.42,-1.89 3.42,-5.73 0,-3.81 -1.335,-5.655 -3.42,-5.655 -2.1,0 -3.42,1.845 -3.42,5.655 0,3.84 1.32,5.73 3.42,5.73 z m 0,-1.11 c -1.245,0 -2.1,-1.395 -2.1,-4.62 0,-3.21 0.855,-4.575 2.1,-4.575 1.245,0 2.1,1.365 2.1,4.575 0,3.225 -0.855,4.62 -2.1,4.62 z" id="outline-time" aria-label="10:00〜15:00" data-outline-field="time" fill="#303c63" />
+  
+<rect x="16" y="246" width="366" height="51" rx="2" fill="#f5e1b5"/>
+<text x="27" y="267" font-size="13" fill="#5c502c">会場</text>
+<text data-field="venue" x="106" y="281" font-size="16" font-weight="650" fill="#453e32">みらい科学センター</text>
+<text x="273" y="323" font-size="14" fill="#454545">参加費</text>
+<text data-field="fee" x="305" y="351" text-anchor="middle" font-size="20" font-weight="700" fill="#3a72a6">無料</text>
+<path d="M15 312 H212 V382 H15Z" fill="#f0efef" stroke="#d3cecb"/>
+<text x="26" y="334" font-size="13" fill="#4b5353">申込方法</text>
+<text data-field="method" x="26" y="359" font-size="13" fill="#444">申込フォームで事前予約</text>
+<rect x="43" y="405" width="313" height="65" rx="3" fill="#f9e6e0" stroke="#deb1a7"/>
+<path d="m 124.976,427.998 h 3.906 v 1.89 h -3.906 z m 0,-1.998 v -1.818 h 3.906 V 426 Z m 10.188,1.998 v 1.89 h -4.014 v -1.89 z m 0,-1.998 h -4.014 v -1.818 h 4.014 z m -6.282,-6.3 v 2.412 h -6.066 v 10.8 h 2.16 v -0.954 h 3.906 v 4.644 h 2.268 v -4.644 h 4.014 v 0.864 h 2.25 v -10.71 H 131.15 V 419.7 Z m 10.998,1.728 c 1.08,0.81 2.376,2.016 2.916,2.862 l 1.71,-1.44 c -0.612,-0.846 -1.944,-1.98 -3.024,-2.718 z m 9.126,2.79 c -0.576,3.456 -1.98,6.138 -4.5,7.65 0.504,0.378 1.35,1.224 1.674,1.638 1.962,-1.368 3.33,-3.384 4.248,-5.958 0.792,2.538 2.124,4.608 4.338,5.94 0.396,-0.522 1.17,-1.296 1.692,-1.656 -3.762,-1.89 -4.86,-6.228 -5.13,-11.376 h -4.986 v 2.052 h 3.168 c 0.054,0.612 0.108,1.224 0.198,1.8 z m -4.95,2.502 h -4.194 v 1.998 h 2.088 v 3.816 c -0.81,0.612 -1.71,1.206 -2.484,1.656 l 1.062,2.25 c 0.972,-0.774 1.8,-1.476 2.574,-2.16 1.188,1.386 2.664,1.908 4.896,1.998 2.16,0.09 5.778,0.054 7.956,-0.054 0.108,-0.63 0.45,-1.674 0.684,-2.196 -2.412,0.198 -6.498,0.252 -8.604,0.162 -1.89,-0.072 -3.24,-0.576 -3.978,-1.764 z m 17.928,3.942 c 0.396,1.044 0.738,2.412 0.828,3.312 l 1.512,-0.486 c -0.126,-0.9 -0.486,-2.232 -0.918,-3.276 z m -3.744,-0.378 c -0.144,1.53 -0.414,3.15 -0.936,4.212 0.414,0.144 1.17,0.504 1.512,0.72 0.522,-1.152 0.9,-2.916 1.08,-4.644 z m -0.774,-2.682 0.216,1.872 2.394,-0.18 v 7.326 h 1.818 v -7.47 l 0.918,-0.072 c 0.108,0.378 0.18,0.72 0.216,1.026 l 1.53,-0.648 c -0.072,-0.396 -0.18,-0.846 -0.342,-1.332 h 1.854 v -1.656 h 6.372 v 1.656 h 1.998 v -3.402 h -2.358 c 0.252,-0.504 0.522,-1.116 0.792,-1.746 h 1.296 v -1.8 H 170.3 V 419.7 h -2.16 v 1.476 h -3.852 v 1.8 h 1.602 l -0.09,0.018 c 0.198,0.522 0.396,1.17 0.522,1.728 h -2.178 v 3.186 c -0.27,-0.792 -0.648,-1.674 -1.044,-2.412 l -1.404,0.576 c 0.198,0.396 0.378,0.81 0.54,1.26 l -1.494,0.09 c 1.08,-1.458 2.25,-3.276 3.186,-4.806 l -1.692,-0.756 c -0.414,0.882 -0.954,1.908 -1.548,2.916 -0.162,-0.216 -0.36,-0.468 -0.576,-0.72 0.63,-1.008 1.368,-2.43 2.016,-3.69 l -1.836,-0.648 c -0.288,0.936 -0.792,2.142 -1.296,3.15 l -0.432,-0.414 -1.044,1.404 c 0.756,0.774 1.602,1.8 2.106,2.61 l -0.738,1.062 z m 7.524,0.81 V 435 h 1.89 v -4.842 h 1.368 v 6.462 h 1.944 v -6.462 h 1.548 v 2.736 c 0,0.162 -0.054,0.216 -0.198,0.216 -0.18,0 -0.648,0 -1.134,-0.018 0.252,0.504 0.522,1.296 0.558,1.854 0.882,0 1.512,-0.036 2.016,-0.342 0.522,-0.306 0.63,-0.864 0.63,-1.674 v -4.518 h -1.872 -1.548 v -1.458 h -1.944 v 1.458 z m 5.634,-5.436 c -0.162,0.576 -0.414,1.224 -0.63,1.746 h -1.62 c -0.108,-0.504 -0.306,-1.17 -0.54,-1.746 z m 11.646,-1.926 v 2.052 h 2.7 c -0.072,5.112 -0.306,9.432 -4.374,11.88 0.558,0.396 1.206,1.152 1.53,1.728 4.464,-2.862 4.896,-7.866 5.004,-13.608 h 2.79 c -0.144,7.326 -0.36,10.224 -0.846,10.836 -0.198,0.288 -0.378,0.36 -0.702,0.36 -0.432,0 -1.26,0 -2.214,-0.072 0.378,0.612 0.666,1.602 0.702,2.214 0.954,0.036 1.944,0.054 2.61,-0.054 0.684,-0.144 1.152,-0.36 1.638,-1.098 0.684,-0.99 0.864,-4.14 1.062,-13.14 0.018,-0.288 0.036,-1.098 0.036,-1.098 z m -4.806,-0.81 v 4.608 l -2.016,0.396 0.342,1.998 1.674,-0.324 v 3.276 c 0,2.232 0.432,2.898 2.124,2.898 0.324,0 1.17,0 1.512,0 1.422,0 1.944,-0.882 2.16,-3.528 -0.594,-0.144 -1.458,-0.504 -1.908,-0.882 -0.054,1.926 -0.126,2.358 -0.468,2.358 -0.162,0 -0.756,0 -0.9,0 -0.342,0 -0.378,-0.108 -0.378,-0.846 v -3.708 l 3.87,-0.756 -0.36,-1.962 -3.51,0.684 v -4.212 z m 24.606,5.472 c 0.954,0 1.71,-0.72 1.71,-1.674 0,-0.99 -0.756,-1.71 -1.71,-1.71 -0.954,0 -1.71,0.72 -1.71,1.71 0,0.954 0.756,1.674 1.71,1.674 z m 0,8.586 c 0.954,0 1.71,-0.72 1.71,-1.674 0,-0.99 -0.756,-1.71 -1.71,-1.71 -0.954,0 -1.71,0.72 -1.71,1.71 0,0.954 0.756,1.674 1.71,1.674 z M 212.546,435 h 8.01 v -2.16 h -2.502 v -11.178 h -1.962 c -0.846,0.54 -1.746,0.882 -3.096,1.116 v 1.656 h 2.43 v 8.406 h -2.88 z m 12.51,-14.436 v 5.94 c 0,2.754 -0.234,6.228 -2.988,8.55 0.486,0.306 1.35,1.116 1.674,1.566 1.692,-1.404 2.592,-3.384 3.06,-5.4 h 7.722 v 2.61 c 0,0.378 -0.126,0.522 -0.558,0.522 -0.414,0 -1.908,0.018 -3.186,-0.054 0.342,0.594 0.774,1.638 0.9,2.268 1.872,0 3.132,-0.036 3.996,-0.414 0.828,-0.36 1.152,-0.99 1.152,-2.286 v -13.302 z m 2.232,2.106 h 7.236 v 2.196 h -7.236 z m 0,4.248 h 7.236 v 2.196 h -7.362 c 0.072,-0.756 0.108,-1.512 0.126,-2.196 z M 241.166,435 h 8.01 v -2.16 h -2.502 v -11.178 h -1.962 c -0.846,0.54 -1.746,0.882 -3.096,1.116 v 1.656 h 2.43 v 8.406 h -2.88 z m 12.492,0 h 2.664 c 0.234,-5.202 0.648,-7.938 3.744,-11.718 v -1.62 h -8.856 v 2.232 h 5.994 c -2.538,3.528 -3.312,6.48 -3.546,11.106 z m 12.25801,-6.03 h 8.028 v 4.068 h -8.028 z m 0,-2.124 v -3.87 h 8.028 v 3.87 z m -2.214,-6.048 v 15.606 h 2.214 v -1.188 h 8.028 v 1.152 h 2.322 v -15.57 z" id="outline-deadline" aria-label="申込締切：1月17日" data-outline-field="deadline" fill="#a65347" />
+  
+<text data-field="capacity" x="272" y="458" text-anchor="middle" font-size="13" fill="#5f5250">定員：50名</text>
+</svg>
+<svg class="poster" id="after" viewBox="0 0 400 500" role="img" aria-label="整理後の科学体験イベント案内" hidden>
+<rect width="400" height="500" fill="#fffdf7"/>
+<!-- 共通の色・余白・整列・明確な階層 -->
+<rect width="400" height="141" fill="#164e50"/>
+<circle cx="333" cy="65" r="27" fill="none" stroke="#7dcabb" stroke-width="1.4"/>
+<ellipse cx="333" cy="65" rx="51" ry="18" fill="none" stroke="#aedfd1" stroke-width="1.4" transform="rotate(-43 333 65)"/>
+<ellipse cx="333" cy="65" rx="51" ry="18" fill="none" stroke="#aedfd1" stroke-width="1.4" transform="rotate(43 333 65)"/>
+<circle cx="333" cy="65" r="7" fill="#ffdf89"/>
+<circle cx="369" cy="30" r="4" fill="#fce1a4"/>
+<circle cx="297" cy="101" r="4" fill="#fce1a4"/>
+<text data-field="name" x="23" y="42" font-size="25" font-weight="800" fill="#fffdf7">わくわく科学体験</text>
+<text x="24" y="72" font-size="10.5" font-weight="600" fill="#b9e1d8">開催日時</text>
+<text data-field="date" x="23" y="98" font-size="24" font-weight="750" fill="#fff">1月24日（日）</text>
+<text data-field="time" x="24" y="122" font-size="17" font-weight="600" fill="#ffdf89">10:00〜15:00</text>
+<rect x="20" y="157" width="360" height="97" rx="10" fill="#edf4ef"/>
+<line x1="200" y1="205" x2="200" y2="241" stroke="#c6d9d1"/>
+<text x="33" y="176" font-size="11" font-weight="650" fill="#4e7065">会場</text>
+<text data-field="venue" x="33" y="196" font-size="16" font-weight="700" fill="#183d3b">みらい科学センター</text>
+<line x1="33" y1="205" x2="367" y2="205" stroke="#c6d9d1"/>
+<text x="33" y="222" font-size="10.5" fill="#4e7065">対象年齢</text>
+<text data-field="age" x="33" y="242" font-size="15" font-weight="700" fill="#183d3b">小学生（6〜12歳）</text>
+<text x="215" y="222" font-size="10.5" fill="#4e7065">参加費</text>
+<text data-field="fee" x="215" y="242" font-size="15" font-weight="700" fill="#183d3b">無料</text>
+<text x="20" y="280" font-size="16" font-weight="800" fill="#164e50">体験内容</text>
+<!-- icons, drawn directly in SVG -->
+<g transform="translate(20 293)">
+<rect width="112" height="91" rx="8" fill="#f7efd9"/>
+<g stroke="#8b6625" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 12h12m-9 0v12L41 42q-2 5 4 5h22q6 0 4-5L59 24V12"/>
+<path d="M45 37h22"/><circle cx="57" cy="32" r="1.8"/>
+</g>
+<text data-field="activity1" x="56" y="69" font-size="12.5" font-weight="700" fill="#534322" text-anchor="middle">化学実験</text>
+</g>
+<g transform="translate(144 293)">
+<rect width="112" height="91" rx="8" fill="#e9f1ed"/>
+<g stroke="#286e60" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="39" y="20" width="34" height="26" rx="5"/><path d="M56 20v-8m-5 0h10M34 29v9m44-9v9M50 40h12"/>
+<circle cx="49" cy="31" r="2"/><circle cx="63" cy="31" r="2"/>
+</g>
+<text data-field="activity2" x="56" y="69" font-size="12.5" font-weight="700" fill="#244c42" text-anchor="middle">ロボット体験</text>
+</g>
+<g transform="translate(268 293)">
+<rect width="112" height="91" rx="8" fill="#e6eef5"/>
+<g stroke="#315e82" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="58" cy="29" r="15"/><ellipse cx="58" cy="29" rx="25" ry="6" transform="rotate(-24 58 29)"/><path d="M34 13v8m-4-4h8M83 40v8m-4-4h8"/>
+</g>
+<text data-field="activity3" x="56" y="69" font-size="12.5" font-weight="700" fill="#2b4962" text-anchor="middle">宇宙の観察</text>
+</g>
+<rect x="20" y="402" width="360" height="78" rx="9" fill="#164e50"/>
+<text x="34" y="423" font-size="11" font-weight="650" fill="#bbe2d8">申込方法</text>
+<text data-field="method" x="34" y="447" font-size="17" font-weight="750" fill="#fff">申込フォームで事前予約</text>
+<text data-field="deadline" x="34" y="466" font-size="12" fill="#ffdf89">申込締切：1月17日</text>
+<text data-field="capacity" x="366" y="466" font-size="12" fill="#fff" text-anchor="end">定員：50名</text>
+</svg>
+<p class="note">架空のイベントを使用したデザイン比較です。</p>
+</main>
+<script>
+"use strict";
+const eventData = Object.freeze({
+ name:"わくわく科学体験", date:"1月24日（日）", time:"10:00〜15:00",
+ venue:"みらい科学センター", age:"小学生（6〜12歳）", fee:"無料",
+ activity1:"化学実験", activity2:"ロボット体験", activity3:"宇宙の観察",
+ method:"申込フォームで事前予約", deadline:"申込締切：1月17日", capacity:"定員：50名"
+});
+// The SVG already includes text so it remains visible without JS rewriting.
+document.querySelectorAll("[data-field]").forEach(el=>{
+ const value=eventData[el.dataset.field];
+ if(el.textContent!==value)el.textContent=value;
+});
+const buttons=[document.getElementById("beforeButton"),document.getElementById("afterButton")];
+const posters=[document.getElementById("before"),document.getElementById("after")];
+function choose(i){buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));posters.forEach((p,j)=>{p.hidden=i!==j;p.style.display=i===j?"block":"none";});}
+buttons.forEach((button,i)=>button.addEventListener("click",()=>choose(i)));
+choose(0);
+</script>
+</body>
+</html>
