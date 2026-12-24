@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動物園の人気投票｜Visual Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;color:#223f35;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:550px;margin:auto;padding:18px 14px 24px}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:23px;letter-spacing:.02em;margin:0 0 5px;line-height:1.4}
+header p{font-size:12px;color:#667e72;margin:0}
+.panel{background:#fff;border:1px solid #dce7df;border-radius:14px;padding:15px 14px 10px;box-shadow:0 3px 12px #264e3c0b;margin-bottom:12px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+h2{font-size:16px;margin:0;line-height:1.4}
+.total{text-align:right;color:#627a6e;font-size:11px;white-space:nowrap}
+.total strong{color:#256853;font-size:20px;font-weight:750;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+.grid{stroke:#e0e9e3;stroke-width:1}
+.axis{stroke:#a8beb0;stroke-width:1.1}
+.tick{fill:#6b8276;font-size:11px}
+.animal{fill:#29473b;font-size:13px;font-weight:650}
+.number{fill:#254f3d;font-size:13px;font-weight:700}
+.bar{fill:#47896f}
+.editor{padding-bottom:12px}
+.hint{font-size:12px;color:#667e72;margin:5px 0 10px;line-height:1.5}
+textarea{display:block;width:100%;height:154px;background:#f7faf8;border:1px solid #cbdcd1;border-radius:8px;color:#254b3b;padding:10px 10px;font:13px/1.48 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;tab-size:2;white-space:pre;overflow:auto;-webkit-text-size-adjust:100%}
+textarea:focus{outline:2px solid #4c9a79;outline-offset:1px}
+textarea[aria-invalid="true"]{border-color:#b84942}
+.actions{display:flex;gap:9px;margin-top:11px}
+button{font:inherit;font-size:14px;font-weight:700;min-height:44px;border-radius:8px;padding:9px 12px;cursor:pointer;touch-action:manipulation;border:1px solid #cddbd2}
+button:focus-visible{outline:3px solid #89c7a9;outline-offset:2px}
+#update{flex:1.35;background:#286454;color:white;border-color:#286454}
+#reset{flex:1;background:#f0f5f1;color:#39584a}
+.status{min-height:18px;font-size:12px;margin:7px 0 0;color:#65776c;line-height:1.45}
+.status.error{color:#b13e36;font-weight:650}
+.status.success{color:#286454}
+@media(max-width:420px){textarea{font-size:16px;line-height:1.24;height:170px;padding:8px 7px}.panel{padding:13px 10px 9px}main{padding:14px 10px 20px}h1{font-size:21px}header{margin-bottom:12px}}
+@media(min-width:650px){main{padding-top:30px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>動物園の人気投票</h1><p>架空の投票データ</p></header>
+<section class="panel" aria-labelledby="chart-title">
+<div class="heading"><h2 id="chart-title">動物別の得票数</h2><div class="total">合計 <strong id="total">150</strong> 票</div></div>
+<svg id="chart" viewBox="0 0 360 224" role="img" aria-label="動物別の得票数"><line x1="91" y1="8" x2="91" y2="185" class="axis"></line><text x="91" y="202" text-anchor="middle" class="tick">0</text><line x1="131" y1="8" x2="131" y2="185" class="grid"></line><text x="131" y="202" text-anchor="middle" class="tick">10</text><line x1="171" y1="8" x2="171" y2="185" class="grid"></line><text x="171" y="202" text-anchor="middle" class="tick">20</text><line x1="211" y1="8" x2="211" y2="185" class="grid"></line><text x="211" y="202" text-anchor="middle" class="tick">30</text><line x1="251" y1="8" x2="251" y2="185" class="grid"></line><text x="251" y="202" text-anchor="middle" class="tick">40</text><line x1="291" y1="8" x2="291" y2="185" class="grid"></line><text x="291" y="202" text-anchor="middle" class="tick">50</text><line x1="91" y1="185" x2="291" y2="185" class="axis"></line><text x="352" y="202" text-anchor="end" class="tick">（票）</text><text x="81" y="29" text-anchor="end" class="animal">パンダ<title>パンダ</title></text><rect x="91" y="13" width="168" height="24" rx="4" class="bar"></rect><text x="266" y="30" class="number">42</text><text x="81" y="63" text-anchor="end" class="animal">ライオン<title>ライオン</title></text><rect x="91" y="47" width="120" height="24" rx="4" class="bar"></rect><text x="218" y="64" class="number">30</text><text x="81" y="97" text-anchor="end" class="animal">キリン<title>キリン</title></text><rect x="91" y="81" width="96" height="24" rx="4" class="bar"></rect><text x="194" y="98" class="number">24</text><text x="81" y="131" text-anchor="end" class="animal">ゾウ<title>ゾウ</title></text><rect x="91" y="115" width="72" height="24" rx="4" class="bar"></rect><text x="170" y="132" class="number">18</text><text x="81" y="165" text-anchor="end" class="animal">ペンギン<title>ペンギン</title></text><rect x="91" y="149" width="144" height="24" rx="4" class="bar"></rect><text x="242" y="166" class="number">36</text></svg>
+</section>
+<section class="panel editor" aria-labelledby="editor-title">
+<h2 id="editor-title"><label for="json-editor">投票データ（JSON）</label></h2>
+<p class="hint" id="hint">得票数（votes）の数字を変えて「更新」を押してください。</p>
+<textarea id="json-editor" aria-describedby="hint status" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off">[
+  {"name":"パンダ","votes":42},
+  {"name":"ライオン","votes":30},
+  {"name":"キリン","votes":24},
+  {"name":"ゾウ","votes":18},
+  {"name":"ペンギン","votes":36}
+]</textarea>
+<div class="actions"><button id="update" type="button">グラフを更新</button><button id="reset" type="button">初期状態に戻す</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+(function zooVoteApp(){
+"use strict";
+const editor=document.getElementById('json-editor');
+const original=editor.value;
+const chart=document.getElementById('chart');
+const status=document.getElementById('status');
+const NS='http://www.w3.org/2000/svg';
+const fmt=n=>n.toLocaleString('ja-JP');
+function createZooSvgNode(tag,attrs={},value){
+  const item=document.createElementNS(NS,tag);
+  for(const [key,val] of Object.entries(attrs)) item.setAttribute(key,String(val));
+  if(value!==undefined) item.textContent=String(value);
+  return item;
+}
+function validate(raw){
+  let data;
+  try{data=JSON.parse(raw)}catch{throw new Error('JSONの形式を確認してください。カンマやダブルクォーテーションが必要です。')}
+  if(!Array.isArray(data)||data.length!==5) throw new Error('5種類の動物のデータを配列で入力してください。');
+  const names=new Set();
+  data.forEach((d,i)=>{
+    if(!d||typeof d!=='object'||typeof d.name!=='string'||!d.name.trim()||Array.from(d.name.trim()).length>20) throw new Error((i+1)+'行目：動物名（name）は1〜20文字で入力してください。');
+    if(names.has(d.name.trim())) throw new Error('動物名が重複しています。');
+    names.add(d.name.trim());
+    if(!Number.isSafeInteger(d.votes)||d.votes<0||d.votes>999999) throw new Error(d.name+'の得票数（votes）は0〜999,999の整数にしてください。');
+  });
+  return data.map(d=>({name:d.name.trim(),votes:d.votes}));
+}
+function scale(max){
+  if(max===0)return {max:5,step:1};
+  const target=max/5;
+  const power=10**Math.floor(Math.log10(target));
+  const step=Math.max(1,([1,2,5,10].find(x=>x*power>=target)||10)*power);
+  return {max:Math.ceil(max/step)*step,step};
+}
+function render(data){
+  const {max,step}=scale(Math.max(...data.map(d=>d.votes)));
+  const x0=91,x1=291,w=x1-x0,y0=8,y1=185;
+  const fragment=document.createDocumentFragment();
+  const append=(...args)=>fragment.append(createZooSvgNode(...args));
+  for(let value=0;value<=max;value+=step){
+    const x=x0+value/max*w;
+    append('line',{x1:x,y1:y0,x2:x,y2:y1,class:value===0?'axis':'grid'});
+    append('text',{x,y:202,'text-anchor':'middle',class:'tick'},value>=10000?(value/10000)+'万':fmt(value));
+  }
+  append('line',{x1:x0,y1:y1,x2:x1,y2:y1,class:'axis'});
+  append('text',{x:352,y:202,'text-anchor':'end',class:'tick'},'（票）');
+  data.forEach((d,i)=>{
+    const y=13+i*34;
+    const len=d.votes/max*w;
+    const chars=Array.from(d.name);
+    const short=chars.length>6?chars.slice(0,5).join('')+'…':d.name;
+    const label=createZooSvgNode('text',{x:81,y:y+16,'text-anchor':'end',class:'animal'},short);
+    label.append(createZooSvgNode('title',{},d.name));
+    fragment.append(label);
+    append('rect',{x:x0,y,width:len,height:24,rx:4,class:'bar'});
+    append('text',{x:x0+len+7,y:y+17,class:'number'},fmt(d.votes));
+  });
+  chart.replaceChildren(fragment);
+  chart.setAttribute('aria-label',data.map(d=>d.name+' '+fmt(d.votes)+'票').join('、'));
+  document.getElementById('total').textContent=fmt(data.reduce((sum,d)=>sum+d.votes,0));
+}
+function message(text,type=''){
+  status.textContent=text;
+  status.className='status'+(type?' '+type:'');
+  editor.setAttribute('aria-invalid',type==='error'?'true':'false');
+}
+document.getElementById('update').addEventListener('click',()=>{
+  try{render(validate(editor.value));message('グラフを更新しました。','success')}
+  catch(error){message(error.message,'error')}
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  editor.value=original;render(validate(original));message('初期状態に戻しました。','success');
+});
+editor.addEventListener('input',()=>message('編集中：更新ボタンでグラフに反映します。'));
+render(validate(original));
+})();
+</script>
+</body>
+</html>
