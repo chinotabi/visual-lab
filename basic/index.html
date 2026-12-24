@@ -26,7 +26,8 @@ const works=[
 ['デジタル技術の進化タイムライン','時間軸・ChatGPT版','↕','5分野の技術の進化を同じ時間軸で比較。','visual_lab_09_digital_timeline.html'],
 ['デジタル技術の進化タイムライン（Gemini版）','時間軸・Gemini版','↕','同じ完成版プロンプトで生成。同年の他の出来事も確認できる。','visual_lab_09-2_digital_timeline.html'],
 ['情報デザイン比較','情報デザイン','▤','同じ情報を整理前・整理後で比較。','visual_lab_10_information_design.html'],
-['カフェの売上データ可視化','グラフ','▥','棒・折れ線・円グラフを切り替えて比較。','visual_lab_11_cafe_charts.html']];
+['カフェの売上データ可視化','グラフ','▥','棒・折れ線・円グラフを切り替えて比較。','visual_lab_11_cafe_charts.html'],
+['動物園の人気投票','データ・JSON','▥','JSONデータを書き換えてグラフを更新。','visual_lab_12_zoo_vote.html']];
 const grid=document.getElementById('grid'),status=document.getElementById('status');
 function render(items){grid.replaceChildren();for(const w of items){const a=document.createElement('a');a.className='card';a.href=encodeURIComponent(w[4]);const icon=document.createElement('div');icon.className='icon';icon.textContent=w[2];const info=document.createElement('div');info.className='info';const tag=document.createElement('div');tag.className='tag';tag.textContent=w[1];const h=document.createElement('h3');h.textContent=w[0];const p=document.createElement('p');p.className='desc';p.textContent=w[3];info.append(tag,h,p);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='›';a.append(icon,info,arrow);grid.append(a)}document.getElementById('count').textContent=items.length+'作品'}
 render(works);
