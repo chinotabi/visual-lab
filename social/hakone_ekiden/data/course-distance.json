@@ -1,0 +1,2150 @@
+{
+  "version": "0.25",
+  "edition": 103,
+  "year": 2027,
+  "distanceUnit": "km",
+  "note": "区間距離のみ第103回公式値。沿道距離は出典ごとの概略。前回定点は参考値。layout-estimate は表示用のみ。特別ステージの境界・進行・景観は模式的で実測ではない。 5・6区の地点は第102回の定点、参考地図と第97回の観戦資料を併用。旧資料の距離は現在の厳密な測量値ではない。 全区間の交差点・定点を追加。過去観戦ガイド（第97回）と第103回交通規制図の地点を参照し、距離の確認できない交差点は名称のみ、前年計測地点は「前年定点」で区別。 戸塚の壁は残り約3kmを対象に参考ルートと国土地理院地表標高から起伏を描画。風・降雪等の表示はコース特性で、当日の気象状況ではない。",
+  "officialSource": "https://www.hakone-ekiden.jp/course/",
+  "sections": [
+    {
+      "n": 1,
+      "lengthKm": 21.3,
+      "dayStartKm": 0,
+      "dayEndKm": 21.3,
+      "totalStartKm": 0,
+      "totalEndKm": 21.3,
+      "scenes": [
+        {
+          "name": "日比谷交差点",
+          "positionKm": 1.5,
+          "fromKm": 0,
+          "toKm": 2.3,
+          "quality": "historical-guide",
+          "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "馬場先門交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/doro/regulation/hakone.files/hakone_2027.pdf",
+              "kind": "junction"
+            }
+          ],
+          "kind": "junction"
+        },
+        {
+          "name": "西新橋・芝公園",
+          "positionKm": 3,
+          "fromKm": 2.3,
+          "toKm": 4.0,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "芝郵便局交差点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "三田・田町",
+          "positionKm": 5,
+          "fromKm": 4.0,
+          "toKm": 6.1,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone1st.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "札の辻交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/doro/regulation/hakone.files/hakone_2027.pdf",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "品川駅前",
+          "positionKm": 7.2,
+          "fromKm": 6.1,
+          "toKm": 7.5,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone1st.map.2027.html",
+          "publishedDistance": true
+        },
+        {
+          "name": "新八ツ山橋",
+          "positionKm": 7.8,
+          "fromKm": 7.5,
+          "toKm": 9.65,
+          "quality": "current-description",
+          "source": "https://ssl.joqr.net/news/article/185965/",
+          "publishedDistance": true
+        },
+        {
+          "name": "大井・大森方面",
+          "positionKm": 11.5,
+          "fromKm": 9.65,
+          "toKm": 13.35,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "立会川駅前",
+              "km": 10.7,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone1st.map.2027.html",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "京急蒲田駅周辺",
+          "positionKm": 15.2,
+          "fromKm": 13.35,
+          "toKm": 16.6,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/1/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "東蒲田二丁目交差点",
+              "km": 15.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true
+        },
+        {
+          "name": "六郷橋",
+          "positionKm": 18,
+          "fromKm": 16.6,
+          "toKm": 19.0,
+          "quality": "current-description",
+          "source": "https://ssl.joqr.net/news/article/185965/",
+          "publishedDistance": true
+        },
+        {
+          "name": "川崎から鶴見へ",
+          "positionKm": 20,
+          "fromKm": 19.0,
+          "toKm": 21.3,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "lengthKm": 23.1,
+      "dayStartKm": 21.3,
+      "dayEndKm": 44.4,
+      "totalStartKm": 21.3,
+      "totalEndKm": 44.4,
+      "scenes": [
+        {
+          "name": "生麦",
+          "positionKm": 3.2,
+          "fromKm": 0,
+          "toKm": 4.35,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "大黒町入口交差点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "神奈川新町",
+          "positionKm": 5.5,
+          "fromKm": 4.35,
+          "toKm": 6.85,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        },
+        {
+          "name": "青木通・横浜駅東口",
+          "positionKm": 8.2,
+          "fromKm": 6.85,
+          "toKm": 9.95,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/2/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "青木通交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true
+        },
+        {
+          "name": "保土ケ谷駅周辺",
+          "positionKm": 11.7,
+          "fromKm": 9.95,
+          "toKm": 13,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "西区役所入口交差点",
+              "km": 10.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "junction"
+            },
+            {
+              "name": "保土ケ谷橋",
+              "km": 12.2,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "権太坂",
+          "positionKm": 15.2,
+          "fromKm": 13,
+          "toKm": 17,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/2/",
+          "publishedDistance": true,
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "狩場町交差点付近",
+              "km": 14,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+              "kind": "junction",
+              "detail": "本格的な上りへ"
+            },
+            {
+              "name": "権太坂上交差点",
+              "km": 14.6,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+              "kind": "junction"
+            },
+            {
+              "name": "市児童公園入口交差点",
+              "km": 15.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "junction"
+            },
+            {
+              "name": "権太坂定点",
+              "km": 15.2,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/2/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "権太坂最高点付近",
+              "km": 15.4,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html"
+            }
+          ]
+        },
+        {
+          "name": "戸塚方面",
+          "positionKm": 18.55,
+          "fromKm": 17,
+          "toKm": 20.1,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "不動坂交差点",
+              "km": 19.3,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+              "kind": "junction"
+            },
+            {
+              "name": "横浜新道合流点",
+              "km": 20.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "landmark"
+            },
+            {
+              "name": "平戸交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "戸塚の壁",
+          "positionKm": 21.6,
+          "fromKm": 20.1,
+          "toKm": 23.1,
+          "quality": "current-description",
+          "source": "https://www.ntv.co.jp/hakone/coursemap_outward/",
+          "publishedDistance": false,
+          "rangeQuality": "reference-map",
+          "terrainProfile": {
+            "samples": [
+              [
+                20.1,
+                27.2
+              ],
+              [
+                20.12,
+                27.3
+              ],
+              [
+                20.14,
+                27.3
+              ],
+              [
+                20.16,
+                27.4
+              ],
+              [
+                20.18,
+                27.4
+              ],
+              [
+                20.2,
+                27.3
+              ],
+              [
+                20.22,
+                27.2
+              ],
+              [
+                20.24,
+                26.6
+              ],
+              [
+                20.26,
+                25.9
+              ],
+              [
+                20.28,
+                25.1
+              ],
+              [
+                20.3,
+                24.3
+              ],
+              [
+                20.32,
+                23.6
+              ],
+              [
+                20.34,
+                23.4
+              ],
+              [
+                20.36,
+                23.4
+              ],
+              [
+                20.38,
+                24.0
+              ],
+              [
+                20.4,
+                25.4
+              ],
+              [
+                20.42,
+                26.9
+              ],
+              [
+                20.44,
+                28.4
+              ],
+              [
+                20.46,
+                29.9
+              ],
+              [
+                20.48,
+                31.0
+              ],
+              [
+                20.5,
+                31.4
+              ],
+              [
+                20.52,
+                31.8
+              ],
+              [
+                20.54,
+                32.1
+              ],
+              [
+                20.56,
+                32.4
+              ],
+              [
+                20.58,
+                32.5
+              ],
+              [
+                20.6,
+                32.6
+              ],
+              [
+                20.62,
+                32.6
+              ],
+              [
+                20.64,
+                32.7
+              ],
+              [
+                20.66,
+                32.7
+              ],
+              [
+                20.68,
+                32.8
+              ],
+              [
+                20.7,
+                32.9
+              ],
+              [
+                20.72,
+                33.0
+              ],
+              [
+                20.74,
+                33.3
+              ],
+              [
+                20.76,
+                34.1
+              ],
+              [
+                20.78,
+                35.3
+              ],
+              [
+                20.8,
+                36.8
+              ],
+              [
+                20.82,
+                38.7
+              ],
+              [
+                20.84,
+                40.3
+              ],
+              [
+                20.86,
+                41.4
+              ],
+              [
+                20.88,
+                42.1
+              ],
+              [
+                20.9,
+                42.4
+              ],
+              [
+                20.92,
+                42.3
+              ],
+              [
+                20.94,
+                42.3
+              ],
+              [
+                20.96,
+                42.2
+              ],
+              [
+                20.98,
+                42.0
+              ],
+              [
+                21.0,
+                42.0
+              ],
+              [
+                21.02,
+                41.9
+              ],
+              [
+                21.04,
+                41.8
+              ],
+              [
+                21.06,
+                41.1
+              ],
+              [
+                21.08,
+                40.2
+              ],
+              [
+                21.1,
+                39.3
+              ],
+              [
+                21.12,
+                38.4
+              ],
+              [
+                21.14,
+                37.6
+              ],
+              [
+                21.16,
+                37.6
+              ],
+              [
+                21.18,
+                38.8
+              ],
+              [
+                21.2,
+                40.2
+              ],
+              [
+                21.22,
+                41.6
+              ],
+              [
+                21.24,
+                42.9
+              ],
+              [
+                21.26,
+                43.2
+              ],
+              [
+                21.28,
+                42.1
+              ],
+              [
+                21.3,
+                40.5
+              ],
+              [
+                21.32,
+                38.6
+              ],
+              [
+                21.34,
+                36.4
+              ],
+              [
+                21.36,
+                35.1
+              ],
+              [
+                21.38,
+                33.8
+              ],
+              [
+                21.4,
+                32.6
+              ],
+              [
+                21.42,
+                31.6
+              ],
+              [
+                21.44,
+                30.6
+              ],
+              [
+                21.46,
+                29.7
+              ],
+              [
+                21.48,
+                29.1
+              ],
+              [
+                21.5,
+                28.9
+              ],
+              [
+                21.52,
+                29.0
+              ],
+              [
+                21.54,
+                29.6
+              ],
+              [
+                21.56,
+                30.4
+              ],
+              [
+                21.58,
+                31.2
+              ],
+              [
+                21.6,
+                32.1
+              ],
+              [
+                21.62,
+                32.9
+              ],
+              [
+                21.64,
+                33.3
+              ],
+              [
+                21.66,
+                33.5
+              ],
+              [
+                21.68,
+                33.6
+              ],
+              [
+                21.7,
+                32.9
+              ],
+              [
+                21.72,
+                31.9
+              ],
+              [
+                21.74,
+                30.9
+              ],
+              [
+                21.76,
+                29.7
+              ],
+              [
+                21.78,
+                28.5
+              ],
+              [
+                21.8,
+                27.8
+              ],
+              [
+                21.82,
+                27.1
+              ],
+              [
+                21.84,
+                26.3
+              ],
+              [
+                21.86,
+                25.7
+              ],
+              [
+                21.88,
+                25.2
+              ],
+              [
+                21.9,
+                24.9
+              ],
+              [
+                21.92,
+                25.0
+              ],
+              [
+                21.94,
+                25.3
+              ],
+              [
+                21.96,
+                25.5
+              ],
+              [
+                21.98,
+                25.8
+              ],
+              [
+                22.0,
+                25.8
+              ],
+              [
+                22.02,
+                24.5
+              ],
+              [
+                22.04,
+                23.2
+              ],
+              [
+                22.06,
+                21.9
+              ],
+              [
+                22.08,
+                20.7
+              ],
+              [
+                22.1,
+                19.9
+              ],
+              [
+                22.12,
+                20.6
+              ],
+              [
+                22.14,
+                21.6
+              ],
+              [
+                22.16,
+                22.8
+              ],
+              [
+                22.18,
+                24.3
+              ],
+              [
+                22.2,
+                25.7
+              ],
+              [
+                22.22,
+                26.6
+              ],
+              [
+                22.24,
+                27.4
+              ],
+              [
+                22.26,
+                27.8
+              ],
+              [
+                22.28,
+                27.6
+              ],
+              [
+                22.3,
+                27.1
+              ],
+              [
+                22.32,
+                26.6
+              ],
+              [
+                22.34,
+                26.0
+              ],
+              [
+                22.36,
+                25.5
+              ],
+              [
+                22.38,
+                25.2
+              ],
+              [
+                22.4,
+                25.1
+              ],
+              [
+                22.42,
+                25.0
+              ],
+              [
+                22.44,
+                26.0
+              ],
+              [
+                22.46,
+                27.1
+              ],
+              [
+                22.48,
+                28.4
+              ],
+              [
+                22.5,
+                29.8
+              ],
+              [
+                22.52,
+                31.3
+              ],
+              [
+                22.54,
+                31.9
+              ],
+              [
+                22.56,
+                32.5
+              ],
+              [
+                22.58,
+                33.1
+              ],
+              [
+                22.6,
+                33.5
+              ],
+              [
+                22.62,
+                34.2
+              ],
+              [
+                22.64,
+                35.9
+              ],
+              [
+                22.66,
+                37.4
+              ],
+              [
+                22.68,
+                39.0
+              ],
+              [
+                22.7,
+                40.6
+              ],
+              [
+                22.72,
+                42.0
+              ],
+              [
+                22.74,
+                42.6
+              ],
+              [
+                22.76,
+                43.5
+              ],
+              [
+                22.78,
+                44.3
+              ],
+              [
+                22.8,
+                45.3
+              ],
+              [
+                22.82,
+                46.4
+              ],
+              [
+                22.84,
+                47.4
+              ],
+              [
+                22.86,
+                48.4
+              ],
+              [
+                22.88,
+                49.4
+              ],
+              [
+                22.9,
+                50.2
+              ],
+              [
+                22.92,
+                50.9
+              ],
+              [
+                22.94,
+                51.7
+              ],
+              [
+                22.96,
+                52.2
+              ],
+              [
+                22.98,
+                52.7
+              ],
+              [
+                23.0,
+                53.4
+              ],
+              [
+                23.02,
+                54.0
+              ],
+              [
+                23.04,
+                54.5
+              ],
+              [
+                23.06,
+                55.2
+              ],
+              [
+                23.08,
+                55.5
+              ],
+              [
+                23.1,
+                55.8
+              ]
+            ],
+            "source": "https://maps.gsi.go.jp/development/ichiran.html",
+            "routeReference": "https://nao-tokyo.jp/map/hakone2nd.map.2027.html",
+            "note": "参考ルートに基づく区間距離正規化、DEM z14、20m間隔・平滑化。地表標高の目安。"
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "lengthKm": 21.4,
+      "dayStartKm": 44.4,
+      "dayEndKm": 65.8,
+      "totalStartKm": 44.4,
+      "totalEndKm": 65.8,
+      "scenes": [
+        {
+          "name": "戸塚・原宿方面",
+          "positionKm": 1.9,
+          "fromKm": 0,
+          "toKm": 3.45,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone3rd.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "原宿交差点",
+              "km": 2.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "遊行寺坂",
+          "positionKm": 5,
+          "fromKm": 3.45,
+          "toKm": 6.3,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "藤沢橋交差点",
+              "km": 6.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "遊行寺坂・上側",
+              "km": 5.15,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone3rd.map.2027.html",
+              "detail": "急な下りへ"
+            },
+            {
+              "name": "遊行寺坂・下側",
+              "km": 5.75,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone3rd.map.2027.html",
+              "detail": "藤沢の市街地へ"
+            }
+          ]
+        },
+        {
+          "name": "藤沢・湘南新道",
+          "positionKm": 7.6,
+          "fromKm": 6.3,
+          "toKm": 9.7,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/3/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "浜須賀交差点",
+          "positionKm": 11.8,
+          "fromKm": 9.7,
+          "toKm": 13.05,
+          "quality": "current-description",
+          "source": "https://ssl.joqr.net/news/article/185965/",
+          "publishedDistance": true,
+          "kind": "junction"
+        },
+        {
+          "name": "茅ヶ崎の海岸",
+          "positionKm": 14.3,
+          "fromKm": 13.05,
+          "toKm": 15.15,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/3/",
+          "publishedDistance": true,
+          "checkpoint": true,
+          "condition": {
+            "kind": "wind",
+            "label": "海風"
+          }
+        },
+        {
+          "name": "柳島方面",
+          "positionKm": 16,
+          "fromKm": 15.15,
+          "toKm": 17.05,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone3rd.map.2027.html",
+          "publishedDistance": true
+        },
+        {
+          "name": "湘南大橋",
+          "positionKm": 18.1,
+          "fromKm": 17.05,
+          "toKm": 19.05,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/3/",
+          "publishedDistance": true,
+          "checkpoint": true,
+          "roadsidePoints": [
+            {
+              "name": "高浜台交差点",
+              "km": 18.5,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "condition": {
+            "kind": "wind",
+            "label": "開けた河口の風"
+          }
+        },
+        {
+          "name": "平塚の海辺",
+          "positionKm": 20,
+          "fromKm": 19.05,
+          "toKm": 21.4,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "八間通り入口交差点",
+              "km": 20.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            },
+            {
+              "name": "唐ケ原交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "lengthKm": 20.9,
+      "dayStartKm": 65.8,
+      "dayEndKm": 86.7,
+      "totalStartKm": 65.8,
+      "totalEndKm": 86.7,
+      "scenes": [
+        {
+          "name": "大磯駅入口交差点",
+          "positionKm": 2,
+          "fromKm": 0,
+          "toKm": 3.0,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "kind": "junction"
+        },
+        {
+          "name": "大磯の松並木",
+          "positionKm": 4,
+          "fromKm": 3.0,
+          "toKm": 6.45,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "白岩大門交差点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "二宮周辺",
+          "positionKm": 8.9,
+          "fromKm": 6.45,
+          "toKm": 10.45,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/4/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "国府津駅周辺",
+          "positionKm": 12,
+          "fromKm": 10.45,
+          "toKm": 13.6,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "親木橋",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "酒匂橋",
+          "positionKm": 15.2,
+          "fromKm": 13.6,
+          "toKm": 16.6,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/4/",
+          "publishedDistance": true,
+          "checkpoint": true,
+          "roadsidePoints": [
+            {
+              "name": "連歌橋交差点",
+              "km": 15.0,
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction",
+              "quality": "historical-guide"
+            }
+          ]
+        },
+        {
+          "name": "小田原城周辺",
+          "positionKm": 18,
+          "fromKm": 16.6,
+          "toKm": 19.0,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "旧小田原市民会館前交差点",
+              "km": 17.9,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "箱根板橋・風祭",
+          "positionKm": 20,
+          "fromKm": 19.0,
+          "toKm": 20.9,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "早川口交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ],
+          "condition": {
+            "kind": "wind",
+            "label": "山からの冷たい風"
+          }
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "lengthKm": 20.8,
+      "dayStartKm": 86.7,
+      "dayEndKm": 107.5,
+      "totalStartKm": 86.7,
+      "totalEndKm": 107.5,
+      "scenes": [
+        {
+          "name": "風祭・入生田",
+          "positionKm": 1.3,
+          "fromKm": 0,
+          "toKm": 2.1,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "生命の星・地球博物館前",
+              "km": 1.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "箱根湯本",
+          "positionKm": 2.9,
+          "fromKm": 2.1,
+          "toKm": 3.5,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone5th.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "三枚橋交差点",
+              "km": 2.6,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "箱根の山上り",
+          "positionKm": 10,
+          "fromKm": 3.5,
+          "toKm": 18.2,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "函嶺洞門付近",
+              "km": 3.5,
+              "quality": "previous-checkpoint",
+              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
+              "kind": "checkpoint",
+              "detail": "現在はバイパス経由"
+            },
+            {
+              "name": "塔ノ沢・千歳橋",
+              "km": 3.8,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone5th.map.2027.html",
+              "kind": "bridge"
+            },
+            {
+              "name": "大平台",
+              "km": 7.0,
+              "quality": "previous-checkpoint",
+              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
+              "kind": "checkpoint",
+              "detail": "ヘアピンカーブ周辺"
+            },
+            {
+              "name": "大平台ヘアピンカーブ",
+              "km": 7.1,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "bend"
+            },
+            {
+              "name": "宮ノ下交差点",
+              "km": 9.2,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone5th.map.2027.html",
+              "kind": "junction"
+            },
+            {
+              "name": "小涌谷踏切",
+              "km": 10.6,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "crossing"
+            },
+            {
+              "name": "小涌園前",
+              "km": 11.7,
+              "quality": "previous-checkpoint",
+              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
+              "kind": "checkpoint",
+              "detail": "小涌園交差点周辺"
+            },
+            {
+              "name": "恵明学園前",
+              "km": 12.9,
+              "quality": "reference-map",
+              "source": "https://gcy.jp/edn/hakone.html",
+              "kind": "landmark"
+            },
+            {
+              "name": "芦之湯",
+              "km": 15.8,
+              "quality": "previous-checkpoint",
+              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "国道1号最高点",
+              "km": 16.2,
+              "quality": "official",
+              "source": "https://www.hakone-ekiden.jp/course/",
+              "kind": "peak",
+              "elevationM": 874,
+              "elevationApproximate": true
+            },
+            {
+              "name": "畑宿入口交差点",
+              "km": 18.2,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "元箱根",
+          "positionKm": 19,
+          "fromKm": 18.2,
+          "toKm": 19.5,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone5th.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "元箱根定点",
+              "km": 18.7,
+              "quality": "previous-checkpoint",
+              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "元箱根交差点",
+              "km": 19.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "箱根の杉並木周辺",
+          "positionKm": 20,
+          "fromKm": 19.5,
+          "toKm": 20.8,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "箱根関所南",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "landmark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "lengthKm": 20.8,
+      "dayStartKm": 0.0,
+      "dayEndKm": 20.8,
+      "totalStartKm": 107.5,
+      "totalEndKm": 128.3,
+      "scenes": [
+        {
+          "name": "元箱根",
+          "positionKm": 1.8,
+          "fromKm": 0,
+          "toKm": 2.1,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone6th.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "元箱根交差点",
+              "km": 1.8,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "箱根の山下り",
+          "positionKm": 10,
+          "fromKm": 2.1,
+          "toKm": 17.4,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "箱根入口",
+              "km": 2.6,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            },
+            {
+              "name": "国道1号最高点",
+              "km": 4.6,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone6th.map.2027.html",
+              "kind": "peak"
+            },
+            {
+              "name": "芦之湯",
+              "km": 4.8,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/6/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "恵明学園前",
+              "km": 7.9,
+              "quality": "reference-map",
+              "source": "https://gcy.jp/edn/hakone.html",
+              "kind": "landmark"
+            },
+            {
+              "name": "小涌園前",
+              "km": 9.0,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/6/",
+              "kind": "checkpoint",
+              "detail": "小涌園交差点周辺"
+            },
+            {
+              "name": "小涌谷踏切",
+              "km": 10.3,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "crossing"
+            },
+            {
+              "name": "宮ノ下交差点",
+              "km": 11.6,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone6th.map.2027.html",
+              "kind": "junction"
+            },
+            {
+              "name": "大平台",
+              "km": 13.4,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/6/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "大平台ヘアピンカーブ",
+              "km": 13.8,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "bend"
+            },
+            {
+              "name": "函嶺洞門付近",
+              "km": 17.0,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/6/",
+              "kind": "checkpoint",
+              "detail": "現在はバイパス経由"
+            }
+          ]
+        },
+        {
+          "name": "箱根湯本",
+          "positionKm": 17.9,
+          "fromKm": 17.4,
+          "toKm": 18.7,
+          "quality": "reference-map",
+          "source": "https://nao-tokyo.jp/map/hakone6th.map.2027.html",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "三枚橋交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "入生田・風祭",
+          "positionKm": 19.5,
+          "fromKm": 18.7,
+          "toKm": 20.8,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "箱根新道入口",
+              "km": 18.9,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=6",
+              "kind": "junction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "lengthKm": 21.3,
+      "dayStartKm": 20.8,
+      "dayEndKm": 42.1,
+      "totalStartKm": 128.3,
+      "totalEndKm": 149.6,
+      "scenes": [
+        {
+          "name": "箱根板橋・小田原",
+          "positionKm": 2,
+          "fromKm": 0,
+          "toKm": 3.85,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "旧小田原市民会館前交差点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "condition": {
+            "kind": "wind",
+            "label": "山側の冷たい風"
+          }
+        },
+        {
+          "name": "酒匂橋",
+          "positionKm": 5.7,
+          "fromKm": 3.85,
+          "toKm": 7.1,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "常盤寺入口交差点",
+              "km": 5.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            },
+            {
+              "name": "連歌橋交差点",
+              "km": null,
+              "source": "https://www.abhaayushman.com/athletics/hakoneekiden2026-tsuukayosoujikan-1ku-10ku-23360/",
+              "kind": "junction",
+              "quality": "reference-map"
+            }
+          ]
+        },
+        {
+          "name": "国府津駅周辺",
+          "positionKm": 8.5,
+          "fromKm": 7.1,
+          "toKm": 10.05,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "親木橋",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "二宮",
+          "positionKm": 11.6,
+          "fromKm": 10.05,
+          "toKm": 13.8,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/7/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "大磯の松並木",
+          "positionKm": 16,
+          "fromKm": 13.8,
+          "toKm": 17.15,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "槇ノ木交差点",
+              "km": 15.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "condition": {
+            "kind": "wind",
+            "label": "海風・日差し"
+          }
+        },
+        {
+          "name": "大磯周辺",
+          "positionKm": 18.3,
+          "fromKm": 17.15,
+          "toKm": 21.3,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/7/",
+          "publishedDistance": true,
+          "checkpoint": true,
+          "roadsidePoints": [
+            {
+              "name": "唐ケ原交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "lengthKm": 21.4,
+      "dayStartKm": 42.1,
+      "dayEndKm": 63.5,
+      "totalStartKm": 149.6,
+      "totalEndKm": 171.0,
+      "scenes": [
+        {
+          "name": "平塚の海辺",
+          "positionKm": 1.4,
+          "fromKm": 0,
+          "toKm": 2.45,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "虹が浜交差点",
+              "km": 1.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            },
+            {
+              "name": "袖が浜交差点",
+              "km": 1.6,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "condition": {
+            "kind": "wind",
+            "label": "海風"
+          }
+        },
+        {
+          "name": "湘南大橋",
+          "positionKm": 3.5,
+          "fromKm": 2.45,
+          "toKm": 5.1,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "高浜台交差点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "柳島・茅ヶ崎の海岸",
+          "positionKm": 6.7,
+          "fromKm": 5.1,
+          "toKm": 8.15,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/8/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "浜須賀交差点",
+          "positionKm": 9.5,
+          "fromKm": 8.15,
+          "toKm": 11.55,
+          "quality": "historical-guide",
+          "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+          "publishedDistance": true,
+          "kind": "junction",
+          "roadsidePoints": [
+            {
+              "name": "常盤町交差点",
+              "km": 10.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "藤沢・湘南新道",
+          "positionKm": 13.5,
+          "fromKm": 11.55,
+          "toKm": 14.55,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        },
+        {
+          "name": "遊行寺坂",
+          "positionKm": 15.6,
+          "fromKm": 14.55,
+          "toKm": 17.3,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/8/",
+          "publishedDistance": true,
+          "checkpoint": true,
+          "roadsidePoints": [
+            {
+              "name": "藤沢橋交差点",
+              "km": 15.3,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ],
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "遊行寺坂定点（前年）",
+              "km": 15.6,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/8/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "遊行寺坂・下側",
+              "km": 15.65,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone8th.map.2027.html",
+              "detail": "終盤の上りへ"
+            },
+            {
+              "name": "遊行寺坂・上側",
+              "km": 16.25,
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone8th.map.2027.html",
+              "detail": "戸塚方面へ"
+            }
+          ]
+        },
+        {
+          "name": "戸塚・原宿方面",
+          "positionKm": 19,
+          "fromKm": 17.3,
+          "toKm": 21.4,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "影取定点",
+              "km": 18.4,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/8/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "原宿交差点",
+              "km": 19.4,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=8",
+              "kind": "junction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "lengthKm": 23.1,
+      "dayStartKm": 63.5,
+      "dayEndKm": 86.6,
+      "totalStartKm": 171.0,
+      "totalEndKm": 194.1,
+      "scenes": [
+        {
+          "name": "戸塚方面",
+          "positionKm": 3,
+          "fromKm": 0,
+          "toKm": 5.8,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "矢沢交差点",
+              "km": 1.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "junction"
+            },
+            {
+              "name": "横浜新道分岐点",
+              "km": 3.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "landmark"
+            },
+            {
+              "name": "不動坂交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "権太坂",
+          "positionKm": 7.7,
+          "fromKm": 5.8,
+          "toKm": 9.5,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/9/",
+          "publishedDistance": true,
+          "stage": true,
+          "rangeQuality": "layout-estimate",
+          "landmarks": [
+            {
+              "name": "平戸中学校付近",
+              "km": 6.3,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "landmark"
+            },
+            {
+              "name": "権太坂定点",
+              "km": 7.7,
+              "quality": "previous-checkpoint",
+              "source": "https://gakusei-ekiden.jp/teiten/102/9/",
+              "kind": "checkpoint"
+            },
+            {
+              "name": "権太坂最高点付近",
+              "km": 7.9,
+              "kind": "landmark",
+              "quality": "dem-estimate",
+              "source": "https://maps.gsi.go.jp/"
+            },
+            {
+              "name": "権太坂上交差点",
+              "km": 8.6,
+              "kind": "junction",
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone9th.map.2027.html"
+            },
+            {
+              "name": "狩場インター入口",
+              "km": 9.2,
+              "kind": "junction",
+              "quality": "reference-map",
+              "source": "https://nao-tokyo.jp/map/hakone9th.map.2027.html"
+            }
+          ]
+        },
+        {
+          "name": "保土ケ谷駅周辺",
+          "positionKm": 11.5,
+          "fromKm": 9.5,
+          "toKm": 13.0,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "保土ケ谷橋",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "横浜駅東口・青木通",
+          "positionKm": 14.5,
+          "fromKm": 13.0,
+          "toKm": 16.0,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/9/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "青木通交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.hakone-ekiden.jp/_assets/2026/103hakone_Traffic%20Regulations%28Kanagawa%29.pdf",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true
+        },
+        {
+          "name": "神奈川新町",
+          "positionKm": 17.5,
+          "fromKm": 16.0,
+          "toKm": 18.85,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        },
+        {
+          "name": "生麦",
+          "positionKm": 20.2,
+          "fromKm": 18.85,
+          "toKm": 23.1,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/9/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "生麦駅入口交差点",
+              "km": 20.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=11",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "lengthKm": 23.0,
+      "dayStartKm": 86.6,
+      "dayEndKm": 109.6,
+      "totalStartKm": 194.1,
+      "totalEndKm": 217.1,
+      "scenes": [
+        {
+          "name": "鶴見・川崎",
+          "positionKm": 1.5,
+          "fromKm": 0,
+          "toKm": 2.25,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        },
+        {
+          "name": "六郷橋",
+          "positionKm": 3,
+          "fromKm": 2.25,
+          "toKm": 4.45,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false
+        },
+        {
+          "name": "京急蒲田駅周辺",
+          "positionKm": 5.9,
+          "fromKm": 4.45,
+          "toKm": 7.45,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/10/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "東六郷一丁目交差点",
+              "km": 5.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true
+        },
+        {
+          "name": "大森・大井方面",
+          "positionKm": 9,
+          "fromKm": 7.45,
+          "toKm": 11.15,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "平和島駅前",
+              "km": 8.4,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "landmark"
+            }
+          ]
+        },
+        {
+          "name": "新八ツ山橋",
+          "positionKm": 13.3,
+          "fromKm": 11.15,
+          "toKm": 14.9,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/10/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "品川・田町",
+          "positionKm": 16.5,
+          "fromKm": 14.9,
+          "toKm": 17.3,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/10/",
+          "publishedDistance": true,
+          "roadsidePoints": [
+            {
+              "name": "泉岳寺交差点",
+              "km": 15.0,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "junction"
+            },
+            {
+              "name": "札の辻交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/doro/regulation/hakone.files/hakone_2027.pdf",
+              "kind": "junction"
+            }
+          ],
+          "checkpoint": true,
+          "condition": {
+            "kind": "citywind",
+            "label": "ビル風"
+          }
+        },
+        {
+          "name": "御成門・西新橋",
+          "positionKm": 18.1,
+          "fromKm": 17.3,
+          "toKm": 19.1,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/10/",
+          "publishedDistance": true,
+          "checkpoint": true
+        },
+        {
+          "name": "馬場先門交差点",
+          "positionKm": 20.1,
+          "fromKm": 19.1,
+          "toKm": 20.55,
+          "quality": "previous-checkpoint",
+          "source": "https://gakusei-ekiden.jp/teiten/102/10/",
+          "publishedDistance": true,
+          "kind": "junction",
+          "checkpoint": true
+        },
+        {
+          "name": "銀座・京橋",
+          "positionKm": 21,
+          "fromKm": 20.55,
+          "toKm": 21.5,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "鍛冶橋交差点",
+              "km": 20.8,
+              "quality": "historical-guide",
+              "source": "https://www.komei.or.jp/km/komei/files/2021/01/9fe2e67839097d97b3757890cda569ad.pdf#page=13",
+              "kind": "junction"
+            }
+          ]
+        },
+        {
+          "name": "日本橋",
+          "positionKm": 22,
+          "fromKm": 21.5,
+          "toKm": 23.0,
+          "quality": "layout-estimate",
+          "source": null,
+          "publishedDistance": false,
+          "roadsidePoints": [
+            {
+              "name": "日本橋交差点",
+              "km": null,
+              "quality": "official-map",
+              "source": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/doro/regulation/hakone.files/hakone_2027.pdf",
+              "kind": "junction"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
