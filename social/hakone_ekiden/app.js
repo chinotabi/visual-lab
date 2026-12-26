@@ -2,7 +2,7 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.27','data/stages.json?v=0.27','data/course-distance.json?v=0.27'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.28','data/stages.json?v=0.28','data/course-distance.json?v=0.28'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), debug=new URLSearchParams(location.search).has('debug'), reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
 function art(type,wide=false,reverse=false){return Roadside.art(type,wide,reverse)}
 const relayRules={2:'繰り上げ出発：先頭通過から10分超',3:'繰り上げ出発：先頭通過から10分超',4:'繰り上げ出発：先頭通過から15分超',5:'繰り上げ出発：先頭通過から15分超',6:'往路の首位との差が10分超なら一斉出発',7:'繰り上げ出発：先頭通過から20分超',8:'繰り上げ出発：先頭通過から20分超',9:'繰り上げ出発：先頭通過から20分超',10:'繰り上げ出発：先頭通過から20分超'};
@@ -58,6 +58,18 @@ function build(direction,scroll=true){
  layoutDistance();if(scroll){window.scrollTo({left:0,top:0,behavior:'auto'});requestAnimationFrame(sync)}sync();
 }
 function jump(id){stopAuto();let el=$(id);if(!el)return;header.classList.add('compact');measure();requestAnimationFrame(()=>{el.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});requestAnimationFrame(sync)})}
+// Hysteresis: shrinking the sticky header can move scrollY by its own height.
+ // Never switch both ways at the same threshold; keep the current state in between.
+const HEADER_COLLAPSE_Y=180, HEADER_EXPAND_Y=20;
+function compactState(compact,y){
+ return compact ? y>HEADER_EXPAND_Y : y>=HEADER_COLLAPSE_Y;
+}
+function syncHeader(){
+ const y=Math.max(0,window.scrollY);
+ const compact=header.classList.contains('compact');
+ const next=compactState(compact,y);
+ if(next!==compact)header.classList.toggle('compact',next);
+}
 let measuredHead=-1;
 function measure(){const h=header.offsetHeight;if(h!==measuredHead){document.documentElement.style.setProperty('--head',h+'px');measuredHead=h}}
 // Keep a stable scale while Safari's address bar opens and closes.
@@ -152,7 +164,7 @@ function updateDistance(n,k,approx){
  $('distance-fill').style.width=(100*k/sd.lengthKm)+'%';
 }
 function sync(){
- frame=0;if(Math.abs(scrollX)>1&&(!window.visualViewport||window.visualViewport.scale<=1.01))window.scrollTo(0,scrollY);header.classList.toggle('compact',scrollY>64);measure();
+ frame=0;if(Math.abs(scrollX)>1&&(!window.visualViewport||window.visualViewport.scale<=1.01))window.scrollTo(0,scrollY);syncHeader();measure();
  let h=header.offsetHeight;if(layoutKey!==distanceKey())layoutDistance();
  const probe=probeOffset();
  let current=activeSections[0];
