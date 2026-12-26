@@ -2,7 +2,7 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.26','data/stages.json?v=0.26','data/course-distance.json?v=0.26'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.27','data/stages.json?v=0.27','data/course-distance.json?v=0.27'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), debug=new URLSearchParams(location.search).has('debug'), reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
 function art(type,wide=false,reverse=false){return Roadside.art(type,wide,reverse)}
 const relayRules={2:'繰り上げ出発：先頭通過から10分超',3:'繰り上げ出発：先頭通過から10分超',4:'繰り上げ出発：先頭通過から15分超',5:'繰り上げ出発：先頭通過から15分超',6:'往路の首位との差が10分超なら一斉出発',7:'繰り上げ出発：先頭通過から20分超',8:'繰り上げ出発：先頭通過から20分超',9:'繰り上げ出発：先頭通過から20分超',10:'繰り上げ出発：先頭通過から20分超'};
@@ -147,9 +147,8 @@ function updateDistance(n,k,approx){
  setText($('distance-section'),n+'区');
  setText($('distance-approx'),approx?'約':'');
  setText($('distance-km'),fmt(k));
- setText($('distance-limit'),fmt(sd.lengthKm));
  setText($('distance-remain'),(approx?'約':'')+fmt(sd.lengthKm-k));
- setText($('distance-day'),(dir==='out'?'往路':'復路')+' '+(approx?'約':'')+fmt(sd.dayStartKm+k)+' km');
+ setText($('distance-day'),(dir==='out'?'往路累計':'復路累計')+' '+(approx?'約':'')+fmt(sd.dayStartKm+k)+' km');
  $('distance-fill').style.width=(100*k/sd.lengthKm)+'%';
 }
 function sync(){
