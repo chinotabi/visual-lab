@@ -314,11 +314,11 @@ function createStage(zone,def,reverse,opts){
       sign.dataset.kind=display.kind||'landmark';
       sign.classList.toggle('at-point',!!here);
       sign.querySelector('.location-status').textContent=here?'通過付近':next?'次の地点':'通過済み';
-      sign.querySelector('.location-name').textContent=display.name;
+      sign.querySelector('.location-name').textContent=display.name.replace(/定点(?:（前年）)?$/,'');
       sign.querySelector('.location-km').textContent='約 '+display.km.toFixed(1)+' km';
       sign.querySelector('.location-detail').textContent=display.elevationM?'標高 約'+display.elevationM+'m':display.detail||'';
      }
-     setText(zone.querySelector('.stage-landmark'),here&&next?'次：'+next.name+' '+next.km.toFixed(1)+'km':here?'通過付近：'+here.name:'');
+     setText(zone.querySelector('.stage-landmark'),here&&next?'次：'+next.name.replace(/定点(?:（前年）)?$/,'')+' '+next.km.toFixed(1)+'km':here?'通過付近：'+here.name.replace(/定点(?:（前年）)?$/,''):'');
    }else zone.querySelector('.stage-landmark').textContent=here?here.name:'';
 
    if(opts.debug)zone.querySelector('.stage-debug').textContent='p='+p.toFixed(3)+' / '+(reverse?'reverse':'forward')+' / tangent='+vx.toFixed(2)+','+vy.toFixed(2);
