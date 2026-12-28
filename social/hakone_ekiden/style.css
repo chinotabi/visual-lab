@@ -379,3 +379,32 @@ html,body,header{overflow-anchor:none}
 .overview{grid-template-columns:minmax(0,1fr) minmax(0,70px) minmax(0,1fr)}
 .overview>svg{display:block;width:100%;max-width:70px;height:auto;min-width:0;justify-self:center}
 .overview>div{min-width:0}
+
+/* v0.30 — viewer GPS, without adding a control row. */
+.distance-tools{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:stretch;gap:5px}
+.distance-tools .distance-progress{min-width:0}
+.locate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:3px 0;padding:3px;border:1px solid #8294a9;border-radius:7px;background:#314b68;color:#fff;font-size:10px;line-height:1.15;min-height:44px}
+.locate svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.locate:disabled{opacity:.55}
+.gps-result{display:flex;gap:3px;align-items:center;min-height:44px;margin-top:3px;border-top:1px solid #ffffff20}
+.gps-result[hidden]{display:none}
+.gps-return{flex:1;min-width:0;height:44px;background:none;border:0;color:#fff;text-align:center;padding:2px 0;line-height:1.25}
+.gps-return span,.gps-return small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gps-return span{font-size:11px;font-weight:650}.gps-return small{font-size:10px;color:#ccdae7;margin-top:3px}
+.gps-return:not(:disabled) span{text-decoration:underline;text-underline-offset:2px}
+.gps-return:disabled{cursor:default}
+#gps-clear{flex:0 0 44px;width:44px;height:44px;color:white;border:1px solid #8294a9;background:transparent;border-radius:8px;font-size:24px;line-height:1}
+.course-gps-marker{pointer-events:none;position:absolute;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;z-index:12;color:#a83e38}
+.course-gps-marker i{width:23px;height:23px;border:3px solid #fff;border-radius:50%;background:#a83e38;box-shadow:0 0 0 2px #a83e38,0 1px 5px #0003;position:relative}
+.course-gps-marker i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:white}
+.course-gps-marker b{font-size:10px;background:#fffdf7;border:1px solid #a83e38;border-radius:4px;padding:0 4px;position:absolute;top:27px;white-space:nowrap}
+.gps-consent-body{padding:14px 17px 18px;font-size:14px;line-height:1.65}
+.gps-consent-body p{margin:0 0 12px}
+.gps-consent-body .jump-go,.gps-option{width:100%;min-height:44px;border-radius:8px;margin-top:7px;font-weight:650}
+.gps-option{background:#fffdf7;border:1px solid #203858;color:#203858}
+.gps-reset{display:block;margin-top:8px;border:1px solid #a3b3b6;background:#fffdf7;border-radius:5px;padding:8px;color:#28455c}
+@media(max-width:360px){.distance-tools{grid-template-columns:minmax(0,1fr) 46px;gap:4px}.locate{font-size:9px}.distance-tools .distance-progress{padding-inline:4px}.distance-tools .distance-main{gap:2px}.distance-tools #distance-km{font-size:26px}.distance-tools .distance-secondary{font-size:11px}}
+.gps-return{height:auto;min-height:54px}
+.gps-return span,.gps-return small{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.gps-return #gps-city-label{min-height:12px;margin-top:1px}
+.gps-return #gps-detail{margin-top:1px}

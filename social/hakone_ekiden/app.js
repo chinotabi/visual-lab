@@ -2,8 +2,9 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.29','data/stages.json?v=0.29','data/course-distance.json?v=0.29'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.30','data/stages.json?v=0.30','data/course-distance.json?v=0.30'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), debug=new URLSearchParams(location.search).has('debug'), reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
+let gpsData=null,gpsFix=null,gpsMatch=null,gpsCity=null,gpsCityAllowed=null,gpsCancel=null,gpsRequest=0,gpsLastTimestamp=0;
 function art(type,wide=false,reverse=false,label=''){return Roadside.art(type,wide,reverse,label)}
 const relayRules={2:'繰り上げ出発：先頭通過から10分超',3:'繰り上げ出発：先頭通過から10分超',4:'繰り上げ出発：先頭通過から15分超',5:'繰り上げ出発：先頭通過から15分超',6:'往路の首位との差が10分超なら一斉出発',7:'繰り上げ出発：先頭通過から20分超',8:'繰り上げ出発：先頭通過から20分超',9:'繰り上げ出発：先頭通過から20分超',10:'繰り上げ出発：先頭通過から20分超'};
 function relay(n,name){return '<div class="relay-wrap"><div class="relay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H9L20 20 15 22Z" fill="#b86446"/><path d="M13 3H20L10 19 4 17Z" fill="#d68b6a"/></svg>'+esc(name)+' '+(n===1||n===6?'スタート':'中継所')+'</div>'+(relayRules[n]?'<div class="relay-rule">'+esc(relayRules[n])+'</div>':'')+'</div>'}
@@ -55,7 +56,7 @@ function build(direction,scroll=true){
  route.insertAdjacentHTML('beforeend','<div class="normal-runner" aria-hidden="true">'+runnerIcon+'</div>');
  activeSections=[...route.querySelectorAll('.segment')];stages=[...route.querySelectorAll('.stage-zone')].map(z=>HakoneStage.createStage(z,stageData[z.dataset.kind],+z.dataset.n===6||+z.dataset.n===9||+z.dataset.n===8,{debug,distance:sectionData(+z.dataset.n).scenes[+z.dataset.sceneIndex],section:+z.dataset.n}));
  route.classList.toggle('stage-static',reduced.matches);$('next-day').onclick=()=>build(dir==='out'?'in':'out');
- layoutDistance();if(scroll){window.scrollTo({left:0,top:0,behavior:'auto'});requestAnimationFrame(sync)}sync();
+ layoutDistance();if(gpsFix)applyGps(false);if(scroll){window.scrollTo({left:0,top:0,behavior:'auto'});requestAnimationFrame(sync)}sync();
 }
 function jump(id){stopAuto();let el=$(id);if(!el)return;header.classList.add('compact');measure();requestAnimationFrame(()=>{el.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});requestAnimationFrame(sync)})}
 // Hysteresis: shrinking the sticky header can move scrollY by its own height.
@@ -146,7 +147,7 @@ function layoutDistance(){
  const rate=distanceRate(); // CSS px per provisional km, identical for both modes
  route.querySelectorAll('.distance-slot').forEach(el=>{let a=+el.dataset.from,b=+el.dataset.anchor,c=+el.dataset.to;let height=Math.max(155,(c-a)*rate*.43,Math.max(b-a,c-b)*2*45);let label=el.querySelector('.label');if(label)height=Math.max(height,label.offsetHeight+96);if(el.classList.contains('river-row')){const info=el.querySelector('.river-info'),bridge=el.querySelector('.bridge-art');height=Math.max(170,Math.min(height,210),(info?.offsetHeight||0)+(bridge?.getBoundingClientRect().height||0)+24);}el.style.height=height+'px';if(label&&!el.classList.contains('river-row')){const artH=el.querySelector('.spot-art')?.getBoundingClientRect().height||0;const flag=canFlag(+el.closest('.segment').dataset.num,+el.dataset.sceneIndex);height=Math.max(height,Math.max(label.offsetHeight,artH)+(flag?118:80));el.style.height=height+'px'}decorateSlot(el,height);distanceTicks(el,height)});
  for(const s of stages){const panel=s.zone.querySelector('.stage-panel');s.zone.style.height=reduced.matches?'auto':(panel.offsetHeight+Number(s.zone.dataset.km)*rate)+'px'}
- layoutKey=distanceKey();
+ drawGps();layoutKey=distanceKey();
 }
 function probeOffset(){
  return header.offsetHeight+5+(stages[0]?.zone.querySelector('.stage-chapter').offsetHeight||0)+(stages[0]?.zone.querySelector('.stage-top').offsetHeight||45)+(stages[0]?.zone.querySelector('.stage-svg').getBoundingClientRect().height||300)/2;
@@ -223,6 +224,80 @@ function jumpKm(n,k){
   requestAnimationFrame(sync);
  });
 }
+// GPS projection does not change the simulated runner; only the viewing position.
+const locate=$('locate'),gpsResult=$('gps-result'),gpsBack=$('gps-return'),gpsConsent=$('gps-consent');
+function gpsText(status,detail=''){
+ gpsResult.hidden=false;setText($('gps-status'),status);setText($('gps-detail'),detail);setText($('gps-city-label'),gpsCity||'');
+ gpsBack.disabled=!gpsMatch;
+ gpsBack.setAttribute('aria-label',gpsMatch?'取得した現在地へ移動：'+status:status);
+ schedule();
+}
+function drawGps(){
+ route.querySelectorAll('.course-gps-marker').forEach(e=>e.remove());
+ for(const s of stages)s.setGpsKm(gpsMatch?.n===+s.zone.dataset.n&&gpsMatch.k>=+s.zone.dataset.from&&gpsMatch.k<+s.zone.dataset.to-1e-7?gpsMatch.k:null);
+ if(!gpsMatch)return;
+ const {n,k}=gpsMatch,sec=$('section-'+n);if(!sec)return;
+ const slots=[...sec.querySelectorAll('.distance-slot,.stage-zone')],el=slots.find(e=>k<+e.dataset.to-1e-7)||slots.at(-1);if(!el||el.classList.contains('stage-zone'))return;
+ const a=+el.dataset.from,b=+el.dataset.anchor,c=+el.dataset.to;
+ const p=k<=b?(b>a?.5*(k-a)/(b-a):0):.5+.5*(k-b)/(c-b||1);
+ const mark=document.createElement('span');mark.className='course-gps-marker';mark.style.top=(reduced.matches?50:Math.max(0,Math.min(100,p*100)))+'%';
+ mark.innerHTML='<i aria-hidden="true"></i><b>現在地</b>';mark.setAttribute('aria-label','現在地（推定）');
+ el.append(mark);
+}
+function fixInfo(){
+ const {timestamp,coords}=gpsFix;return new Date(timestamp).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'測位・精度約'+Math.round(coords.accuracy)+'m';
+}
+function applyGps(go){
+ if(!gpsFix||!gpsData)return;
+ const m=HakoneGPS.nearest(gpsData,gpsFix.coords.latitude,gpsFix.coords.longitude,dir);
+ gpsMatch=m&&m.distance<=HakoneGPS.limitKm?m:null;
+ const day=dir==='out'?'往路':'復路';
+ if(gpsMatch){
+  const label=day+' '+m.n+'区 約'+fmt(m.k)+' km';
+  gpsText('現在地（推定）：'+label,'コースから約'+fmt(m.distance)+'km ｜ '+fixInfo());
+ }else gpsText('コースの対象範囲外',m?'コースから約'+fmt(m.distance)+'km ｜ '+fixInfo():fixInfo());
+ drawGps();
+ if(go&&gpsMatch)jumpKm(gpsMatch.n,gpsMatch.k);
+}
+async function loadGpsRoute(){
+ if(gpsData)return gpsData;
+ const embedded=$('embedded-gps-route');
+ if(embedded)gpsData=JSON.parse(embedded.textContent);
+ else {const r=await fetch('data/gps-route.json?v=0.30');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
+ return gpsData;
+}
+function finishGps(message){locate.disabled=false;locate.removeAttribute('aria-busy');gpsText(message)}
+async function acceptGps(pos,req){
+ if(req!==gpsRequest)return;
+ gpsFix=pos;gpsLastTimestamp=pos.timestamp;gpsCity=null;
+ try{await loadGpsRoute()}catch(e){if(req===gpsRequest){gpsFix=null;finishGps('コース座標データを読み込めませんでした。')}return}
+ if(req!==gpsRequest)return;
+ locate.disabled=false;locate.removeAttribute('aria-busy');header.classList.add('compact');
+ applyGps(true);
+ if(gpsCityAllowed){
+  try{if(!window.VisualLabGPS)throw Error('city module');const index=await VisualLabGPS.load();if(req!==gpsRequest)return;const city=index.locate(pos.coords.latitude,pos.coords.longitude);gpsCity=city.kind==='match'?city.label:city.kind==='ambiguous'?'行政区域の境界付近':'市区町村の対象範囲外';}
+  catch(e){if(req!==gpsRequest)return;gpsCity='市区町村を取得できませんでした'}
+  if(req===gpsRequest)applyGps(false);
+ }
+}
+function clearGps(){
+ ++gpsRequest;gpsCancel?.();gpsCancel=null;gpsFix=null;gpsMatch=null;gpsCity=null;
+ locate.disabled=false;locate.removeAttribute('aria-busy');gpsResult.hidden=true;gpsBack.disabled=true;drawGps();schedule();
+}
+function startGps(){
+ clearGps();stopAuto();const req=gpsRequest;
+ if(!window.isSecureContext||!navigator.geolocation){finishGps('HTTPSのブラウザで開いてください。');return}
+ locate.disabled=true;locate.setAttribute('aria-busy','true');gpsText('新しい現在地を測位中…（最大20秒）');
+ gpsCancel=HakoneGPS.freshFix(navigator.geolocation,gpsLastTimestamp,s=>{if(req===gpsRequest)gpsText(s)},p=>{if(req===gpsRequest){gpsText('コース上の位置を判定中…');acceptGps(p,req)}},s=>{if(req===gpsRequest)finishGps(s)});
+}
+locate.onclick=()=>{if(!window.isSecureContext||!navigator.geolocation){finishGps('位置情報を利用できません。HTTPSのブラウザで開いてください。');return}if(gpsCityAllowed===null){stopAuto();gpsConsent.showModal()}else startGps()};
+$('gps-close').onclick=()=>gpsConsent.close();
+$('gps-city').onclick=()=>{gpsCityAllowed=true;gpsConsent.close();startGps()};
+$('gps-only').onclick=()=>{gpsCityAllowed=false;gpsConsent.close();startGps()};
+$('gps-clear').onclick=()=>{clearGps();locate.focus({preventScroll:true})};
+gpsBack.onclick=()=>{if(gpsMatch)jumpKm(gpsMatch.n,gpsMatch.k)};
+$('gps-reset').onclick=()=>{clearGps();gpsCityAllowed=null;$('gps-reset-note').textContent='次回は利用確認画面が表示されます。'};
+window.addEventListener('pagehide',()=>{if(locate.disabled)clearGps()});
 const dialog=$('distance-dialog'),jumpSection=$('jump-section'),jumpNumber=$('jump-number'),jumpRange=$('jump-range');
 let jumpMode='from';
 function jumpValue(){
