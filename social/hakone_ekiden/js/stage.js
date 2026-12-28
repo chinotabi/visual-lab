@@ -11,7 +11,7 @@ function seeded(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/
 function tree(x,y,k,type=0){return '<g transform="translate('+pstr([x,y])+') scale('+fmt(k)+')">'+ellipse(2,0,12,4,'#294d4525')+path('M0 0V-23','none','#6d6250',3)+ (type%3===0?path('M-15 -13L0 -46 15 -13 10 -14 18 -5H-18L-10 -14Z','#456c57')+path('M0 -46L0 -6 18 -5 10 -14 15 -13Z','#648569'):ellipse(-7,-24,12,13,'#66866a')+ellipse(7,-29,13,15,'#4c775f')+ellipse(0,-39,13,13,'#70937a'))+'</g>'}
 function house(x,y,k,code=0){let colors=['#ded1ac','#c2d2cb','#e1c7a5'];return '<g transform="translate('+pstr([x,y])+') scale('+fmt(k)+')">'+ellipse(14,1,36,9,'#4a65533b')+path('M-29 -32L24 -32 24 0H-29Z',colors[code%3],'#858b7a',.7)+path('M24 -32L43 -44 43 -12 24 0Z','#b3b7a2','#858b7a',.7)+path('M-37 -32L-5 -54 31 -32Z','#52656b')+path('M-5 -54L14 -65 50 -43 31 -32Z','#6d8281')+path('M30 -32L50 -43 43 -44 24 -32Z','#3d5558')+path('M-21 -24H-10V-13H-21ZM1 -24H12V-13H1Z','#718f93')+path('M-6 0V-12H6V0','#777e73')+'</g>'}
 function ridge(w,offset,base,amp,seed,color){let r=seeded(seed),d='M-120 '+base;for(let i=0;i<20;i++){let x=-120+i*w/12,y=base-amp*(.25+r()*.75);d+='L'+fmt(x)+' '+fmt(y)}return path(d+'V390H-120Z',color)}
-function runner(){return '<g id="runner-shape"><ellipse cx="0" cy="2" rx="12" ry="3.3" fill="#263a4560"/><g id="run-body"><path id="leg-a" d="M1 -14L-9 -4 -17 -4" fill="none" stroke="#3e4b57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path id="leg-b" d="M1 -14L13 -2 7 1" fill="none" stroke="#263c50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3 -31L4 -16" stroke="#e7e9e1" stroke-width="11" stroke-linecap="round"/><path d="M-7 -30L7 -17" stroke="#bc593d" stroke-width="4" stroke-linecap="round"/><path id="arm-a" d="M-2 -28L-11 -20 -7 -15" fill="none" stroke="#bc9277" stroke-width="3.4" stroke-linecap="round"/><path id="arm-b" d="M1 -29L10 -24 15 -30" fill="none" stroke="#d4ac8c" stroke-width="3.4" stroke-linecap="round"/><circle cx="1" cy="-39" r="5.5" fill="#d1a286"/><path d="M-4 -41Q1 -48 7 -40L6 -38 -4 -39Z" fill="#2d4149"/></g></g>'}
+function runner(){return '<g class="runner-shape"><ellipse cx="0" cy="2" rx="12" ry="3.3" fill="#263a4560"/><g class="run-body"><path class="leg-a" d="M1 -14L-9 -4 -17 -4" fill="none" stroke="#3e4b57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="leg-b" d="M1 -14L13 -2 7 1" fill="none" stroke="#263c50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3 -31L4 -16" stroke="#e7e9e1" stroke-width="11" stroke-linecap="round"/><path d="M-7 -30L7 -17" stroke="#bc593d" stroke-width="4" stroke-linecap="round"/><path class="arm-a" d="M-2 -28L-11 -20 -7 -15" fill="none" stroke="#bc9277" stroke-width="3.4" stroke-linecap="round"/><path class="arm-b" d="M1 -29L10 -24 15 -30" fill="none" stroke="#d4ac8c" stroke-width="3.4" stroke-linecap="round"/><circle cx="1" cy="-39" r="5.5" fill="#d1a286"/><path d="M-4 -41Q1 -48 7 -40L6 -38 -4 -39Z" fill="#2d4149"/></g></g>'}
 // The visible road is continuous beyond the stage boundaries; the camera and
 // distance calculation still use the original curve, never the decorative tails.
 function roadThrough(c,extension=900){
@@ -225,7 +225,7 @@ function createStage(zone,def,reverse,opts){
  path('M210 -500V860','none','#c8bca3',11,'vector-effect="non-scaling-stroke"')+
  path('M210 -500V860','none','#fffdf0',1,'stroke-dasharray="5 5" vector-effect="non-scaling-stroke"')+
  '<g class="transition-runner" transform="translate(210 180)"><ellipse cx="0" cy="0" rx="10" ry="14" fill="#f8f4e3" stroke="#657b79"/><path d="M-3 -2L-6 -10M3 -2L6 -9" stroke="#263b52" stroke-width="3.5" stroke-linecap="round"/><path d="M-6 -1L-10 5M6 -1L10 5" stroke="#ba967b" stroke-width="3.4" stroke-linecap="round"/><rect x="-6" y="-3" width="12" height="12" rx="4" fill="#dce3dc"/><path d="M-5 -3L5 9" stroke="#b86446" stroke-width="3.5"/><circle cx="0" cy="11" r="5" fill="#c89c7d"/><path d="M-5 10Q0 2 5 10" fill="#263b52"/></g></g>';
- const world=svg.querySelector('.world'),far=svg.querySelector('.far'),mid=svg.querySelector('.mid'),run=svg.querySelector('.runner'),shape=run.querySelector('#runner-shape');
+ const world=svg.querySelector('.world'),far=svg.querySelector('.far'),mid=svg.querySelector('.mid'),run=svg.querySelector('.runner'),shape=run.querySelector('.runner-shape');
  // Static IDs live within each SVG; use local references rather than global selectors.
  const x0=(geo||sideRows)?39:12,x1=408,xw=x1-x0;
  const xkm=k=>x0+xw*clamp((k-from)/(to-from));
@@ -309,8 +309,8 @@ function createStage(zone,def,reverse,opts){
    let facing=geo?heading[Math.min(heading.length-1,Math.round((km-from)/.02))]:isSide?1:(vx<0?-1:1),lean=geo?clamp(vy*3,-3,3)*facing:clamp(vy*8,-8,8)*facing;
    shape.setAttribute('transform','scale('+facing+' 1) rotate('+fmt(lean)+')');
    let gait=Math.sin(p*(geo?135:isSide?175:270)),g=-gait;
-   shape.querySelector('#leg-a').setAttribute('d','M1 -14L'+fmt(-6+9*gait)+' -5 '+fmt(-10+13*gait)+' '+fmt(-1-4*Math.max(0,g)));
-   shape.querySelector('#leg-b').setAttribute('d','M1 -14L'+fmt(6-9*gait)+' -5 '+fmt(10-13*gait)+' '+fmt(-1-4*Math.max(0,gait)));
+   shape.querySelector('.leg-a').setAttribute('d','M1 -14L'+fmt(-6+9*gait)+' -5 '+fmt(-10+13*gait)+' '+fmt(-1-4*Math.max(0,g)));
+   shape.querySelector('.leg-b').setAttribute('d','M1 -14L'+fmt(6-9*gait)+' -5 '+fmt(10-13*gait)+' '+fmt(-1-4*Math.max(0,gait)));
    let vprof=profileAt(p),x=x0+xw*p;
    let mark=prof.querySelector('.indicator');mark.setAttribute('x1',x);mark.setAttribute('x2',x);
    let dot=prof.querySelector('.profile-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',py(vprof));
@@ -340,7 +340,9 @@ function createStage(zone,def,reverse,opts){
       sign.querySelector('.location-status').textContent=here?'通過付近':next?'次の地点':'通過済み';
       sign.querySelector('.location-name').textContent=display.name.replace(/定点(?:（前年）)?$/,'');
       sign.querySelector('.location-km').textContent='約 '+display.km.toFixed(1)+' km';
-      sign.querySelector('.location-detail').textContent=display.elevationM?'標高 約'+display.elevationM+'m':display.detail||'';
+      const source=({'official':'大会公式','current-description':'コース解説','previous-checkpoint':'第102回定点','reference-map':'参考地図','historical-guide':'過去資料','official-map':'第103回規制図','dem-estimate':'地表推定'})[display.quality]||'参考資料';
+      const detail=display.elevationM?'標高 約'+display.elevationM+'m':display.detail||'';
+      sign.querySelector('.location-detail').textContent=detail?source+' ｜ '+detail:source;
      }
      setText(zone.querySelector('.stage-landmark'),here&&next?'次：'+next.name.replace(/定点(?:（前年）)?$/,'')+' '+next.km.toFixed(1)+'km':here?'通過付近：'+here.name.replace(/定点(?:（前年）)?$/,''):'');
    }else zone.querySelector('.stage-landmark').textContent=here?here.name:'';
