@@ -30,7 +30,7 @@ function freshFix(geo,previous,progress,success,fail){
  return stop;
 }
 // Test points use the same reference route, not the viewer's coordinates.
-// The outside point is a fixed approximate location near Miraidaira Station.
+// Off-course test points are approximate coordinates of public landmarks.
 const testPoints=Object.freeze([
  {label:'1区 大手町（スタート）',n:1,k:0},
  {label:'1区 六郷橋',n:1,k:18},
@@ -47,7 +47,8 @@ const testPoints=Object.freeze([
  {label:'9区 権太坂',n:9,k:7.7},
  {label:'10区 日本橋',n:10,k:22},
  {label:'10区 大手町（復路ゴール）',n:10,k:23},
- {label:'みらい平周辺（コース対象範囲外）',lat:35.994,lon:140.039}
+ {label:'東京都庁（コースから離れた地点）',lat:35.6895,lon:139.6917},
+ {label:'札幌駅周辺（コース対象範囲外）',lat:43.0687,lon:141.3508}
 ].map(Object.freeze));
 function makeTestFix(data,index){
  const point=testPoints[index];if(!point)throw Error('Unknown test point');
