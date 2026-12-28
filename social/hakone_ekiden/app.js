@@ -26,6 +26,13 @@ function focusLabel(n,name){let t=focusPoints[n]?.[name];return t?'<span class="
 // All point slots share a provisional distance scale; no position is presented as measured.
 const weight=p=>Number(p[3])||1;
 const runnerIcon='<svg viewBox="0 0 32 40" aria-hidden="true"><ellipse cx="16" cy="21" rx="10" ry="14" fill="#f8f4e3" stroke="#657b79" stroke-width="1"/><path d="M13 14L10 6M19 14L22 7" stroke="#263b52" stroke-width="3.5" stroke-linecap="round"/><path d="M10 15L6 21M22 15L26 21" stroke="#ba967b" stroke-width="3.4" stroke-linecap="round"/><rect x="10" y="13" width="12" height="12" rx="4" fill="#dce3dc"/><path d="M11 13L21 25" stroke="#b86446" stroke-width="3.5"/><circle cx="16" cy="29" r="5" fill="#c89c7d"/><path d="M11 28Q16 20 21 28" fill="#263b52"/></svg>';
+// The runner is a viewport overlay, independent of the very long scrollable route.
+const normalRunner=document.createElement('div');
+normalRunner.className='normal-runner';
+normalRunner.setAttribute('aria-hidden','true');
+normalRunner.hidden=true;
+normalRunner.innerHTML=runnerIcon;
+document.body.append(normalRunner);
 const fmt=x=>Number(x).toFixed(1);
 const sectionData=n=>course.sections.find(s=>s.n===+n);
 const sceneAttrs=(d,i)=>' data-scene-index="'+i+'" data-from="'+d.fromKm+'" data-to="'+d.toKm+'" data-anchor="'+d.positionKm+'"';
@@ -56,7 +63,7 @@ function build(direction,scroll=true){
  let secs=race.sections.filter(s=>dir==='out'?s.n<=5:s.n>5),cum=0;selector.innerHTML=secs.map(s=>'<option value="'+s.n+'">'+s.n+'区　'+esc(s.from)+' → '+esc(s.to)+'</option>').join('')+'<option value="finish">'+(dir==='out'?'芦ノ湖　往路ゴール':'大手町　復路ゴール')+'</option>';
  route.innerHTML=secs.map(s=>{let start=cum;cum+=s.km;let totalWeight=s.points.reduce((a,p)=>a+weight(p),0);return '<section class="segment" id="section-'+s.n+'" data-num="'+s.n+'">'+relay(s.n,s.from)+'<div class="section-head"><div class="section-heading"><div class="section-num">'+s.n+'<small>区</small></div><div class="section-name"><strong>'+esc(s.from)+' → '+esc(s.to)+'</strong><span>'+esc(s.theme)+'</span></div><div class="section-km">'+s.km.toFixed(1)+'<small> km</small><span class="official-km">公式区間距離</span></div></div><div class="section-distance"><span>'+(dir==='out'?'往路':'復路')+' スタートから</span><span>'+start.toFixed(1)+' → '+cum.toFixed(1)+' km</span></div></div><div class="landscape-strip">'+Roadside.sectionArt(s.n)+'</div>'+watchMarkup(s)+'<div class="point-list">'+s.points.map((p,i)=>pointMarkup(p,s,s.km*weight(p)/totalWeight,sectionData(s.n).scenes[i],i)).join('')+'</div></section>'}).join('')+
  '<section class="endpoint" id="goal-end"><div class="landscape-strip">'+Roadside.goal(dir==='in')+'</div><h2>'+(dir==='out'?'芦ノ湖　往路ゴール':'大手町　復路ゴール')+'</h2><div class="finish-km">'+(dir==='out'?'107.5':'109.6')+' <small>km</small></div>'+(dir==='in'?'<div class="total-finish">往復 217.1 km</div>':'')+'<p>'+(dir==='out'?'湖のほとりで、次の朝へ。':'東京から箱根、そして東京へ。')+'</p><button id="next-day">'+(dir==='out'?'復路へ進む →':'往路に戻る →')+'</button></section>';
- route.insertAdjacentHTML('beforeend','<div class="normal-runner" aria-hidden="true">'+runnerIcon+'</div>');
+ normalRunner.hidden=true;
  activeSections=[...route.querySelectorAll('.segment')];stages=[...route.querySelectorAll('.stage-zone')].map(z=>HakoneStage.createStage(z,stageData[z.dataset.kind],+z.dataset.n===6||+z.dataset.n===9||+z.dataset.n===8,{debug,distance:sectionData(+z.dataset.n).scenes[+z.dataset.sceneIndex],section:+z.dataset.n}));
  route.classList.toggle('stage-static',reduced.matches);$('next-day').onclick=()=>build(dir==='out'?'in':'out');
  layoutDistance();if(gpsFix)applyGps(false);if(scroll){window.scrollTo({left:0,top:0,behavior:'auto'});requestAnimationFrame(sync)}sync();
@@ -153,7 +160,11 @@ function layoutDistance(){
  drawGps();layoutKey=distanceKey();
 }
 function probeOffset(){
- return header.offsetHeight+5+(stages[0]?.zone.querySelector('.stage-chapter').offsetHeight||0)+(stages[0]?.zone.querySelector('.stage-top').offsetHeight||45)+(stages[0]?.zone.querySelector('.stage-svg').getBoundingClientRect().height||300)/2;
+ const desired=header.offsetHeight+5+(stages[0]?.zone.querySelector('.stage-chapter').offsetHeight||0)+(stages[0]?.zone.querySelector('.stage-top').offsetHeight||45)+(stages[0]?.zone.querySelector('.stage-svg').getBoundingClientRect().height||300)/2;
+ // Keep the shared reading point inside the visible viewport, including short mobile viewports.
+ const vv=window.visualViewport, bottom=(vv?.offsetTop||0)+(vv?.height||window.innerHeight);
+ const headerBottom=header.getBoundingClientRect().bottom;
+ return Math.min(Math.max(desired,headerBottom+24),Math.max(headerBottom+24,bottom-26));
 }
 let currentRead={n:1,k:0};
 const setText=(el,v)=>{if(el.textContent!==v)el.textContent=v};
@@ -202,9 +213,11 @@ function sync(){
  const goalTop=endpoint.getBoundingClientRect().top;
  if(goalTop<=probe){n=dir==='out'?5:10;sd=sectionData(n);k=sd.lengthKm;approx=false}
  if(scrollY<64){n=dir==='out'?1:6;k=0;approx=false}
- const normal=route.querySelector('.normal-runner'),rr=route.getBoundingClientRect();
- normal.style.top=(probe-rr.top)+'px';
- normal.hidden=!normalRunnerVisible(probe,rr.top,goalTop,inSpecial,scrollY<64,reduced.matches);
+ const rr=route.getBoundingClientRect();
+ normalRunner.style.left=(rr.left+rr.width/2)+'px';
+ normalRunner.style.top=probe+'px';
+ normalRunner.hidden=!normalRunnerVisible(probe,rr.top,goalTop,inSpecial,scrollY<64,reduced.matches);
+ normalRunner.classList.toggle('running',autoRunning&&!normalRunner.hidden);
  if(reduced.matches){$('distance-progress').classList.add('static-distance');updateDistance(n,0,false);$('distance-km').textContent=fmt(sd.lengthKm);return;}
  $('distance-progress').classList.remove('static-distance');updateDistance(n,k,approx);
 }
@@ -413,7 +426,7 @@ function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
 let autoFrame=0,autoRunning=false,autoLast=0,autoY=0,autoRate=1,autoAnchor=null;
 function stopAuto(){
  if(autoFrame)cancelAnimationFrame(autoFrame);
- autoFrame=0;autoRunning=false;autoLast=0;
+ autoFrame=0;autoRunning=false;autoLast=0;normalRunner.classList.remove('running');
  const b=$('auto-play');if(b){b.textContent='▶';b.setAttribute('aria-label','自動再生');b.setAttribute('aria-pressed','false');b.title='自動再生'}
 }
 function autoStep(now){
@@ -453,7 +466,7 @@ function autoAvailability(){$('distance-progress').disabled=reduced.matches;if(r
 autoAvailability();
 $('out').onclick=()=>{if(dir!=='out')build('out')};$('in').onclick=()=>{if(dir!=='in')build('in')};$('top').onclick=()=>{stopAuto();window.scrollTo({left:0,top:0,behavior:'auto'})};selector.onchange=()=>jump(selector.value==='finish'?'goal-end':'section-'+selector.value);
 route.addEventListener('click',e=>{let b=e.target.closest('[data-skip]');if(b)jump('exit-'+b.dataset.skip);let j=e.target.closest('[data-jump]');if(j)jump(j.dataset.jump)});
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('scroll',schedule,{passive:true});
 if(typeof ResizeObserver!=='undefined'){new ResizeObserver(schedule).observe(header)}
 reduced.addEventListener?.('change',()=>{autoAvailability();route.classList.toggle('stage-static',reduced.matches);layoutDistance();schedule()});
 build('out',false);

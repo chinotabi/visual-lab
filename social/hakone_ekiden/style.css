@@ -21,7 +21,7 @@
 .stage-foot{position:relative;pointer-events:none}
 .stage-foot button{pointer-events:auto}
 .stage-exit{height:0}
-.normal-runner{position:absolute;left:50%;width:32px;height:40px;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+.normal-runner{position:fixed;left:50%;top:50%;width:36px;height:45px;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
 .normal-runner svg{width:100%;height:100%;display:block}
 .normal-runner[hidden]{display:none}
 .stage-static .stage-zone{height:auto!important}
@@ -100,7 +100,7 @@ header.compact{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:7px}
 .km-tick.major{min-width:50px;min-height:33px;padding:4px 5px;background:#263f59;border-color:#263f59;color:#fff;font-size:19px;box-shadow:inset 0 -3px #c38e69,0 1px 3px #32445625}
 .km-tick.major small{font-size:10px;color:#e1d5c3}
 .river-row .km-tick{left:calc(50% + 65px)}
-.normal-runner{z-index:5;filter:drop-shadow(0 1px 2px #344f5555)}
+.normal-runner{filter:drop-shadow(0 1px 2px #344f5588)}
 .coast-ribbon{width:15%;border:0!important;opacity:.62;background:repeating-linear-gradient(0deg,transparent 0 36px,#e6efdf99 36px 38px,transparent 38px 82px),linear-gradient(90deg,#c4d9d3,#94b9c5)}
 .coast-ribbon.right{clip-path:polygon(24% 0,100% 0,100% 100%,24% 100%,14% 83%,22% 64%,9% 45%,20% 25%);border-radius:0}
 .coast-ribbon.left{clip-path:polygon(0 0,76% 0,86% 17%,78% 36%,91% 55%,80% 75%,76% 100%,0 100%);border-radius:0}
@@ -420,3 +420,8 @@ html,body,header{overflow-anchor:none}
 .roadside-point .distance-source{font-size:10px;margin-top:1px}
 .place-row .label .distance-source,.river-info .distance-source{max-width:100%}
 .stage-location .location-detail{overflow-wrap:anywhere;line-height:1.35}
+
+/* A subtle stride cue during autoplay; the runner stays aligned to the road. */
+.normal-runner.running svg{animation:normal-stride .48s ease-in-out infinite alternate;transform-origin:center}
+@keyframes normal-stride{from{transform:translateY(-1px) rotate(-3deg)}to{transform:translateY(1px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.normal-runner.running svg{animation:none}}
