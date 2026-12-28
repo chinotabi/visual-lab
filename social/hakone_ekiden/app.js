@@ -2,9 +2,9 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.28','data/stages.json?v=0.28','data/course-distance.json?v=0.28'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.29','data/stages.json?v=0.29','data/course-distance.json?v=0.29'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), debug=new URLSearchParams(location.search).has('debug'), reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
-function art(type,wide=false,reverse=false){return Roadside.art(type,wide,reverse)}
+function art(type,wide=false,reverse=false,label=''){return Roadside.art(type,wide,reverse,label)}
 const relayRules={2:'繰り上げ出発：先頭通過から10分超',3:'繰り上げ出発：先頭通過から10分超',4:'繰り上げ出発：先頭通過から15分超',5:'繰り上げ出発：先頭通過から15分超',6:'往路の首位との差が10分超なら一斉出発',7:'繰り上げ出発：先頭通過から20分超',8:'繰り上げ出発：先頭通過から20分超',9:'繰り上げ出発：先頭通過から20分超',10:'繰り上げ出発：先頭通過から20分超'};
 function relay(n,name){return '<div class="relay-wrap"><div class="relay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H9L20 20 15 22Z" fill="#b86446"/><path d="M13 3H20L10 19 4 17Z" fill="#d68b6a"/></svg>'+esc(name)+' '+(n===1||n===6?'スタート':'中継所')+'</div>'+(relayRules[n]?'<div class="relay-rule">'+esc(relayRules[n])+'</div>':'')+'</div>'}
 const focusPoints={
@@ -44,13 +44,13 @@ function pointMarkup(p,s,km,d,i){
 
  if(['gontazaka','hakone','yugyoji'].includes(type))return stageMarkup(type,name,s.n,km,d,i);
  if(type==='river')return '<div class="river-row distance-slot" data-km="'+km+'" data-scene="'+s.art+'"'+sceneAttrs(d,i)+'>'+Roadside.bridge(name)+'<div class="river-info"><span class="name">'+esc(name)+'</span>'+mainMark+distanceLabel(d)+'<span class="desc">'+esc(desc)+'</span>'+focusLabel(s.n,name)+conditionMarkup(d.condition)+roadTag+roadside+'</div></div>';
- return '<div class="place-row distance-slot'+cl+(coast?' coast-slot':'')+'" data-km="'+km+'" data-scene="'+type+'" data-side="'+side+'"'+sceneAttrs(d,i)+'>'+(coast?'<div class="coast-ribbon '+side+'" aria-hidden="true"><span>相模湾 · 海側</span></div>':'')+ '<div class="label">'+(type==='fuji'?Roadside.fujiLand():'')+'<span class="name">'+esc(name)+'</span>'+mainMark+distanceLabel(d)+roadTag+'<span class="desc">'+esc(desc)+'</span>'+focusLabel(s.n,name)+conditionMarkup(d.condition)+roadside+'</div><i class="pin"></i>'+(coast?'':d.terrainProfile?Roadside.terrainProfile(d.terrainProfile):art(type))+'</div>';
+ return '<div class="place-row distance-slot'+cl+(coast?' coast-slot':'')+'" data-km="'+km+'" data-scene="'+type+'" data-side="'+side+'"'+sceneAttrs(d,i)+'>'+(coast?'<div class="coast-ribbon '+side+'" aria-hidden="true"><span>相模湾 · 海側</span></div>':'')+ '<div class="label">'+(type==='fuji'?Roadside.fujiLand():'')+'<span class="name">'+esc(name)+'</span>'+mainMark+distanceLabel(d)+roadTag+'<span class="desc">'+esc(desc)+'</span>'+focusLabel(s.n,name)+conditionMarkup(d.condition)+roadside+'</div><i class="pin"></i>'+(coast?'':d.terrainProfile?Roadside.terrainProfile(d.terrainProfile):art(type,false,dir==='in',name))+'</div>';
 }
 function build(direction,scroll=true){
  stopAuto();
  dir=direction; $('out').setAttribute('aria-pressed',String(dir==='out'));$('in').setAttribute('aria-pressed',String(dir==='in'));
  let secs=race.sections.filter(s=>dir==='out'?s.n<=5:s.n>5),cum=0;selector.innerHTML=secs.map(s=>'<option value="'+s.n+'">'+s.n+'区　'+esc(s.from)+' → '+esc(s.to)+'</option>').join('')+'<option value="finish">'+(dir==='out'?'芦ノ湖　往路ゴール':'大手町　復路ゴール')+'</option>';
- route.innerHTML=secs.map(s=>{let start=cum;cum+=s.km;let totalWeight=s.points.reduce((a,p)=>a+weight(p),0);return '<section class="segment" id="section-'+s.n+'" data-num="'+s.n+'">'+relay(s.n,s.from)+'<div class="section-head"><div class="section-heading"><div class="section-num">'+s.n+'<small>区</small></div><div class="section-name"><strong>'+esc(s.from)+' → '+esc(s.to)+'</strong><span>'+esc(s.theme)+'</span></div><div class="section-km">'+s.km.toFixed(1)+'<small> km</small><span class="official-km">公式区間距離</span></div></div><div class="section-distance"><span>'+(dir==='out'?'往路':'復路')+' スタートから</span><span>'+start.toFixed(1)+' → '+cum.toFixed(1)+' km</span></div></div><div class="landscape-strip">'+art(s.art,true,dir==='in')+'</div>'+watchMarkup(s)+'<div class="point-list">'+s.points.map((p,i)=>pointMarkup(p,s,s.km*weight(p)/totalWeight,sectionData(s.n).scenes[i],i)).join('')+'</div></section>'}).join('')+
+ route.innerHTML=secs.map(s=>{let start=cum;cum+=s.km;let totalWeight=s.points.reduce((a,p)=>a+weight(p),0);return '<section class="segment" id="section-'+s.n+'" data-num="'+s.n+'">'+relay(s.n,s.from)+'<div class="section-head"><div class="section-heading"><div class="section-num">'+s.n+'<small>区</small></div><div class="section-name"><strong>'+esc(s.from)+' → '+esc(s.to)+'</strong><span>'+esc(s.theme)+'</span></div><div class="section-km">'+s.km.toFixed(1)+'<small> km</small><span class="official-km">公式区間距離</span></div></div><div class="section-distance"><span>'+(dir==='out'?'往路':'復路')+' スタートから</span><span>'+start.toFixed(1)+' → '+cum.toFixed(1)+' km</span></div></div><div class="landscape-strip">'+Roadside.sectionArt(s.n)+'</div>'+watchMarkup(s)+'<div class="point-list">'+s.points.map((p,i)=>pointMarkup(p,s,s.km*weight(p)/totalWeight,sectionData(s.n).scenes[i],i)).join('')+'</div></section>'}).join('')+
  '<section class="endpoint" id="goal-end"><div class="landscape-strip">'+Roadside.goal(dir==='in')+'</div><h2>'+(dir==='out'?'芦ノ湖　往路ゴール':'大手町　復路ゴール')+'</h2><div class="finish-km">'+(dir==='out'?'107.5':'109.6')+' <small>km</small></div>'+(dir==='in'?'<div class="total-finish">往復 217.1 km</div>':'')+'<p>'+(dir==='out'?'湖のほとりで、次の朝へ。':'東京から箱根、そして東京へ。')+'</p><button id="next-day">'+(dir==='out'?'復路へ進む →':'往路に戻る →')+'</button></section>';
  route.insertAdjacentHTML('beforeend','<div class="normal-runner" aria-hidden="true">'+runnerIcon+'</div>');
  activeSections=[...route.querySelectorAll('.segment')];stages=[...route.querySelectorAll('.stage-zone')].map(z=>HakoneStage.createStage(z,stageData[z.dataset.kind],+z.dataset.n===6||+z.dataset.n===9||+z.dataset.n===8,{debug,distance:sectionData(+z.dataset.n).scenes[+z.dataset.sceneIndex],section:+z.dataset.n}));
@@ -81,10 +81,10 @@ function roadsideArt(type,i){
  const variants={
   city:['city','station','city'],station:['city','elevated','city'],elevated:['city','elevated'],railcross:['station','city'],
   tower:['city','palace'],palace:['city','pine'],ginza:['city','ginza'],nihonbashi:['city','palace'],
-  factory:['factory','city','elevated'],yokohama:['city','station','yokohama'],
-  hills:['hills','pine','hills'],temple:['hills','pine'],pine:['pine','hills'],cedar:['cedar','hills'],
-  castle:['city','hills'],onsen:['hills','hakonerail'],hakonerail:['hills','hakonerail'],
-  lake:['hills','cedar'],coast:['pine','hills'],fuji:['pine','city'],pinecoast:['pine','hills']
+  factory:['factory','commercial','residential'],yokohama:['commercial','city','yokohama'],
+  hills:['hillside','residential','oldstreet'],temple:['hillside','pine'],pine:['pine','oldstreet'],cedar:['cedar','mountain'],
+  castle:['oldstreet','hillside'],onsen:['mountain','hakonerail'],hakonerail:['mountain','residential'],
+  lake:['mountain','cedar'],coast:['pine','baytown'],fuji:['pine','residential'],pinecoast:['pine','baytown']
  };
  const pool=variants[type]||['hills','city','pine'];
  return Roadside.art(pool[i%pool.length],true);
