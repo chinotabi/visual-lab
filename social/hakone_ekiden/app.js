@@ -2,7 +2,7 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.31','data/stages.json?v=0.31','data/course-distance.json?v=0.31'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.33','data/stages.json?v=0.33','data/course-distance.json?v=0.33'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), params=new URLSearchParams(location.search),gpsDebug=params.get('debug')==='1',debug=params.has('debug')&&!gpsDebug, reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
 let gpsData=null,gpsFix=null,gpsMatch=null,gpsCity=null,gpsCityAllowed=null,gpsCancel=null,gpsRequest=0,gpsLastTimestamp=0,gpsTest=false;
 function art(type,wide=false,reverse=false,label=''){return Roadside.art(type,wide,reverse,label)}
@@ -263,7 +263,7 @@ async function loadGpsRoute(){
  if(gpsData)return gpsData;
  const embedded=$('embedded-gps-route');
  if(embedded)gpsData=JSON.parse(embedded.textContent);
- else {const r=await fetch('data/gps-route.json?v=0.31');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
+ else {const r=await fetch('data/gps-route.json?v=0.33');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
  return gpsData;
 }
 function finishGps(message){locate.disabled=false;locate.removeAttribute('aria-busy');gpsText(message)}
@@ -389,7 +389,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto()}
 function autoAvailability(){$('distance-progress').disabled=reduced.matches;if(reduced.matches&&dialog.open)dialog.close();$('auto-play').disabled=reduced.matches;$('auto-speed').disabled=reduced.matches;if(reduced.matches)stopAuto()}
 autoAvailability();
 $('out').onclick=()=>{if(dir!=='out')build('out')};$('in').onclick=()=>{if(dir!=='in')build('in')};$('top').onclick=()=>{stopAuto();window.scrollTo({left:0,top:0,behavior:'auto'})};selector.onchange=()=>jump(selector.value==='finish'?'goal-end':'section-'+selector.value);
-$('try-stage').onclick=()=>{if(dir!=='out')build('out',false);jump('enter-5')};
 route.addEventListener('click',e=>{let b=e.target.closest('[data-skip]');if(b)jump('exit-'+b.dataset.skip);let j=e.target.closest('[data-jump]');if(j)jump(j.dataset.jump)});
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
 if(typeof ResizeObserver!=='undefined'){new ResizeObserver(schedule).observe(header)}
