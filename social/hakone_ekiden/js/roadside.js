@@ -14,9 +14,104 @@ const land=p('M0 111Q85 104 160 112T320 110V130H0Z','#b7c6ad');
 function mountain(){return p('M0 103L40 69 69 87 112 54 152 76 205 43 265 82 320 61V130H0Z','#a7bba8')+p('M0 116L55 89 110 106 168 66 225 100 276 89 320 104V130H0Z','#78977b')}
 function fuji(){return p('M38 103Q110 65 160 16Q209 64 282 103Z','#819dac')+p('M160 16L125 49 141 46 151 58 160 44 173 55 182 45 195 49Z','#faf6ed')}
 function roof(x,y,w){return p('M'+x+' '+(y+10)+'q'+(w*.18)+' -7 '+(w*.27)+' -15H'+(x+w*.73)+'q'+(w*.09)+' 8 '+(w*.27)+' 15Z','#516d68')}
+// Regional variants: recognizable surroundings, not exact depictions of station buildings.
+function street(x,y,w,colors){
+ let a=p('M'+x+' '+y+'h'+w+'v6h-'+w+'Z','#b6b9a9');
+ for(let i=0;i<4;i++){
+  const xx=x+i*w/4, ww=w/4-5, hh=25+(i%3)*10;
+  a+=r(xx,y-hh,ww,hh,colors[i%colors.length])+p('M'+xx+' '+(y-hh)+'l'+ww/2+' -8 '+ww/2+' 8Z','#687f7a');
+  a+=r(xx+4,y-hh+8,ww-8,9,'#879b9c',1)+r(xx+4,y-12,7,12,'#ddd4bb');
+ }
+ return a;
+}
+function railLine(y,color='#78968e',x=18,w=144){
+ return tracks(y+21)+train(x,y,w,color)+p('M10 '+(y-5)+'v32M155 '+(y-5)+'v32M309 '+(y-5)+'v32M10 '+(y-3)+'H309','none','#899c96',1.5);
+}
+function officeRail(terminal=false){
+ let a=building(12,31,48,82,'#a5b5bb')+building(74,14,53,99,'#8ca5af')+building(219,terminal?8:35,58,terminal?105:78,'#91a6ad')+building(280,45,29,68,'#b7c3bf');
+ a+=r(89,70,135,43,'#d2d6cc',2)+p('M84 73L96 61H210L231 73Z','#71888b')+r(105,78,110,19,'#8ca5ac')+r(150,78,6,32,'#e5e4d6');
+ a+=railLine(91,terminal?'#617e9a':'#6e9b81',terminal?51:19,terminal?180:131);
+ return a;
+}
+function localRail(mode){
+ let a='';
+ if(mode==='coast'){a=p('M0 66Q93 55 160 65T320 61V92H0Z','#a9c6cb')+p('M0 59L50 45 104 58 168 49 229 63 320 48V68H0Z','#a9bda8')}
+ else if(mode==='hills'){a=mountain()}
+ else{a=p('M0 110Q92 85 160 103T320 91V130H0Z','#b7c5ae')}
+ a+=house(32,105,.75)+house(78,108,.7)+house(275,106,.82)+tree(305,112,.7,mode==='coast');
+ a+=r(110,70,96,37,'#e5deca')+p('M100 73L115 54H201L216 73Z','#647f78')+r(122,77,28,24,'#8ca5a3')+r(163,77,29,24,'#8ca5a3');
+ a+=railLine(91,mode==='coast'?'#d29663':mode==='hills'?'#698f79':'#7c9b94',23,150);return a;
+}
+function commercial(){
+ let a=building(12,28,63,85,'#98aeb4')+building(248,15,56,98,'#8ea6af')+building(190,48,42,65,'#b0bab1');
+ a+=street(72,113,177,['#cbbda2','#c9d0c5','#aeaead','#d8c5aa']);
+ for(let i=0;i<4;i++)a+=r(75+i*44,101,38,4,['#728c8c','#a68b78','#8b9e83','#728b97'][i]);
+ return a+tree(55,115,.55)+tree(260,115,.6);
+}
+function residential(){
+ return p('M0 109Q80 85 160 101T320 83V130H0Z','#b9c9b2')+house(35,112,.78)+house(95,110,.92)+house(168,111,.75)+house(247,113,.97)+tree(207,115,.8)+tree(300,114,.66);
+}
+function hillside(){
+ return mountain()+p('M0 113Q95 86 166 108T320 95V130H0Z','#a6b99a')+house(63,113,.82)+house(112,102,.7)+house(244,111,.77)+tree(190,113,.9)+tree(291,112,.74);
+}
+function oldStreet(){
+ return p('M0 110Q102 98 203 108T320 105V130H0Z','#afc1a5')+street(57,112,216,['#cabb9d','#ded2b7','#bcae97','#d7c8ad'])+tree(28,114,1.05,true)+tree(298,114,.88,true);
+}
+function valleyRail(){
+ return mountain()+p('M0 109Q78 95 147 109T320 100V130H0Z','#98b2b9')+p('M0 103Q78 89 147 103T320 94','none','#d9e1d7',2)+p('M0 111H320','none','#8b9d91',7)+railLine(83,'#b76b55',88,118)+tree(36,104,.85,true)+tree(282,102,.88,true);
+}
+function bayTown(){
+ return p('M0 90Q104 81 200 90T320 85V130H0Z','#a3bec3')+p('M0 83L50 70 100 80 167 68 233 80 320 63V95H0Z','#abbda6')+p('M0 102Q90 93 160 105T320 100V113H0Z','#d9c9aa')+tree(35,113,.9,true)+tree(76,112,.75,true)+house(251,104,.66)+tree(295,112,.8,true)+p('M114 115q30 -4 63 0m34 5h35','none','#e6efea',2);
+}
+function townGateway(){
+ return hillside()+street(22,114,145,['#c8c5b0','#afc0b9','#d6c6a7','#9faeaa'])+tree(274,115,.82,true);
+}
+function regional(type,label){
+ if(type==='station'){
+  if(/品川/.test(label))return officeRail(true);
+  if(/三田|田町/.test(label))return officeRail(false);
+  if(/神奈川新町/.test(label))return localRail('urban');
+  if(/保土ケ谷|二宮/.test(label))return localRail('hills');
+  if(/国府津/.test(label))return localRail('coast');
+  if(/大磯/.test(label))return oldStreet();
+  if(/風祭|箱根板橋/.test(label))return valleyRail();
+  if(/藤沢/.test(label))return commercial()+railLine(94,'#6a8b83',32,120);
+ }
+ if(type==='city'&&/大井|大森/.test(label))return commercial();
+ if(type==='factory'&&/川崎|鶴見/.test(label))return commercial()+r(223,80,78,32,'#9fafa9')+r(279,48,9,32,'#8c9f9c');
+ if(type==='hills'&&/戸塚|原宿/.test(label))return townGateway();
+ if(type==='hills'&&/二宮/.test(label))return hillside();
+ return null;
+}
+function sectionArt(n){
+ // Each stage opening gets a visual identity shared by the corresponding terrain.
+ let a='';
+ switch(n){
+ case 1:a=officeRail(true)+tree(69,113,.72);break;
+ case 2:a=mountain()+commercial();break;
+ case 3:a=fuji()+p('M0 89Q80 83 160 94T320 91V130H0Z','#99b9c4')+p('M0 110Q90 103 165 114T320 109V130H0Z','#d9c9aa')+tree(30,118,.9,true)+tree(305,118,.78,true);break;
+ case 4:a=oldStreet()+tree(157,111,.65,true);break;
+ case 5:a=valleyRail();break;
+ case 6:a=mountain()+p('M0 92Q80 85 160 93T320 89V130H0Z','#91b8c3')+p('M0 111Q85 100 166 113T320 109V130H0Z','#c9c6a8')+tree(39,116,.83,true)+tree(280,116,1.05,true)+p('M109 104q35 -4 68 0m29 9h40','none','#e2ece5',2);break;
+ case 7:a=hillside()+street(42,113,104,['#c6b99e','#b8bca9','#e2d4b9']);break;
+ case 8:a=bayTown();break;
+ case 9:a=townGateway();break;
+ case 10:a=commercial()+building(3,10,50,103,'#7896a3')+building(266,6,54,107,'#8da5ad');break;
+ }
+ return '<svg viewBox="0 0 320 130" aria-hidden="true">'+land+a+'</svg>';
+}
+
 function art(type,wide=false,reverse=false,label=''){
  let a='',base=land;
- if(type==='tower'){a=building(19,49,43,63,'#a5b8b8')+building(248,36,45,76,'#91a7ad')+p('M160 4L160 20M151 17H169M160 19L120 112H200Z','none','#be6c52',4)+p('M144 54H176M137 70H183M129 89H191M120 112L183 70 129 89 176 54 137 70 169 36 151 36Z','none','#c58060',2)+r(130,68,60,8,'#f3e6cb')+r(143,46,34,6,'#e8dfca')+tree(87,116,.85)}
+ const local=regional(type,label);
+ if(local!==null)a=local;
+ else if(type==='residential')a=residential();
+ else if(type==='commercial')a=commercial();
+ else if(type==='oldstreet')a=oldStreet();
+ else if(type==='baytown')a=bayTown();
+ else if(type==='mountain')a=mountain()+tree(25,118,.85,true)+tree(298,118,1.05,true);
+ else if(type==='hillside')a=hillside();
+ else if(type==='tower'){a=building(19,49,43,63,'#a5b8b8')+building(248,36,45,76,'#91a7ad')+p('M160 4L160 20M151 17H169M160 19L120 112H200Z','none','#be6c52',4)+p('M144 54H176M137 70H183M129 89H191M120 112L183 70 129 89 176 54 137 70 169 36 151 36Z','none','#c58060',2)+r(130,68,60,8,'#f3e6cb')+r(143,46,34,6,'#e8dfca')+tree(87,116,.85)}
  else if(type==='palace'){a=p('M0 90Q70 78 144 91T320 88V130H0Z','#a4bdc2')+p('M0 80L89 76 111 102H0ZM320 80L229 76 209 102H320Z','#adbaa0')+r(118,49,84,32,'#e3dfca')+roof(105,48,110)+r(128,63,15,17,'#667f76')+r(177,63,15,17,'#667f76')+tree(43,81,1,true)+tree(276,81,1,true)}
  else if(type==='station'||type==='rail'||type==='hakonerail'||type==='elevated'||type==='railcross'){
   const mountainRail=type==='hakonerail';if(mountainRail)a+=mountain();
@@ -39,7 +134,10 @@ function art(type,wide=false,reverse=false,label=''){
 }
 function bridge(name){
  let color=name.includes('湘南')?'#829b9f':name.includes('酒匂')?'#87958b':'#68838b';
- let a=p('M0 23Q100 16 160 22T320 21V86Q225 91 160 84T0 87Z',C.water);
+ const shonan=name.includes('湘南'),sakawa=name.includes('酒匂');
+ let a=shonan?p('M0 0H320V106H0Z','#9dbdc5')+p('M0 0H320V17Q205 22 160 14T0 19Z','#cbbd9a')+p('M0 94Q100 87 160 96T320 91V106H0Z','#cad0af'):
+ sakawa?p('M0 23Q100 13 160 22T320 19V86Q225 96 160 82T0 87Z','#a5bfc4')+p('M0 45Q68 34 110 42L130 63Q60 51 0 70ZM198 49Q248 36 320 49V65Q254 51 198 70Z','#d9cfb3'):
+ p('M0 23Q100 16 160 22T320 21V86Q225 91 160 84T0 87Z',C.water)+p('M0 3H121V13H0ZM197 93H320V104H197Z','#b7c6ad');
  for(let i=0;i<9;i++){let x=5+i*35,y=32+(i*13)%42;a+=p('M'+x+' '+y+'q10 -3 24 0','none','#cfe2e0',1.4)}
  a+=p('M0 20Q100 13 160 19T320 18M0 89Q100 83 160 87T320 86','none','#a5b7a3',5)+r(139,17,42,76,color,2)+r(146,0,28,106,'#c8bca3')+p('M160 0V106','none','#fffdf0',1.5)+p('M143 21V87M177 21V87','none','#4f6d75',2.4);
  for(let y=24;y<88;y+=10)a+=p('M139 '+y+'H146M174 '+y+'H181','none','#e1e7df',1.6);
@@ -139,5 +237,5 @@ function terrainProfile(profile){
  return '<div class="spot-art terrain-profile"><svg viewBox="0 0 178 102" role="img" aria-label="戸塚終盤3kmの地表標高の概略グラフ">'+a+'</svg><span>地表標高の目安</span></div>';
 }
 
-window.Roadside={art,bridge,cheer,fujiLand,goal,condition,terrainProfile};
+window.Roadside={art,sectionArt,bridge,cheer,fujiLand,goal,condition,terrainProfile};
 })();
