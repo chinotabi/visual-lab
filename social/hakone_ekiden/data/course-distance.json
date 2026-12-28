@@ -1,5 +1,5 @@
 {
-  "version": "0.25",
+  "version": "1.1",
   "edition": 103,
   "year": 2027,
   "distanceUnit": "km",
@@ -1347,20 +1347,13 @@
         },
         {
           "name": "元箱根",
-          "positionKm": 19,
+          "positionKm": 18.7,
           "fromKm": 18.2,
           "toKm": 19.5,
-          "quality": "reference-map",
-          "source": "https://nao-tokyo.jp/map/hakone5th.map.2027.html",
+          "quality": "previous-checkpoint",
+          "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
           "publishedDistance": true,
           "roadsidePoints": [
-            {
-              "name": "元箱根定点",
-              "km": 18.7,
-              "quality": "previous-checkpoint",
-              "source": "https://hakonesaijo.sakura.ne.jp/102-5ku.htm",
-              "kind": "checkpoint"
-            },
             {
               "name": "元箱根交差点",
               "km": 19.0,
