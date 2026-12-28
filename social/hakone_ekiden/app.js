@@ -167,18 +167,24 @@ function updateDistance(n,k,approx){
  setText($('distance-day'),(dir==='out'?'往路累計':'復路累計')+' '+(approx?'約':'')+fmt(sd.dayStartKm+k)+' km');
  $('distance-fill').style.width=(100*k/sd.lengthKm)+'%';
 }
+// The route includes normal gaps, relay headings and section introductions as well as distance slots.
+// Hide the normal runner only before the route, at the finish, or where the special stage owns it.
+function normalRunnerVisible(probe,routeTop,goalTop,inSpecial,atTop,staticMode){
+ return !staticMode&&!atTop&&!inSpecial&&probe>=routeTop&&probe<goalTop;
+}
 function sync(){
  frame=0;if(Math.abs(scrollX)>1&&(!window.visualViewport||window.visualViewport.scale<=1.01))window.scrollTo(0,scrollY);syncHeader();measure();
  let h=header.offsetHeight;if(layoutKey!==distanceKey())layoutDistance();
  const probe=probeOffset();
  let current=activeSections[0];
  for(const sec of activeSections){if(sec.getBoundingClientRect().top<=probe)current=sec;else break;}
- let n=+current.dataset.num,sd=sectionData(n),k=0,approx=false,activeSlot=null;
+ let n=+current.dataset.num,sd=sectionData(n),k=0,approx=false,inSpecial=false;
  const stageProgress=new Map();
  for(const s of stages){
   let rect=s.zone.getBoundingClientRect(),ph=s.zone.querySelector('.stage-panel').offsetHeight,range=rect.height-ph;
   const p=reduced.matches||range<10?.38:Math.max(0,Math.min(1,(h+5-rect.top)/range));
   s.render(p);stageProgress.set(s.zone,p);
+  if(probe>=rect.top&&probe<rect.bottom)inSpecial=true;
  }
  if(!reduced.matches){
   for(const el of current.querySelectorAll('.distance-slot,.stage-zone')){
@@ -186,17 +192,19 @@ function sync(){
    if(probe>=rect.bottom){k=+el.dataset.to;approx=k<sd.lengthKm;continue}
    if(probe>=rect.top){
     if(el.classList.contains('stage-zone'))k=+el.dataset.from+(+el.dataset.to- +el.dataset.from)*stageProgress.get(el);
-    else {k=slotKm(el,Math.max(0,Math.min(1,(probe-rect.top)/rect.height)));activeSlot=el;}
+    else {k=slotKm(el,Math.max(0,Math.min(1,(probe-rect.top)/rect.height)));}
     approx=true;
    }
    break;
   }
  }
  const endpoint=route.querySelector('.endpoint');
- if(endpoint.getBoundingClientRect().top<=probe){n=dir==='out'?5:10;sd=sectionData(n);k=sd.lengthKm;approx=false;activeSlot=null}
- if(scrollY<64){n=dir==='out'?1:6;k=0;approx=false;activeSlot=null}
+ const goalTop=endpoint.getBoundingClientRect().top;
+ if(goalTop<=probe){n=dir==='out'?5:10;sd=sectionData(n);k=sd.lengthKm;approx=false}
+ if(scrollY<64){n=dir==='out'?1:6;k=0;approx=false}
  const normal=route.querySelector('.normal-runner'),rr=route.getBoundingClientRect();
- normal.style.top=(probe-rr.top)+'px';normal.hidden=!activeSlot||reduced.matches;
+ normal.style.top=(probe-rr.top)+'px';
+ normal.hidden=!normalRunnerVisible(probe,rr.top,goalTop,inSpecial,scrollY<64,reduced.matches);
  if(reduced.matches){$('distance-progress').classList.add('static-distance');updateDistance(n,0,false);$('distance-km').textContent=fmt(sd.lengthKm);return;}
  $('distance-progress').classList.remove('static-distance');updateDistance(n,k,approx);
 }
@@ -419,6 +427,8 @@ function autoStep(now){
  autoY=Math.min(end,autoY+stableHeight()*.135*autoRate*dt);
  window.scrollTo({left:0,top:autoY,behavior:'instant'});
  if(autoY>=end-1){stopAuto();sync();return}
+ // Keep the runner and HUD in sync even when scroll events are coalesced by the browser.
+ schedule();
  autoFrame=requestAnimationFrame(autoStep);
 }
 function startAuto(){
