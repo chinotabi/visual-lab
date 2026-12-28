@@ -2,7 +2,7 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.33','data/stages.json?v=0.33','data/course-distance.json?v=0.33'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=1.1','data/stages.json?v=1.1','data/course-distance.json?v=1.1'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
 const header=$('header'), route=$('route'), selector=$('section-select'), params=new URLSearchParams(location.search),gpsDebug=params.get('debug')==='1',debug=params.has('debug')&&!gpsDebug, reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
 let gpsData=null,gpsFix=null,gpsMatch=null,gpsCity=null,gpsCityAllowed=null,gpsCancel=null,gpsRequest=0,gpsLastTimestamp=0,gpsTest=false;
 function art(type,wide=false,reverse=false,label=''){return Roadside.art(type,wide,reverse,label)}
@@ -29,8 +29,11 @@ const runnerIcon='<svg viewBox="0 0 32 40" aria-hidden="true"><ellipse cx="16" c
 const fmt=x=>Number(x).toFixed(1);
 const sectionData=n=>course.sections.find(s=>s.n===+n);
 const sceneAttrs=(d,i)=>' data-scene-index="'+i+'" data-from="'+d.fromKm+'" data-to="'+d.toKm+'" data-anchor="'+d.positionKm+'"';
-const qualityLabel={'official':'公式','current-description':'コース解説','previous-checkpoint':'第102回大会の通過計測地点（参考）','reference-map':'参考地図','historical-guide':'過去大会資料（参考）','official-map':'第103回交通規制図（地点名）'};
-function distanceLabel(d){return d.publishedDistance?'<span class="point-km" title="'+esc(qualityLabel[d.quality]||'参考資料')+'"><small>約</small> '+fmt(d.positionKm)+' <small>km</small></span>':''}
+const qualityLabel={'official':'公式','current-description':'コース解説','previous-checkpoint':'第102回大会の通過計測地点（参考）','reference-map':'参考地図','historical-guide':'過去大会資料（参考）','official-map':'第103回交通規制図（地点名）','dem-estimate':'地表標高・推定'};
+const shortQuality={'official':'大会公式','current-description':'コース解説','previous-checkpoint':'第102回定点','reference-map':'参考地図','historical-guide':'過去資料','official-map':'第103回規制図','dem-estimate':'地表推定'};
+function sourceMark(q){return '<span class="distance-source" title="'+esc(qualityLabel[q]||'参考資料')+'">'+esc(shortQuality[q]||'参考資料')+'</span>'}
+function distanceLabel(d){return d.publishedDistance?'<span class="point-km"><small>約</small> '+fmt(d.positionKm)+' <small>km</small></span>'+sourceMark(d.quality):''}
+
 function stageMarkup(id,title,n,km,d,i){
  const range='約 '+fmt(d.fromKm)+' – '+fmt(d.toKm)+' km';
  return '<div class="stage-zone" id="enter-'+n+'" data-kind="'+id+'" data-n="'+n+'" data-km="'+km+'"'+sceneAttrs(d,i)+'><div class="stage-panel"><div class="stage-chapter"><span>'+n+'区　'+esc(title)+focusLabel(n,title)+'</span><small>'+range+'</small></div><div class="stage-top stage-hud"><div><div class="stage-status">山道へ</div><div class="stage-distance">区間距離（目安）</div></div><div class="stage-pct">約 '+fmt(d.fromKm)+'<small> km</small></div></div><div class="stage-frame"><svg class="stage-svg" role="img" aria-label="'+esc(title)+'の模式景観"></svg><div class="stage-hint stage-hud">'+(id==='hakone'?'地形俯瞰・模式表現':'高さを強調（約8倍）')+'</div>'+(d.landmarks?.length?'<div class="stage-location" hidden><span class="location-status"></span><div class="location-main"><strong class="location-name"></strong><span class="location-km"></span></div><small class="location-detail"></small></div>':'')+'</div><div class="stage-foot stage-hud"><div class="minihead"><span>'+(id==='hakone'?'標高・距離（地表目安）':'標高（地表目安）・勾配は200m平均')+'</span><span class="stage-landmark"></span></div><svg class="profile-svg" role="img" aria-label="模式的な起伏と区間内距離"></svg><div class="stage-actions"><span class="gesture">↓ 前進　↑ 戻る</span><button class="skip" data-skip="'+n+'">先へ進む</button></div></div>'+(debug?'<div class="stage-debug"></div>':'')+'</div></div><div id="exit-'+n+'" class="stage-exit"><span>縦の絵巻へ　約 '+fmt(d.toKm)+' km</span></div>'
@@ -40,7 +43,7 @@ function pointMarkup(p,s,km,d,i){
  const cl=side==='auto'?'':(' art-'+side);
  const roadTag=road?'<span class="road-tag">'+esc(road)+'</span>':'';
  const junctionIcon='<svg class="junction-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v16M1 9h16" stroke="currentColor" stroke-width="5"/><path d="M9 1v16M1 9h16" stroke="#f7f5ec" stroke-width="1" stroke-dasharray="2 2"/></svg>';
- const roadside=(d.roadsidePoints||[]).filter(l=>l.kind!=='junction').map(l=>'<span class="roadside-point '+(l.kind==='junction'?'junction-point':'')+'" title="'+esc(qualityLabel[l.quality]||'参考資料')+'">'+(l.kind==='junction'?junctionIcon:'')+'<span>'+esc(l.name.replace(/定点(?:（前年）)?$/,''))+(Number.isFinite(l.km)?' <small>約'+fmt(l.km)+' km</small>':'')+'</span></span>').join('');
+ const roadside=(d.roadsidePoints||[]).filter(l=>l.kind!=='junction').map(l=>'<span class="roadside-point '+(l.kind==='junction'?'junction-point':'')+'" title="'+esc(qualityLabel[l.quality]||'参考資料')+'">'+(l.kind==='junction'?junctionIcon:'')+'<span>'+esc(l.name.replace(/定点(?:（前年）)?$/,''))+(Number.isFinite(l.km)?' <small>約'+fmt(l.km)+' km</small>':'')+'</span>'+sourceMark(l.quality)+'</span>').join('');
  const mainMark=(d.kind==='junction'?'<span class="main-junction">'+junctionIcon+'</span>':'');
 
  if(['gontazaka','hakone','yugyoji'].includes(type))return stageMarkup(type,name,s.n,km,d,i);
@@ -220,17 +223,61 @@ function jumpKm(n,k){
   const el=slots.find(e=>k<+e.dataset.to-1e-7)||slots.at(-1);if(!el)return;
   const h=header.offsetHeight,probe=probeOffset(),max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   const y=jumpPosition(el,k,h,probe,scrollY);
-  window.scrollTo({left:0,top:Math.max(0,Math.min(max,y)),behavior:'auto'});
+  window.scrollTo({left:0,top:Math.max(0,Math.min(max,y)),behavior:'instant'});
   requestAnimationFrame(sync);
  });
 }
 // GPS projection does not change the simulated runner; only the viewing position.
 const locate=$('locate'),gpsResult=$('gps-result'),gpsBack=$('gps-return'),gpsConsent=$('gps-consent');
+// Keep the reading point through header reflow, without changing the runner's distance.
+function captureReading(){
+ if(reduced.matches||scrollY<64)return null;
+ const h=header.offsetHeight,probe=probeOffset();
+ for(const sec of activeSections){
+  for(const el of sec.querySelectorAll('.distance-slot,.stage-zone')){
+   const r=el.getBoundingClientRect();
+   if(probe<r.top||probe>=r.bottom)continue;
+   if(el.classList.contains('stage-zone')){
+    const range=r.height-el.querySelector('.stage-panel').offsetHeight;
+    return {el,k:+el.dataset.from+(+el.dataset.to- +el.dataset.from)*Math.max(0,Math.min(1,(h+5-r.top)/Math.max(1,range)))};
+   }
+   return {el,k:slotKm(el,Math.max(0,Math.min(1,(probe-r.top)/r.height)))};
+  }
+ }
+ return null;
+}
+function restoreReading(a){
+ if(!a||!a.el.isConnected)return;
+ const y=jumpPosition(a.el,a.k,header.offsetHeight,probeOffset(),scrollY);
+ window.scrollTo({left:0,top:Math.max(0,y),behavior:'instant'});
+}
+function mutateHeader(change){
+ const a=captureReading(),old=header.offsetHeight;
+ change();measure();
+ if(header.offsetHeight!==old){
+  layoutDistance();restoreReading(a);
+ }
+ schedule();
+}
+// Native dialog focus restoration may scroll the sticky header into view.
+function closeGpsDialog(d){
+ const a=captureReading(),y=window.scrollY;
+ d.close();
+ locate.focus({preventScroll:true});
+ measure();
+ if(layoutKey!==distanceKey())layoutDistance();
+ if(Math.abs(window.scrollY-y)>1){
+  if(a)restoreReading(a);else window.scrollTo({left:0,top:y,behavior:'instant'});
+ }
+ schedule();
+}
+gpsConsent.addEventListener('cancel',e=>{e.preventDefault();closeGpsDialog(gpsConsent)});
 function gpsText(status,detail=''){
+ mutateHeader(()=>{
  gpsResult.hidden=false;gpsResult.classList.toggle('gps-test-result',gpsTest);setText($('gps-status'),(gpsTest?'【テスト】':'')+status);setText($('gps-detail'),detail);setText($('gps-city-label'),gpsCity||'');
  gpsBack.disabled=!gpsMatch;
  gpsBack.setAttribute('aria-label',gpsMatch?'取得した現在地へ移動：'+status:status);
- schedule();
+ });
 }
 function drawGps(){
  route.querySelectorAll('.course-gps-marker').forEach(e=>e.remove());
@@ -254,7 +301,7 @@ function applyGps(go){
  const day=dir==='out'?'往路':'復路';
  if(gpsMatch){
   const label=day+' '+m.n+'区 約'+fmt(m.k)+' km';
-  gpsText('現在地（推定）：'+label,'コースから約'+fmt(m.distance)+'km ｜ '+fixInfo());
+  gpsText((m.distance>=1?'コース上の最寄り位置（推定）：':'現在地（推定）：')+label,'コースから約'+fmt(m.distance)+'km ｜ '+fixInfo());
  }else gpsText('コースの対象範囲外',m?'コースから約'+fmt(m.distance)+'km ｜ '+fixInfo():fixInfo());
  drawGps();
  if(go&&gpsMatch)jumpKm(gpsMatch.n,gpsMatch.k);
@@ -263,7 +310,7 @@ async function loadGpsRoute(){
  if(gpsData)return gpsData;
  const embedded=$('embedded-gps-route');
  if(embedded)gpsData=JSON.parse(embedded.textContent);
- else {const r=await fetch('data/gps-route.json?v=0.33');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
+ else {const r=await fetch('data/gps-route.json?v=1.1');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
  return gpsData;
 }
 function finishGps(message){locate.disabled=false;locate.removeAttribute('aria-busy');gpsText(message)}
@@ -272,7 +319,7 @@ async function acceptGps(pos,req,withCity=gpsCityAllowed){
  gpsFix=pos;if(!gpsTest)gpsLastTimestamp=pos.timestamp;gpsCity=null;
  try{await loadGpsRoute()}catch(e){if(req===gpsRequest){gpsFix=null;finishGps('コース座標データを読み込めませんでした。')}return}
  if(req!==gpsRequest)return;
- locate.disabled=false;locate.removeAttribute('aria-busy');header.classList.add('compact');
+ locate.disabled=false;locate.removeAttribute('aria-busy');
  applyGps(true);
  if(withCity){
   try{if(!window.VisualLabGPS)throw Error('city module');const index=await VisualLabGPS.load();if(req!==gpsRequest)return;const city=index.locate(pos.coords.latitude,pos.coords.longitude);gpsCity=city.kind==='match'?city.label:city.kind==='ambiguous'?'行政区域の境界付近':'市区町村の対象範囲外';}
@@ -282,7 +329,7 @@ async function acceptGps(pos,req,withCity=gpsCityAllowed){
 }
 function clearGps(){
  ++gpsRequest;gpsCancel?.();gpsCancel=null;gpsFix=null;gpsMatch=null;gpsCity=null;gpsTest=false;
- locate.disabled=false;locate.removeAttribute('aria-busy');gpsResult.hidden=true;gpsBack.disabled=true;drawGps();schedule();
+ mutateHeader(()=>{locate.disabled=false;locate.removeAttribute('aria-busy');gpsResult.hidden=true;gpsBack.disabled=true;});drawGps();
 }
 function startGps(){
  clearGps();stopAuto();const req=gpsRequest;
@@ -295,14 +342,15 @@ locate.onclick=requestRealGps;
 if(gpsDebug){
  const template=$('gps-test-template');document.body.append(template.content.cloneNode(true));
  const testDialog=$('gps-test-dialog'),testSelect=$('gps-test-point');
+ testDialog.addEventListener('cancel',e=>{e.preventDefault();closeGpsDialog(testDialog)});
  HakoneGPS.testPoints.forEach((point,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=point.label;testSelect.append(o)});
  setText(locate.querySelector('span'),'GPSテスト');locate.setAttribute('aria-label','GPSテスト地点を選択');
  locate.onclick=()=>{stopAuto();testDialog.showModal()};
- $('gps-test-close').onclick=()=>testDialog.close();
- $('gps-test-real').onclick=()=>{testDialog.close();requestRealGps()};
+ $('gps-test-close').onclick=()=>closeGpsDialog(testDialog);
+ $('gps-test-real').onclick=()=>{closeGpsDialog(testDialog);requestRealGps()};
  $('gps-test-form').onsubmit=async e=>{
   e.preventDefault();const index=Number(testSelect.value),withCity=$('gps-test-city').checked;
-  testDialog.close();clearGps();stopAuto();gpsTest=true;const req=gpsRequest;
+  closeGpsDialog(testDialog);clearGps();stopAuto();gpsTest=true;const req=gpsRequest;
   locate.disabled=true;locate.setAttribute('aria-busy','true');gpsText('疑似座標を判定中…');
   try{
    const data=await loadGpsRoute();if(req!==gpsRequest)return;
@@ -312,12 +360,12 @@ if(gpsDebug){
   }catch(e){if(req===gpsRequest)finishGps('テスト地点の読み込みに失敗しました。')}
  };
 }
-$('gps-close').onclick=()=>gpsConsent.close();
-$('gps-city').onclick=()=>{gpsCityAllowed=true;gpsConsent.close();startGps()};
-$('gps-only').onclick=()=>{gpsCityAllowed=false;gpsConsent.close();startGps()};
+$('gps-close').onclick=()=>closeGpsDialog(gpsConsent);
+$('gps-city').onclick=()=>{gpsCityAllowed=true;closeGpsDialog(gpsConsent);startGps()};
+$('gps-only').onclick=()=>{gpsCityAllowed=false;closeGpsDialog(gpsConsent);startGps()};
 $('gps-clear').onclick=()=>{clearGps();locate.focus({preventScroll:true})};
 gpsBack.onclick=()=>{if(gpsMatch)jumpKm(gpsMatch.n,gpsMatch.k)};
-$('gps-reset').onclick=()=>{clearGps();gpsCityAllowed=null;$('gps-reset-note').textContent='次回は利用確認画面が表示されます。'};
+$('gps-reset').onclick=()=>{clearGps();gpsCityAllowed=null;$('gps-reset-note').textContent='次回は利用確認画面が表示されます。ブラウザの許可設定は変更していません。'};
 window.addEventListener('pagehide',()=>{if(locate.disabled)clearGps()});
 const dialog=$('distance-dialog'),jumpSection=$('jump-section'),jumpNumber=$('jump-number'),jumpRange=$('jump-range');
 let jumpMode='from';
@@ -354,7 +402,7 @@ $('jump-close').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 $('jump-form').onsubmit=e=>{e.preventDefault();const n=+jumpSection.value,max=sectionData(n).lengthKm,v=jumpValue();dialog.close();jumpKm(n,jumpMode==='from'?v:max-v)};
 function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
-let autoFrame=0,autoRunning=false,autoLast=0,autoY=0,autoRate=1;
+let autoFrame=0,autoRunning=false,autoLast=0,autoY=0,autoRate=1,autoAnchor=null;
 function stopAuto(){
  if(autoFrame)cancelAnimationFrame(autoFrame);
  autoFrame=0;autoRunning=false;autoLast=0;
@@ -367,19 +415,24 @@ function autoStep(now){
  if(!autoLast){autoLast=now;autoY=scrollY}
  if(scrollY>=end-1){stopAuto();return}
  const dt=Math.min(.05,(now-autoLast)/1000);autoLast=now;
- if(Math.abs(autoY-scrollY)>8)autoY=scrollY;
+ if(scrollY>autoY+8)autoY=scrollY;
  autoY=Math.min(end,autoY+stableHeight()*.135*autoRate*dt);
- window.scrollTo(0,autoY);
+ window.scrollTo({left:0,top:autoY,behavior:'instant'});
  if(autoY>=end-1){stopAuto();sync();return}
  autoFrame=requestAnimationFrame(autoStep);
 }
 function startAuto(){
  if(reduced.matches)return;
- stopAuto();autoRunning=true;autoLast=0;autoY=scrollY;
+ stopAuto();if(autoAnchor){restoreReading(autoAnchor);autoAnchor=null;}autoRunning=true;autoLast=0;autoY=scrollY;
  let b=$('auto-play');b.textContent='Ⅱ';b.setAttribute('aria-label','自動再生を一時停止');b.setAttribute('aria-pressed','true');b.title='一時停止';
  autoFrame=requestAnimationFrame(autoStep);
 }
-$('auto-play').onclick=()=>autoRunning?stopAuto():startAuto();
+// Avoid default mouse focus scrolling the sticky header into its original document position.
+header.addEventListener('pointerdown',e=>{if(e.target.closest('#auto-play')&&!autoRunning)autoAnchor=captureReading();else autoAnchor=null;});
+header.addEventListener('pointercancel',()=>{autoAnchor=null});
+header.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+$('auto-play').onclick=()=>{if(autoRunning){autoAnchor=null;stopAuto()}else startAuto()};
+
 $('auto-speed').onclick=()=>{autoRate=autoRate===1?2:autoRate===2?4:1;$('auto-speed').textContent=autoRate+'×';$('auto-speed').setAttribute('aria-label','再生速度 '+autoRate+'倍（変更）')};
 document.addEventListener('pointerdown',e=>{if(autoRunning&&!e.target.closest('#auto-play,#auto-speed'))stopAuto()},{passive:true});
 window.addEventListener('wheel',stopAuto,{passive:true});

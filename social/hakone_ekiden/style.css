@@ -414,3 +414,9 @@ html,body,header{overflow-anchor:none}
 .gps-test-checkbox{display:flex;align-items:center;gap:8px;min-height:36px;margin-bottom:8px;font-size:13px}
 .gps-test-checkbox input{width:18px;height:18px;accent-color:#203858}
 .gps-test-result #gps-status{color:#ffe2b6}
+
+/* v1.0 — lightweight, always-visible distance provenance. */
+.distance-source{display:block;font-size:10px;line-height:1.35;font-weight:500;color:#53686e;letter-spacing:0;overflow-wrap:anywhere}
+.roadside-point .distance-source{font-size:10px;margin-top:1px}
+.place-row .label .distance-source,.river-info .distance-source{max-width:100%}
+.stage-location .location-detail{overflow-wrap:anywhere;line-height:1.35}
