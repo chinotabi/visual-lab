@@ -249,6 +249,23 @@ function createStage(zone,def,reverse,opts){
  const dots=dist.landmarks.map(l=>{const x=xkm(l.km),y=py(profileAt((l.km-from)/(to-from)));return '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(l===peak?4:l.kind==='checkpoint'?3.5:2.6)+'" fill="'+(l===peak?'#b86446':l.kind==='checkpoint'?'#345571':'#718d79')+'" stroke="#fff" stroke-width="1"><title>'+l.name+' 約'+l.km+' km'+(l.elevationM?' 標高約'+l.elevationM+'m':'')+'</title></circle>'}).join('');
  const gridLines=(geo||sideRows)?(geo?[0,450,900]:[0,35,70]).map(h=>'<text x="35" y="'+fmt(py(h/(geo?900:SIDE_MAX))+3)+'" text-anchor="end" font-size="8.5" fill="#607470">'+h+'m</text>'+path('M'+x0+' '+fmt(py(h/(geo?900:SIDE_MAX)))+'H408','none','#788b782f',.7)).join(''):'';
  prof.innerHTML=regions+gridLines+'<path d="M'+x0+' 47L'+pd+'L408 47Z" fill="#c6d5bf" opacity=".7"/>'+path('M'+pd,'none','#5b7869',2)+path('M'+x0+' 48H408','none','#b5c0b4',1)+ticks+dots+'<line class="indicator" x1="12" y1="3" x2="12" y2="48" stroke="#b86446" stroke-width="1.5"/><circle class="profile-dot" cx="12" cy="47" r="4" fill="#b86446" stroke="#fff" stroke-width="1.1"/><text x="'+x0+'" y="65" font-size="11" fill="#37566b">'+from+' km</text><text x="408" y="65" font-size="11" text-anchor="end" fill="#37566b">'+to+' km</text>';
+ const gpsNS='http://www.w3.org/2000/svg';
+ const gpsRoad=document.createElementNS(gpsNS,'g');
+ gpsRoad.setAttribute('class','gps-road-marker');gpsRoad.setAttribute('display','none');
+ gpsRoad.innerHTML='<path d="M0 0L-7 -12H7Z" fill="#a83e38" stroke="#fff" stroke-width="1.4"/><circle cy="-16" r="9" fill="#a83e38" stroke="#fff" stroke-width="2"/><circle cy="-16" r="2.8" fill="#fff"/>';
+ svg.append(gpsRoad);
+ const gpsGraph=document.createElementNS(gpsNS,'g');
+ gpsGraph.setAttribute('display','none');gpsGraph.setAttribute('class','gps-graph-marker');
+ gpsGraph.innerHTML='<path d="M0 3V48" stroke="#a83e38" stroke-width="2" stroke-dasharray="3 2"/><circle r="5.8" fill="#fff" stroke="#a83e38" stroke-width="2.5"/>';
+ prof.append(gpsGraph);
+ let gpsKm=null;
+ function setGpsKm(k){
+   const next=Number.isFinite(k)&&k>=from&&k<=to?k:null;
+   if(next===gpsKm)return;
+   gpsKm=next;gpsGraph.setAttribute('display',next===null?'none':'inline');gpsRoad.setAttribute('display','none');
+   if(next!==null){const x=xkm(next),y=py(profileAt((next-from)/(to-from)));gpsGraph.setAttribute('transform','translate('+fmt(x)+' 0)');gpsGraph.querySelector('circle').setAttribute('cy',fmt(y))}
+   const prior=last;last=-1;render(prior<0?0:prior);
+ }
  let last=-1,lastKmText='',lastLandmarkKey='';
  // Fixed heading lookup provides identical runner orientation when revisiting a point.
  let heading=[];if(geo){let facing=reverse?-1:1;for(let k=from;k<=to+.021;k+=.02){let a=geoCamera(geoRows,k-.15),b=geoCamera(geoRows,k+.15),vx=(b[0]-a[0])/(Math.hypot(b[0]-a[0],b[1]-a[1])||1);if(Math.abs(vx)>.32)facing=vx<0?-1:1;heading.push(facing)}}
@@ -281,6 +298,13 @@ function createStage(zone,def,reverse,opts){
     mid.setAttribute('transform','translate('+fmt(-p*112)+' '+fmt((sample(curve,t)[1]-curve.a[0][1])*.06)+')');
    }
    run.setAttribute('transform','translate('+fmt(tx+pt[0]*zx)+' '+fmt(ty+pt[1]*z)+')');
+   if(gpsKm!==null){
+    const gp=geo?geoPoint(geoRows,gpsKm):sideRows?sidePoint(sideRows,gpsKm,from):sample(curve,reverse?1-clamp(((gpsKm-from)/(to-from)-.06)/.88):clamp(((gpsKm-from)/(to-from)-.06)/.88));
+    const gx=tx+gp[0]*zx,gy=ty+gp[1]*z;
+    // The marker is a fixed route coordinate, not the animated illustration runner.
+    gpsRoad.setAttribute('display',mix>.65&&gx>16&&gx<W-16&&gy>35&&gy<H-10?'inline':'none');
+    gpsRoad.setAttribute('transform','translate('+fmt(gx)+' '+fmt(gy)+')');
+   }
    // Ignore near-vertical heading jitter; change facing only on a sustained horizontal heading.
    let facing=geo?heading[Math.min(heading.length-1,Math.round((km-from)/.02))]:isSide?1:(vx<0?-1:1),lean=geo?clamp(vy*3,-3,3)*facing:clamp(vy*8,-8,8)*facing;
    shape.setAttribute('transform','scale('+facing+' 1) rotate('+fmt(lean)+')');
@@ -324,7 +348,7 @@ function createStage(zone,def,reverse,opts){
    if(opts.debug)zone.querySelector('.stage-debug').textContent='p='+p.toFixed(3)+' / '+(reverse?'reverse':'forward')+' / tangent='+vx.toFixed(2)+','+vy.toFixed(2);
  }
  render(0);
- return {zone,render,curve};
+ return {zone,render,curve,setGpsKm};
 }
 window.HakoneStage={createStage,catmull,sample,roadThrough};
 })();
