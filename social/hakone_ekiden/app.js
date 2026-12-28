@@ -2,9 +2,9 @@
 (async function(){
 const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let race,stageData,course;
-try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.30','data/stages.json?v=0.30','data/course-distance.json?v=0.30'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
-const header=$('header'), route=$('route'), selector=$('section-select'), debug=new URLSearchParams(location.search).has('debug'), reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
-let gpsData=null,gpsFix=null,gpsMatch=null,gpsCity=null,gpsCityAllowed=null,gpsCancel=null,gpsRequest=0,gpsLastTimestamp=0;
+try{if($('embedded-race')){race=JSON.parse($('embedded-race').textContent);stageData=JSON.parse($('embedded-stages').textContent);course=JSON.parse($('embedded-course-distance').textContent)}else{[race,stageData,course]=await Promise.all(['data/race.json?v=0.31','data/stages.json?v=0.31','data/course-distance.json?v=0.31'].map(async u=>{let r=await fetch(u);if(!r.ok)throw Error(u);return r.json()}))}}catch(err){$('route').textContent='データを読み込めませんでした。確認用HTMLをご利用ください。';console.error(err);return}
+const header=$('header'), route=$('route'), selector=$('section-select'), params=new URLSearchParams(location.search),gpsDebug=params.get('debug')==='1',debug=params.has('debug')&&!gpsDebug, reduced=matchMedia('(prefers-reduced-motion: reduce)');let dir='out',stages=[],frame=0,activeSections=[];
+let gpsData=null,gpsFix=null,gpsMatch=null,gpsCity=null,gpsCityAllowed=null,gpsCancel=null,gpsRequest=0,gpsLastTimestamp=0,gpsTest=false;
 function art(type,wide=false,reverse=false,label=''){return Roadside.art(type,wide,reverse,label)}
 const relayRules={2:'繰り上げ出発：先頭通過から10分超',3:'繰り上げ出発：先頭通過から10分超',4:'繰り上げ出発：先頭通過から15分超',5:'繰り上げ出発：先頭通過から15分超',6:'往路の首位との差が10分超なら一斉出発',7:'繰り上げ出発：先頭通過から20分超',8:'繰り上げ出発：先頭通過から20分超',9:'繰り上げ出発：先頭通過から20分超',10:'繰り上げ出発：先頭通過から20分超'};
 function relay(n,name){return '<div class="relay-wrap"><div class="relay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3H9L20 20 15 22Z" fill="#b86446"/><path d="M13 3H20L10 19 4 17Z" fill="#d68b6a"/></svg>'+esc(name)+' '+(n===1||n===6?'スタート':'中継所')+'</div>'+(relayRules[n]?'<div class="relay-rule">'+esc(relayRules[n])+'</div>':'')+'</div>'}
@@ -227,7 +227,7 @@ function jumpKm(n,k){
 // GPS projection does not change the simulated runner; only the viewing position.
 const locate=$('locate'),gpsResult=$('gps-result'),gpsBack=$('gps-return'),gpsConsent=$('gps-consent');
 function gpsText(status,detail=''){
- gpsResult.hidden=false;setText($('gps-status'),status);setText($('gps-detail'),detail);setText($('gps-city-label'),gpsCity||'');
+ gpsResult.hidden=false;gpsResult.classList.toggle('gps-test-result',gpsTest);setText($('gps-status'),(gpsTest?'【テスト】':'')+status);setText($('gps-detail'),detail);setText($('gps-city-label'),gpsCity||'');
  gpsBack.disabled=!gpsMatch;
  gpsBack.setAttribute('aria-label',gpsMatch?'取得した現在地へ移動：'+status:status);
  schedule();
@@ -241,11 +241,11 @@ function drawGps(){
  const a=+el.dataset.from,b=+el.dataset.anchor,c=+el.dataset.to;
  const p=k<=b?(b>a?.5*(k-a)/(b-a):0):.5+.5*(k-b)/(c-b||1);
  const mark=document.createElement('span');mark.className='course-gps-marker';mark.style.top=(reduced.matches?50:Math.max(0,Math.min(100,p*100)))+'%';
- mark.innerHTML='<i aria-hidden="true"></i><b>現在地</b>';mark.setAttribute('aria-label','現在地（推定）');
+ mark.innerHTML='<i aria-hidden="true"></i><b>'+(gpsTest?'テスト位置':'現在地')+'</b>';mark.setAttribute('aria-label',gpsTest?'テスト位置（推定）':'現在地（推定）');
  el.append(mark);
 }
 function fixInfo(){
- const {timestamp,coords}=gpsFix;return new Date(timestamp).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'測位・精度約'+Math.round(coords.accuracy)+'m';
+ const {timestamp,coords}=gpsFix;if(gpsTest)return '疑似座標・精度20m（仮定）';return new Date(timestamp).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'測位・精度約'+Math.round(coords.accuracy)+'m';
 }
 function applyGps(go){
  if(!gpsFix||!gpsData)return;
@@ -263,25 +263,25 @@ async function loadGpsRoute(){
  if(gpsData)return gpsData;
  const embedded=$('embedded-gps-route');
  if(embedded)gpsData=JSON.parse(embedded.textContent);
- else {const r=await fetch('data/gps-route.json?v=0.30');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
+ else {const r=await fetch('data/gps-route.json?v=0.31');if(!r.ok)throw Error('GPS route');gpsData=await r.json()}
  return gpsData;
 }
 function finishGps(message){locate.disabled=false;locate.removeAttribute('aria-busy');gpsText(message)}
-async function acceptGps(pos,req){
+async function acceptGps(pos,req,withCity=gpsCityAllowed){
  if(req!==gpsRequest)return;
- gpsFix=pos;gpsLastTimestamp=pos.timestamp;gpsCity=null;
+ gpsFix=pos;if(!gpsTest)gpsLastTimestamp=pos.timestamp;gpsCity=null;
  try{await loadGpsRoute()}catch(e){if(req===gpsRequest){gpsFix=null;finishGps('コース座標データを読み込めませんでした。')}return}
  if(req!==gpsRequest)return;
  locate.disabled=false;locate.removeAttribute('aria-busy');header.classList.add('compact');
  applyGps(true);
- if(gpsCityAllowed){
+ if(withCity){
   try{if(!window.VisualLabGPS)throw Error('city module');const index=await VisualLabGPS.load();if(req!==gpsRequest)return;const city=index.locate(pos.coords.latitude,pos.coords.longitude);gpsCity=city.kind==='match'?city.label:city.kind==='ambiguous'?'行政区域の境界付近':'市区町村の対象範囲外';}
   catch(e){if(req!==gpsRequest)return;gpsCity='市区町村を取得できませんでした'}
   if(req===gpsRequest)applyGps(false);
  }
 }
 function clearGps(){
- ++gpsRequest;gpsCancel?.();gpsCancel=null;gpsFix=null;gpsMatch=null;gpsCity=null;
+ ++gpsRequest;gpsCancel?.();gpsCancel=null;gpsFix=null;gpsMatch=null;gpsCity=null;gpsTest=false;
  locate.disabled=false;locate.removeAttribute('aria-busy');gpsResult.hidden=true;gpsBack.disabled=true;drawGps();schedule();
 }
 function startGps(){
@@ -290,7 +290,28 @@ function startGps(){
  locate.disabled=true;locate.setAttribute('aria-busy','true');gpsText('新しい現在地を測位中…（最大20秒）');
  gpsCancel=HakoneGPS.freshFix(navigator.geolocation,gpsLastTimestamp,s=>{if(req===gpsRequest)gpsText(s)},p=>{if(req===gpsRequest){gpsText('コース上の位置を判定中…');acceptGps(p,req)}},s=>{if(req===gpsRequest)finishGps(s)});
 }
-locate.onclick=()=>{if(!window.isSecureContext||!navigator.geolocation){finishGps('位置情報を利用できません。HTTPSのブラウザで開いてください。');return}if(gpsCityAllowed===null){stopAuto();gpsConsent.showModal()}else startGps()};
+function requestRealGps(){if(!window.isSecureContext||!navigator.geolocation){clearGps();finishGps('位置情報を利用できません。HTTPSのブラウザで開いてください。');return}if(gpsCityAllowed===null){stopAuto();gpsConsent.showModal()}else startGps()}
+locate.onclick=requestRealGps;
+if(gpsDebug){
+ const template=$('gps-test-template');document.body.append(template.content.cloneNode(true));
+ const testDialog=$('gps-test-dialog'),testSelect=$('gps-test-point');
+ HakoneGPS.testPoints.forEach((point,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=point.label;testSelect.append(o)});
+ setText(locate.querySelector('span'),'GPSテスト');locate.setAttribute('aria-label','GPSテスト地点を選択');
+ locate.onclick=()=>{stopAuto();testDialog.showModal()};
+ $('gps-test-close').onclick=()=>testDialog.close();
+ $('gps-test-real').onclick=()=>{testDialog.close();requestRealGps()};
+ $('gps-test-form').onsubmit=async e=>{
+  e.preventDefault();const index=Number(testSelect.value),withCity=$('gps-test-city').checked;
+  testDialog.close();clearGps();stopAuto();gpsTest=true;const req=gpsRequest;
+  locate.disabled=true;locate.setAttribute('aria-busy','true');gpsText('疑似座標を判定中…');
+  try{
+   const data=await loadGpsRoute();if(req!==gpsRequest)return;
+   const {fix,direction}=HakoneGPS.makeTestFix(data,index);
+   if(direction&&direction!==dir)build(direction,false);
+   await acceptGps(fix,req,withCity);
+  }catch(e){if(req===gpsRequest)finishGps('テスト地点の読み込みに失敗しました。')}
+ };
+}
 $('gps-close').onclick=()=>gpsConsent.close();
 $('gps-city').onclick=()=>{gpsCityAllowed=true;gpsConsent.close();startGps()};
 $('gps-only').onclick=()=>{gpsCityAllowed=false;gpsConsent.close();startGps()};

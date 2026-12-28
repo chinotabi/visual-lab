@@ -408,3 +408,9 @@ html,body,header{overflow-anchor:none}
 .gps-return span,.gps-return small{white-space:normal;overflow:visible;overflow-wrap:anywhere}
 .gps-return #gps-city-label{min-height:12px;margin-top:1px}
 .gps-return #gps-detail{margin-top:1px}
+
+/* v0.31 — visible only for ?debug=1 */
+.gps-test-select{display:block;width:100%;min-height:44px;padding:8px;border:1px solid #9cb0b8;border-radius:7px;background:#fffdf7;color:#203858;margin:5px 0 12px}
+.gps-test-checkbox{display:flex;align-items:center;gap:8px;min-height:36px;margin-bottom:8px;font-size:13px}
+.gps-test-checkbox input{width:18px;height:18px;accent-color:#203858}
+.gps-test-result #gps-status{color:#ffe2b6}
