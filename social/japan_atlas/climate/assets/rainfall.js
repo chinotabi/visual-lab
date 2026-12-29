@@ -16,7 +16,7 @@ function linkTo(hash){
 const allCities=[...baseCities,...extraCities];let cities=baseCities,applied=false,regionFilter='all',cityQuery='';
 const rainPath=()=>applied?'appliedRain':'overview',rainMax=()=>applied?800:350;
 function scaleNote(){return '共通の目盛：気温 −10〜35℃ ｜ 月降水量 0〜'+rainMax()+'mm'+(applied?'（多雨地点の尾鷲なども含む）':'')}
-function updateScaleNotes(){['listScale','compareScale','quizScale'].forEach(id=>$(id).textContent=scaleNote())}
+function updateScaleNotes(){['listScale','quizScale'].forEach(id=>$(id).textContent=scaleNote());$('compareScale').textContent=compareModeScale()}
 const groupName=c=>c.region.replace('の気候','');
 function filteredCities(search=false){return cities.filter(c=>(!applied||regionFilter==='all'||c.group===+regionFilter)&&(!search||!applied||!cityQuery||[c.name,c.station,c.pref,c.region,c.hint].some(x=>x.toLowerCase().includes(cityQuery.toLowerCase())))).sort((a,b)=>a.group-b.group||b.lat-a.lat)}
 
@@ -29,7 +29,7 @@ function appliedPins(){
  document.querySelectorAll('.extra-pin').forEach(el=>{el.onclick=()=>choose(+el.dataset.city);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(+el.dataset.city)}}});
 }
 function pins(){ if(applied){appliedPins();return} $('pins').innerHTML=cities.map((c,i)=>{let x=i===5?(c.lon-122)*10+21:(c.lon-128)*20.8+32,y=i===5?(30.5-c.lat)*13+32:(46.2-c.lat)*23;let [dx,dy]=pinOffsets[i];return '<g class="pin" data-city="'+i+'" role="button" tabindex="0" aria-label="'+c.name+' '+c.region+'"><line x1="'+x+'" y1="'+y+'" x2="'+(x+dx*.7)+'" y2="'+(y+dy*.7)+'"/><circle class="hit" cx="'+x+'" cy="'+y+'" r="15"/><circle class="outer" cx="'+x+'" cy="'+y+'" r="10"/><circle cx="'+x+'" cy="'+y+'" r="6.6" fill="'+c.color+'" stroke="#fff" stroke-width="1.4"/><text text-anchor="'+(dx<0?'end':'start')+'" x="'+(x+dx)+'" y="'+(y+dy+4)+'">'+c.name+'</text></g>'}).join('');document.querySelectorAll('.pin').forEach(el=>{el.addEventListener('click',()=>choose(+el.dataset.city));el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(+el.dataset.city)}})})}
-let listEvidence=false,mapEvidence=true,mapSeason=false,compareMonth=-1,compareExtremes=true,compareSeason=false;
+let listEvidence=false,mapEvidence=true,mapSeason=false,compareMonth=-1,compareExtremes=true,compareSeason=false,compareMode='rain';
 const extremes=c=>({cold:c.t.indexOf(Math.min(...c.t)),hot:c.t.indexOf(Math.max(...c.t))});
 const winter=[11,0,1],summer=[5,6,7],autumn=[8,9],avg=(values,months)=>months.reduce((sum,m)=>sum+values[m],0)/months.length;
 const seasonColors={win:'#b9d2e1',rain:'#a9d6c5',storm:'#e7c9a2'};
@@ -98,14 +98,54 @@ function metrics(c){return '<div><label>年平均気温</label><div class="numbe
 function choose(i){if(!cities[i])i=0;selected=i;if(applied){$('mapCity').value=String(i);appliedPins()}const c=cities[i];$('cityName').textContent=c.name;$('stationName').textContent='気象観測地点：'+c.station+'（'+c.pref+'）';$('cityRegion').textContent=c.region;$('metrics').innerHTML=metrics(c);$('insight').innerHTML='<strong>気候の特徴</strong>'+c.desc;document.querySelectorAll('[data-city]').forEach(el=>{let on=+el.dataset.city===i;el.classList.toggle('active',on);el.setAttribute('aria-pressed',on)});$('monthlyTable').innerHTML='<table class="data-table"><thead><tr><th scope="col">月</th><th scope="col">平均気温（℃）</th><th scope="col">降水量（mm）</th></tr></thead><tbody>'+c.t.map((t,m)=>'<tr><th scope="row">'+(m+1)+'月</th><td>'+fmt(t)+'</td><td>'+fmt(c.p[m])+'</td></tr>').join('')+'</tbody></table>';drawMonth()}
 function drawMonth(){const c=cities[selected];$('mainChart').innerHTML=chart(c,month,{evidence:mapEvidence?pointEvidence(c):null,season:mapSeason});$('mapLayers').innerHTML=(mapEvidence?evidenceNote(c):'')+(mapSeason?seasonLegend(c):'');$('monthLabel').textContent=(month+1)+'月';$('monthRead').textContent=(month+1)+'月　平均気温 '+fmt(c.t[month])+' ℃ ｜ 降水量 '+fmt(c.p[month])+' mm'}
 function validCity(v){return /^\d+$/.test(v)&&+v<cities.length}
+
+const comparePalette=['#286f9a','#bd633b','#477e61'];
+const compareDashes=['','8 4','2 4'];
+function compareModeScale(){return compareMode==='temp'?'共通の目盛：月平均気温 −10〜35℃':compareMode==='precip'?'共通の目盛：月降水量 0〜'+rainMax()+'mm'+(applied?'（尾鷲なども同じ目盛）':''):scaleNote()}
+function comparisonOverlay(group,mode){
+ const temp=mode==='temp',W=440,H=254,L=40,R=424,T=18,B=218,dx=(R-L)/12,xx=m=>L+dx*(m+.5),min=temp?-10:0,max=temp?35:rainMax(),y=v=>B-(v-min)/(max-min)*(B-T),key=temp?'t':'p',unit=temp?'℃':'mm';
+ let o='<svg class="chart overlay-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+group.map(c=>c.name).join('、')+'の月別'+(temp?'平均気温比較':'降水量比較')+'">';
+ if(compareMonth>=0)o+='<rect class="compare-overlay-highlight" x="'+(L+dx*compareMonth)+'" y="'+T+'" width="'+dx+'" height="'+(B-T)+'" rx="2" fill="#e6eddf"/>';
+ const step=temp?5:applied?100:50;
+ for(let v=min;v<=max;v+=step){o+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="'+(temp&&v===0?'#799497':'#dce4df')+'" stroke-width="'+(temp&&v===0?1.4:1)+'" '+(temp&&v===0?'stroke-dasharray="4 3"':'')+'/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'}
+ o+='<text x="4" y="11">'+unit+'</text><path d="M'+L+' '+T+'V'+B+'H'+R+'" fill="none" stroke="#819591"/>';
+ group.forEach((c,i)=>{
+  const color=comparePalette[i],dash=compareDashes[i];
+  if(temp){
+   o+='<path class="compare-series-line" data-series="'+i+'" d="M'+c.t.map((v,m)=>xx(m)+','+y(v)).join(' L')+'" fill="none" stroke="'+color+'" stroke-width="2.8" '+(dash?'stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round" stroke-linejoin="round"/>';
+   c.t.forEach((v,m)=>{let r=compareMonth===m?4.3:2.5;o+='<circle class="compare-series-point" cx="'+xx(m)+'" cy="'+y(v)+'" r="'+r+'" fill="'+color+'" stroke="#fffefa" stroke-width="0.8"><title>'+c.name+' '+(m+1)+'月 '+fmt(v)+'℃</title></circle>'});
+   if(compareExtremes){const e=extremes(c);[e.cold,e.hot].forEach(m=>o+='<circle class="extreme-mark overlay-extreme" cx="'+xx(m)+'" cy="'+y(c.t[m])+'" r="6" style="stroke:'+color+';fill:none"><title>'+c.name+' '+(m===e.cold?'最寒月':'最暖月')+'</title></circle>')}
+  }else{
+   const bw=(dx*.84)/group.length;
+   c.p.forEach((v,m)=>{const x=xx(m)-dx*.42+i*bw+.6,yp=y(v);o+='<rect class="compare-series-bar" data-series="'+i+'" x="'+x+'" y="'+yp+'" width="'+Math.max(1,bw-1.2)+'" height="'+(B-yp)+'" fill="'+color+'" rx="1"><title>'+c.name+' '+(m+1)+'月 '+fmt(v)+'mm</title></rect>'})
+  }
+ });
+ for(let m=0;m<12;m++)o+='<text x="'+xx(m)+'" y="'+(B+17)+'" text-anchor="middle" '+(compareMonth===m?'style="fill:#1b514d;font-weight:800"':'')+'>'+(m+1)+'</text>';
+ o+='<text x="'+((L+R)/2)+'" y="'+(H-3)+'" text-anchor="middle">月</text></svg>';
+ return o;
+}
+function renderComparisonOverlay(group){
+ const temp=compareMode==='temp',unit=temp?'℃':'mm',selectedMonth=compareMonth>=0;
+ const summary=selectedMonth?(compareMonth+1)+'月の'+(temp?'平均気温':'降水量'):(temp?'年平均気温':'年間降水量');
+ const cards=group.map((c,i)=>{
+  const value=selectedMonth?(temp?c.t[compareMonth]:c.p[compareMonth]):temp?c.annualT:c.annualP;
+  const swatch=temp?'<svg viewBox="0 0 32 12" aria-hidden="true"><path d="M2 6H30" fill="none" stroke="'+comparePalette[i]+'" stroke-width="3" '+(compareDashes[i]?'stroke-dasharray="'+compareDashes[i]+'"':'')+'/><circle cx="16" cy="6" r="3" fill="'+comparePalette[i]+'" stroke="white"/></svg>':'<svg viewBox="0 0 32 12" aria-hidden="true"><rect x="8" y="1" width="16" height="10" rx="1.5" fill="'+comparePalette[i]+'"/></svg>';
+  const detail=temp&&compareExtremes?'<small>最寒月 '+(extremes(c).cold+1)+'月 '+fmt(c.t[extremes(c).cold])+'℃<br>最暖月 '+(extremes(c).hot+1)+'月 '+fmt(c.t[extremes(c).hot])+'℃</small>':'';
+  return '<div class="overlay-value"><div class="overlay-key">'+swatch+'<b>'+('ABC'[i])+' '+c.name+'</b></div><strong>'+num(value)+' <small>'+unit+'</small></strong>'+detail+'</div>'
+ }).join('');
+ const season=compareSeason?'<div class="overlay-season"><h4>都市別の季節の注釈</h4>'+group.map(c=>'<div><b>'+c.name+'</b>'+seasonLegend(c)+'</div>').join('')+'</div>':'';
+ return '<div class="card overlay-panel"><h3>'+(temp?'月平均気温を重ねて比較':'月降水量を並べて比較')+'</h3><div class="overlay-values '+(group.length===2?'two':'')+'"><p>'+summary+'</p>'+cards+'</div>'+comparisonOverlay(group,compareMode)+(temp&&compareExtremes?'<p class="caption overlay-footnote">大きな輪は各都市の最暖月・最寒月です。</p>':!temp?'<p class="caption overlay-footnote">各月の棒は左から都市'+(group.length===2?' A・B':' A・B・C')+' の順です。</p>':'')+season+'</div>';
+}
+
 function compare(){
  const ids=['a','b','c'], picked=ids.map(id=>$(id).value),used=new Set();
  for(let i=0;i<3;i++){let v=picked[i];if(i===2&&(!validCity(v)||used.has(v)))v='';else if(i<2&&(!validCity(v)||used.has(v)))v=cities.map((_,j)=>String(j)).find(x=>!used.has(x));picked[i]=v;$(ids[i]).value=v;if(v!=='')used.add(v)}
  ids.forEach((id,i)=>Array.from($(id).options).forEach(o=>o.disabled=o.value!==''&&picked.some((v,j)=>j!==i&&v===o.value)));
  const group=picked.filter(v=>v!=='').map(v=>cities[+v]);
- $('compareGrid').classList.toggle('three',group.length===3);
- $('compareGrid').innerHTML=group.map(c=>'<div class="card"><div class="tag">'+c.region+'</div><h3>'+c.name+'</h3><div class="legend"><span><i></i>降水量</span><span><i class="linekey"></i>気温</span></div>'+chart(c,compareMonth,{extremes:compareExtremes,season:compareSeason})+(compareMonth>=0?'<div class="compare-month-value">'+(compareMonth+1)+'月 ｜ '+fmt(c.t[compareMonth])+'℃・'+fmt(c.p[compareMonth])+' mm</div>':'')+(compareExtremes?'<p class="caption">最寒月 '+(extremes(c).cold+1)+'月 '+fmt(c.t[extremes(c).cold])+'℃ ／ 最暖月 '+(extremes(c).hot+1)+'月 '+fmt(c.t[extremes(c).hot])+'℃</p>':'')+(compareSeason?seasonLegend(c):'')+'<div class="metrics">'+metrics(c)+'</div><p class="small">'+c.hint+'</p></div>').join('');
- $('compareStudy').textContent=compareMonth<0?'月を選ぶと全都市の同じ月が強調されます。':(compareMonth+1)+'月を同時に比較：最高と最低の気温差 '+fmt(Math.max(...group.map(c=>c.t[compareMonth]))-Math.min(...group.map(c=>c.t[compareMonth])))+'℃。';
+ $('compareGrid').classList.toggle('three',group.length===3&&compareMode==='rain');$('compareGrid').classList.toggle('overlay-mode',compareMode!=='rain');
+ $('compareModeRain').setAttribute('aria-pressed',compareMode==='rain');$('compareModeTemp').setAttribute('aria-pressed',compareMode==='temp');$('compareModePrecip').setAttribute('aria-pressed',compareMode==='precip');$('compareExtremes').hidden=compareMode==='precip';$('compareScale').textContent=compareModeScale();
+ $('compareGrid').innerHTML=compareMode!=='rain'?renderComparisonOverlay(group):group.map(c=>'<div class="card"><div class="tag">'+c.region+'</div><h3>'+c.name+'</h3><div class="legend"><span><i></i>降水量</span><span><i class="linekey"></i>気温</span></div>'+chart(c,compareMonth,{extremes:compareExtremes,season:compareSeason})+(compareMonth>=0?'<div class="compare-month-value">'+(compareMonth+1)+'月 ｜ '+fmt(c.t[compareMonth])+'℃・'+fmt(c.p[compareMonth])+' mm</div>':'')+(compareExtremes?'<p class="caption">最寒月 '+(extremes(c).cold+1)+'月 '+fmt(c.t[extremes(c).cold])+'℃ ／ 最暖月 '+(extremes(c).hot+1)+'月 '+fmt(c.t[extremes(c).hot])+'℃</p>':'')+(compareSeason?seasonLegend(c):'')+'<div class="metrics">'+metrics(c)+'</div><p class="small">'+c.hint+'</p></div>').join('');
+ $('compareStudy').textContent=compareMonth<0?'月を選ぶと全都市の同じ月が強調されます。':(compareMonth+1)+'月を同時に比較：最大と最小の'+(compareMode==='precip'?'降水量の差 '+fmt(Math.max(...group.map(c=>c.p[compareMonth]))-Math.min(...group.map(c=>c.p[compareMonth])))+'mm。':'気温差 '+fmt(Math.max(...group.map(c=>c.t[compareMonth]))-Math.min(...group.map(c=>c.t[compareMonth])))+'℃。');
  const rows=[['年平均気温（℃）',c=>c.annualT,fmt],['年間降水量（mm）',c=>c.annualP,num],['年較差（℃）',range,fmt]];
  $('compareFacts').innerHTML='<table><thead><tr><th scope="col">指標</th>'+group.map(c=>'<th scope="col">'+c.name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,fn,f])=>'<tr><th scope="row">'+label+'</th>'+group.map(c=>'<td>'+f(fn(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table><div class="insight"><strong>選択都市間の差</strong>年平均気温：'+fmt(Math.max(...group.map(c=>c.annualT))-Math.min(...group.map(c=>c.annualT)))+' ℃<br>年間降水量：'+num(Math.max(...group.map(c=>c.annualP))-Math.min(...group.map(c=>c.annualP)))+' mm</div>';
 }
@@ -165,6 +205,7 @@ $('listEvidence').onclick=()=>{listEvidence=!listEvidence;$('listEvidence').setA
 $('mapEvidence').onclick=()=>{mapEvidence=!mapEvidence;$('mapEvidence').setAttribute('aria-pressed',mapEvidence);drawMonth()};
 $('mapSeason').onclick=()=>{mapSeason=!mapSeason;$('mapSeason').setAttribute('aria-pressed',mapSeason);drawMonth()};
 $('compareMonth').innerHTML='<option value="-1">全月</option>'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+(i+1)+'月</option>').join('');$('compareMonth').value='-1';$('compareMonth').onchange=()=>{compareMonth=+$('compareMonth').value;compare()};
+[['compareModeRain','rain'],['compareModeTemp','temp'],['compareModePrecip','precip']].forEach(([id,mode])=>$(id).onclick=()=>{compareMode=mode;compare()});
 $('compareExtremes').onclick=()=>{compareExtremes=!compareExtremes;$('compareExtremes').setAttribute('aria-pressed',compareExtremes);compare()};
 $('compareSeason').onclick=()=>{compareSeason=!compareSeason;$('compareSeason').setAttribute('aria-pressed',compareSeason);compare()};
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const [a,bv,m]=b.dataset.preset.split(',');$('a').value=a;$('b').value=bv;$('c').value='';compareMonth=+m;$('compareMonth').value=m;compare()});
@@ -191,7 +232,7 @@ results+=gs.map(g=>'<a class="result" href="'+linkTo('#/climate')+'"><div class=
 $('searchResults').innerHTML=results||'<p class="small" style="padding:8px 0">一致するテーマがありません。別の言葉で検索してください。</p>'}
 $('search').oninput=searchNow;$('clearSearch').onclick=()=>{$('search').value='';searchNow();$('search').focus()};
 function switchScope(next){
- if(next===applied)return;applied=next;cities=applied?allCities:baseCities;selected=0;regionFilter='all';cityQuery='';$('cityQuery').value='';compareMonth=-1;$('compareMonth').value='-1';quizMode='city';
+ if(next===applied)return;applied=next;cities=applied?allCities:baseCities;selected=0;regionFilter='all';cityQuery='';$('cityQuery').value='';compareMonth=-1;compareMode='rain';$('compareMonth').value='-1';quizMode='city';
  const options='<option value="all">すべての気候区分</option>'+baseCities.map((c,i)=>'<option value="'+i+'">'+c.region+'</option>').join('');
  ['regionList','regionRank','regionHeat'].forEach(id=>{$(id).innerHTML=options;$(id).value='all'});
  const selectOptions=cities.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
@@ -222,7 +263,7 @@ function renderRead(){
  $('readLead').textContent=applied?'同じ日本でも、海や山、緯度の違いによって気候はさまざま。気になる疑問を選び、雨温図を比べて確かめよう。':'雪の街、内陸の盆地、温暖な南の島。6つの風景をたどり、気温と降水量から土地の特徴を読み解こう。';
  $('storyGrid').innerHTML=(applied?discoveryStories:basicStories).map(s=>{
  const m=storyMetric[s.metric], group=(s.cities||[]).map(i=>allCities[i]), c=allCities[s.city];
- let top=(s.artFile?'<img class="story-art" width="640" height="278" src="'+(window.ATLAS_ROOT||'./')+s.artFile+'?v=0.11" alt="'+s.artAlt+'">':s.art);
+ let top=(s.artFile?'<img class="story-art" width="640" height="278" src="'+(window.ATLAS_ROOT||'./')+s.artFile+'?v=0.12" alt="'+s.artAlt+'">':s.art);
  let detail=applied?'<div class="story-comparison '+(group.length===2?'two':'')+'"><div class="story-metric-title">'+m.label+'（'+m.unit+'）</div>'+group.map(c=>'<div class="story-value"><span>'+c.name+'</span><b>'+storyNumber(s.metric,c)+'</b></div>').join('')+'</div>':'<div class="story-fact">'+m.label+'<strong>'+storyNumber(s.metric,c)+'</strong> '+m.unit+'</div>';
  let cityLabel=applied?'':c.region;
  let actions=(applied?'':'<a class="primary" href="'+linkTo('#/climate/'+rainPath()+'/map/'+s.city)+'">雨温図を見る ›</a>')+'<a class="'+(applied?'primary':'')+'" href="'+storyCompare(s)+'">雨温図で比べる ›</a>';
@@ -235,7 +276,7 @@ function renderRead(){
 function storyPreset(bits){
  const ids=(bits[3]||'').split(',');if(ids.length<2||ids.length>3||ids.some(x=>!/^\d+$/.test(x)||!validCity(x))||new Set(ids).size!==ids.length)return;
  ['a','b','c'].forEach((id,i)=>$(id).value=ids[i]||'');
- const m=Number(bits[4]);compareMonth=Number.isInteger(m)&&m>=-1&&m<=11?m:-1;$('compareMonth').value=String(compareMonth);compare();
+ compareMode='rain';const m=Number(bits[4]);compareMonth=Number.isInteger(m)&&m>=-1&&m<=11?m:-1;$('compareMonth').value=String(compareMonth);compare();
 }
 
 const rainViews={read:'rainRead',list:'rainList',map:'overview',compare:'compare',heat:'heat',rank:'rainRank',quiz:'quiz'};
