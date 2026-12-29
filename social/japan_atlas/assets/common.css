@@ -139,3 +139,44 @@ header .sub:empty{display:none}
 .overlay-footnote{margin:3px 0 0}.overlay-season{border-top:1px solid var(--line);margin:12px 0 0;padding:10px 0 0}
 .overlay-season h4{margin:0 0 8px}.overlay-season>div{padding:5px 0}
 @media(max-width:420px){.overlay-value{padding:7px 5px}.overlay-key{font-size:12px}.overlay-key svg{width:20px}.overlay-value>strong{font-size:19px}.overlay-value>small{font-size:10px}.overlay-panel{padding:10px 8px}}
+
+/* v1.0 release: compact navigation, search, accessible labels */
+.upcoming{margin:24px 0 4px;padding-top:15px;border-top:1px solid var(--line)}
+.upcoming h3{margin:0 0 3px}.upcoming p{color:var(--muted);font-size:13px;margin:0 0 10px}
+.upcoming ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.upcoming li{color:#536963;background:#e9eee7;border:1px solid #d5ded3;border-radius:5px;padding:5px 9px;font-size:12px}
+.rain-title-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}
+.rain-title-row .pagelevel{margin:0}.rain-title-row h2{margin:0}
+.rain-head .lead{margin-top:3px}
+.result-group{font-size:12px;color:var(--muted);margin:8px 0 0;padding:5px 0}
+.city-result{display:flex;align-items:center;gap:8px;min-width:0}
+.result-city-main{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-decoration:none;color:var(--ink)}
+.result-city-main .tile-text{min-width:0}.result-city-main .tile-arrow{margin-left:auto}
+.city-result-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:none}
+.city-result-links a{font-size:12px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid #bdcfc5;border-radius:6px;text-decoration:none;font-weight:700;color:var(--teal)}
+.result .tile-text p{margin:2px 0;font-size:12px}
+.footer-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 18px;margin:0 0 9px}
+.footer-links a{font-size:13px;line-height:1.6;display:inline-flex;align-items:center;min-height:44px}
+.chart text{fill:#354f4e;font-size:12px;font-weight:500}
+.rain-mini .chart text{font-size:10.5px}
+.overlay-chart text{font-size:13px}
+.map .pin text{font-size:14px;stroke-width:3.5px}
+@media(max-width:700px){
+ header.compact{padding:10px 12px}
+ header.compact .home-brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ header.compact .brand{font-size:9px;letter-spacing:.035em}
+ header.compact h1{font-size:20px;line-height:1.2;margin:0}
+ header.compact .sub{display:none}
+ .breadcrumb{padding:5px 10px;gap:5px;line-height:1.3}
+ .breadcrumb.content-crumb span:last-child,.breadcrumb.content-crumb span:nth-last-child(2){display:none}
+ main{padding-top:8px}
+ .rain-head{padding:0 0 6px}.rain-head h2{font-size:21px}
+ .rain-head .lead{font-size:12px}
+ .rain-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:3px 0 6px;margin:0 0 9px}
+ .rain-nav a[data-rain=read]{grid-column:auto}
+ .rain-nav a[data-rain=quiz]{grid-column:span 2}
+ .rain-nav a{font-size:12px;min-height:44px;line-height:1.1;padding:3px 1px}
+ .map .pin text{font-size:15px}
+ .result-city-main .tile-arrow{display:none}
+}
+@media(max-width:375px){header.compact .home-brand{gap:3px 8px}.rain-nav a{font-size:11px}.city-result-links a{padding:0 7px}.city-result-links{gap:3px}}

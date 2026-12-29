@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="日本の6つの気候と全国30都市の雨温図を、地図・比較・ヒートマップ・クイズで学ぶ。"><title>日本の6つの気候｜日本地理アトラス</title>
-<link rel="canonical" href="https://chinotabi.github.io/visual-lab/social/japan_atlas/climate/rain_basic/"><meta property="og:title" content="日本の6つの気候｜日本地理アトラス"><meta property="og:type" content="website"><meta property="og:image" content="https://chinotabi.github.io/visual-lab/social/japan_atlas/assets/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://chinotabi.github.io/visual-lab/social/japan_atlas/climate/rain_basic/"><meta property="og:description" content="日本の6つの気候と全国30都市の雨温図を地図とグラフで学ぶ。"><link rel="stylesheet" href="../../assets/common.css?v=0.12"></head><body>
+<link rel="canonical" href="https://chinotabi.github.io/visual-lab/social/japan_atlas/climate/rain_basic/"><meta property="og:title" content="日本の6つの気候｜日本地理アトラス"><meta property="og:type" content="website"><meta property="og:image" content="https://chinotabi.github.io/visual-lab/social/japan_atlas/assets/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://chinotabi.github.io/visual-lab/social/japan_atlas/climate/rain_basic/"><meta property="og:description" content="日本の6つの気候と全国30都市の雨温図を地図とグラフで学ぶ。"><link rel="stylesheet" href="../../assets/common.css?v=1.0"></head><body>
 <header id="header"><a class="home-brand" href="#/"><div class="brand">Visual Lab Social</div><h1>日本地理アトラス</h1></a><div class="sub" id="headerSub"></div><div class="edition" id="headerEdition">地図とデータで、日本を読み解く。</div></header>
 <div id="breadcrumb" class="breadcrumb" hidden></div>
 <main><noscript><p class="card">雨温図や検索を利用するにはJavaScriptを有効にしてください。</p></noscript>
@@ -8,7 +8,7 @@
  <div class="portalIntro"><div><h2>日本の地理を探究する</h2><p>気候を入口に、地図・グラフ・データから日本の地理を学ぼう。</p></div></div>
  <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="テーマ・地名で検索（例：雨温図、札幌）" aria-label="アトラス全体を検索"><button id="clearSearch" class="clearsearch" aria-label="検索をクリア" hidden>×</button></div>
  <div id="searchArea" hidden><h3 id="searchHeading" aria-live="polite">検索結果</h3><div id="searchResults" class="search-results"></div></div>
- <div id="genreArea"><h3>ジャンルを選ぶ</h3><div id="genreGrid" class="genre-grid"></div></div>
+ <div id="genreArea"><h3>ジャンルを選ぶ</h3><div id="genreGrid" class="genre-grid"></div><div class="upcoming" aria-labelledby="upcomingTitle"><h3 id="upcomingTitle">今後のテーマ</h3><p>気候編からスタート。地形や人口、産業なども順次追加予定です。</p><ul><li>地形</li><li>人口・都市</li><li>農業</li><li>水産業</li><li>工業</li><li>資源・エネルギー</li><li>交通・貿易</li><li>地方別地理</li></ul></div></div>
 </section>
 <section id="climateHome" class="route-view" hidden>
  <div class="portalIntro"><div><h2>気候編</h2><p>6つの気候区分と全国30都市の雨温図を、実際の気象データから学ぶ。</p></div></div>
@@ -16,10 +16,10 @@
  <div id="contentGrid" class="content-grid"></div>
  <p class="caption">気象庁の1991〜2020年平年値を使用。代表6都市（基礎）と特徴的な30都市（応用）を収録。</p>
 </section>
-<div id="contentRoute" hidden><div class="pagelevel" id="activeLevel"></div>
+<div id="contentRoute" hidden>
 
 <div id="rainHead" hidden>
- <div class="rain-head"><h2 id="rainTitle">日本の6つの気候</h2><p class="lead" id="rainSubtitle">代表6都市｜1991〜2020年平年値</p></div>
+ <div class="rain-head"><div class="rain-title-row"><h2 id="rainTitle">日本の6つの気候</h2><div class="pagelevel" id="activeLevel"></div></div><p class="lead" id="rainSubtitle">代表6都市｜1991〜2020年平年値</p></div>
  <nav id="rainNav" class="rain-nav" aria-label="雨温図の学習メニュー">
  <a data-rain="read" href="#/climate/overview/read">コラム</a><a data-rain="list" href="#/climate/overview/list">雨温図一覧</a><a data-rain="map" href="#/climate/overview/map">日本地図</a><a data-rain="compare" href="#/climate/overview/compare">都市比較</a><a data-rain="heat" href="#/climate/overview/heat">ヒートマップ</a><a data-rain="rank" href="#/climate/overview/rank">ランキング</a><a data-rain="quiz" href="#/climate/overview/quiz">クイズ</a>
  </nav>
@@ -53,5 +53,5 @@
 
 <div class="back-links"><a href="#/climate">‹ 気候編の目次</a><a href="#/">アトラス全体へ ›</a></div></div>
 <details class="sources" id="sources" hidden><summary>データ・地図の出典とご利用にあたって</summary><p>気象庁「過去の気象データ検索」1991〜2020年平年値（年・月ごとの値）。掲載値は原表の値。年平均気温・年間降水量は年の公表値、年較差は月平均気温から算出。月別値の丸めにより年間合計と差が生じる場合があります。</p><p>全国30か所の気象観測地点の平年値を掲載しています。都市名は学習上の表示名であり、観測地点名と異なる場合があります（例：上越〔高田〕の観測地点名は高田）。</p><ul id="sourceList"></ul><p>季節の注釈：気象庁「<a href="https://www.jma.go.jp/jma/kishou/know/kisetsu_riyou/tenkou/gaisetu.html" target="_blank" rel="noopener noreferrer">日本の天候の概説</a>」「<a href="https://www.jma.go.jp/jma/kishou/know/faq/faq33.html" target="_blank" rel="noopener noreferrer">梅雨について</a>」「<a href="https://www.jma.go.jp/jma/kishou/know/typhoon/1-4.html" target="_blank" rel="noopener noreferrer">台風の発生、接近、上陸、経路</a>」「<a href="https://www.data.jma.go.jp/okinawa/data/kiko/report/2022_all.pdf" target="_blank" rel="noopener noreferrer">沖縄地方の気候</a>」を参照。色帯は月単位の学習上の目安であり、月降水量を原因別に分けたものではありません。</p><p>コラムの参考資料：気象庁「<a href="https://www.jma.go.jp/jma/kishou/know/kisetsu_riyou/tenkou/Average_Climate_Japan.html" target="_blank" rel="noopener noreferrer">日本の気候</a>」、津地方気象台「<a href="https://www.data.jma.go.jp/tsu/knowledge/characteristics.html" target="_blank" rel="noopener noreferrer">三重県の気候特性</a>」、釧路地方気象台「<a href="https://www.data.jma.go.jp/kushiro/bosai/season/KushiroSummer.html" target="_blank" rel="noopener noreferrer">釧路地方の夏</a>」。風景・地形の図解は独自制作の模式イラストです。</p><p>地図：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> の地理データを使用・加工（<a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">パブリックドメイン・利用条件</a>）。元データの版番号は未記録。学習用に簡略化・配置調整した概略図（南西諸島は別枠）であり、領域や行政界、気候区分の境界を厳密に示すものではありません。</p><p>気候区分は学校地理で用いる代表的な分類。区分内にも地域差があります。季節風図解・解説・クイズは独自制作。現況の気象情報や気候予測ではありません。</p></details>
-</main><footer>Visual Lab Social ｜ 日本地理アトラス ｜ v0.12</footer>
-<script>window.ATLAS_ENTRY="#/climate/overview";window.ATLAS_ROOT="../../";</script><script src="../../climate/assets/japan-map.js?v=0.12"></script><script src="../../climate/data/cities.js?v=0.12"></script><script src="../../data/contents.js?v=0.12"></script><script>document.getElementById("mapMount").innerHTML=japanMapMarkup;</script><script src="../../climate/data/stories.js?v=0.12"></script><script src="../../climate/assets/rainfall.js?v=0.12"></script></body></html>
+</main><footer><div class="footer-links"><a href="#/">日本地理アトラス TOP</a><a href="https://chinotabi.github.io/visual-lab/basic/">Visual Lab 作品一覧</a><a href="https://note.com/chi_no_tabi">知の旅（note）</a></div><div>Visual Lab Social ｜ 日本地理アトラス ｜ v1.0</div></footer>
+<script>window.ATLAS_ENTRY="#/climate/overview";window.ATLAS_ROOT="../../";</script><script src="../../climate/assets/japan-map.js?v=1.0"></script><script src="../../climate/data/cities.js?v=1.0"></script><script src="../../data/contents.js?v=1.0"></script><script>document.getElementById("mapMount").innerHTML=japanMapMarkup;</script><script src="../../climate/data/stories.js?v=1.0"></script><script src="../../climate/assets/rainfall.js?v=1.0"></script></body></html>

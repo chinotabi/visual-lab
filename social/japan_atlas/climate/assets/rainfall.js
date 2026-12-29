@@ -25,7 +25,7 @@ let selected=0,month=0,heatMode='t',season='winter',paused=false;
 const svgNS='http://www.w3.org/2000/svg';
 const pinOffsets=[[18,-4],[-33,-15],[23,19],[-43,15],[-32,-15],[17,13]];
 function appliedPins(){
- $('pins').innerHTML=cities.map((c,i)=>{let inset=c.group===5,x=inset?(c.lon-122)*10+21:(c.lon-128)*20.8+32,y=inset?(30.5-c.lat)*13+32:(46.2-c.lat)*23;let on=i===selected;return '<g class="pin extra-pin'+(on?' active':'')+'" data-city="'+i+'" role="button" tabindex="0" aria-label="'+c.name+'"><circle cx="'+x+'" cy="'+y+'" r="'+(on?7:4.5)+'" fill="'+c.color+'"/>'+(on?'<text x="'+(x>340?x-9:x+9)+'" y="'+(y-9)+'" text-anchor="'+(x>340?'end':'start')+'">'+c.name+'</text>':'')+'</g>'}).join('');
+ $('pins').innerHTML=cities.map((c,i)=>{let inset=c.group===5,x=inset?(c.lon-122)*10+21:(c.lon-128)*20.8+32,y=inset?(30.5-c.lat)*13+32:(46.2-c.lat)*23;let on=i===selected;return '<g class="pin extra-pin'+(on?' active':'')+'" data-city="'+i+'" role="button" tabindex="0" aria-label="'+c.name+'"><circle class="hit" cx="'+x+'" cy="'+y+'" r="10"/><circle cx="'+x+'" cy="'+y+'" r="'+(on?7:4.5)+'" fill="'+c.color+'"/>'+(on?'<text x="'+(x>340?x-9:x+9)+'" y="'+(y-9)+'" text-anchor="'+(x>340?'end':'start')+'">'+c.name+'</text>':'')+'</g>'}).join('');
  document.querySelectorAll('.extra-pin').forEach(el=>{el.onclick=()=>choose(+el.dataset.city);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(+el.dataset.city)}}});
 }
 function pins(){ if(applied){appliedPins();return} $('pins').innerHTML=cities.map((c,i)=>{let x=i===5?(c.lon-122)*10+21:(c.lon-128)*20.8+32,y=i===5?(30.5-c.lat)*13+32:(46.2-c.lat)*23;let [dx,dy]=pinOffsets[i];return '<g class="pin" data-city="'+i+'" role="button" tabindex="0" aria-label="'+c.name+' '+c.region+'"><line x1="'+x+'" y1="'+y+'" x2="'+(x+dx*.7)+'" y2="'+(y+dy*.7)+'"/><circle class="hit" cx="'+x+'" cy="'+y+'" r="15"/><circle class="outer" cx="'+x+'" cy="'+y+'" r="10"/><circle cx="'+x+'" cy="'+y+'" r="6.6" fill="'+c.color+'" stroke="#fff" stroke-width="1.4"/><text text-anchor="'+(dx<0?'end':'start')+'" x="'+(x+dx)+'" y="'+(y+dy+4)+'">'+c.name+'</text></g>'}).join('');document.querySelectorAll('.pin').forEach(el=>{el.addEventListener('click',()=>choose(+el.dataset.city));el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(+el.dataset.city)}})})}
@@ -64,7 +64,7 @@ function pointEvidence(c){
 function evidenceNote(c){return '<div class="evidence-note"><strong>雨温図の見どころ</strong>'+pointEvidence(c).text+'</div>'}
 function marks(c,e,xx,yt,yp,dx,B){if(!e)return '';return (e.p||[]).map(m=>'<rect class="reason-mark" x="'+(xx(m)-dx*.37)+'" y="'+(yp(c.p[m])-2)+'" width="'+(dx*.74)+'" height="'+(B-yp(c.p[m])+2)+'" rx="2"/>').join('')+(e.t||[]).map(m=>'<circle class="reason-mark" cx="'+xx(m)+'" cy="'+yt(c.t[m])+'" r="6"/>').join('')}
 function chart(c,highlight=-1,opts={}){
- const W=400,H=228,L=35,R=363,T=21,B=194,dx=(R-L)/12,yyT=v=>B-(v+10)/45*(B-T),yyP=v=>B-v/rainMax()*(B-T),xx=i=>L+dx*(i+.5);
+ const W=400,H=228,L=40,R=356,T=21,B=194,dx=(R-L)/12,yyT=v=>B-(v+10)/45*(B-T),yyP=v=>B-v/rainMax()*(B-T),xx=i=>L+dx*(i+.5);
  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="月別平均気温と降水量の雨温図">';
  s+='<text x="9" y="13">℃</text><text x="390" y="13" text-anchor="end">mm</text>';
  for(let k=0;k<=(applied?8:7);k++){let y=B-k*(B-T)/(applied?8:7);s+='<path class="grid" d="M'+L+' '+y+'H'+R+'"/><text x="'+(R+5)+'" y="'+(y+4)+'">'+k*(applied?100:50)+'</text>'}
@@ -80,7 +80,7 @@ function chart(c,highlight=-1,opts={}){
  s+='<text x="199" y="225" text-anchor="middle">月</text></svg>';return s
 }
 function miniChart(c){
- const W=220,H=156,L=27,R=192,T=19,B=128,dx=(R-L)/12,x=i=>L+dx*(i+.5),yt=v=>B-(v+10)/45*(B-T),yp=v=>B-v/rainMax()*(B-T);
+ const W=220,H=156,L=28,R=189,T=19,B=128,dx=(R-L)/12,x=i=>L+dx*(i+.5),yt=v=>B-(v+10)/45*(B-T),yp=v=>B-v/rainMax()*(B-T);
  let o='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+c.name+'の雨温図"><g font-size="10"><text x="7" y="12">℃</text><text x="214" y="12" text-anchor="end">mm</text>';
  (applied?[0,200,400,600,800]:[0,100,200,300,350]).forEach(v=>{let y=yp(v);o+='<path class="grid" d="M'+L+' '+y+'H'+R+'"/><text x="'+(R+3)+'" y="'+(y+3)+'">'+v+'</text>'});
  [-10,0,10,20,30].forEach(v=>{o+='<text x="'+(L-3)+'" y="'+(yt(v)+3)+'" text-anchor="end">'+v+'</text>'});
@@ -224,11 +224,19 @@ $('genreGrid').innerHTML=genres.map(genreTile).join('');
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{levelFilter=b.dataset.level;listContent()});
 function searchNow(){const q=$('search').value.trim().normalize('NFKC').toLowerCase();$('clearSearch').hidden=!q;$('genreArea').hidden=!!q;$('searchArea').hidden=!q;if(!q)return;
 const terms=q.split(/\s+/).filter(Boolean),match=v=>terms.every(t=>v.normalize('NFKC').toLowerCase().includes(t));
+const cityHits=allCities.map((c,i)=>({c,i})).filter(({c})=>match([c.name,c.pref,c.station,c.region].join(' ')));
 const cs=content.filter(c=>match('気候編 '+c.title+' '+c.desc+' '+c.keys+' '+levels[c.level]+' '+(c.id==='overview'?basicStories:discoveryStories).map(s=>s.title+' '+s.body).join(' ')));
 const gs=genres.filter(g=>match(g[1]+' '+g[2]));
-let hits=cs.length+gs.length;$('searchHeading').textContent='検索結果（'+hits+'件）';
-let results=cs.map(c=>'<a class="result" href="'+linkTo('#/climate/'+c.id)+'"><div class="tile-text"><p>気候編　'+levelTag(c.level)+'</p><strong>'+c.title+'</strong></div><span class="tile-arrow">›</span></a>').join('');
-results+=gs.map(g=>'<a class="result" href="'+linkTo('#/climate')+'"><div class="tile-text"><p>ジャンル</p><strong>'+g[1]+'</strong></div><span class="tile-arrow">›</span></a>').join('');
+const cityRows=cityHits.map(({c,i})=>{
+ const base=i<6,path='#/climate/'+(base?'overview':'appliedRain')+'/map/'+i;
+ const observation=c.station!==c.name?' ｜ 観測地点：'+c.station:'';
+ return '<div class="result city-result"><a class="result-city-main" href="'+linkTo(path)+'"><div class="tile-text"><p>都市・観測地点 ｜ '+c.pref+observation+'</p><strong>'+c.name+'</strong><p>'+c.region+' ｜ 年平均 '+fmt(c.annualT)+'℃・年間 '+num(c.annualP)+'mm</p></div><span class="tile-arrow">›</span></a><div class="city-result-links">'+(base?'<a href="'+linkTo('#/climate/overview/map/'+i)+'">基礎</a>':'')+'<a href="'+linkTo('#/climate/appliedRain/map/'+i)+'">応用</a></div></div>';
+}).join('');
+let hits=cityHits.length+cs.length+gs.length;$('searchHeading').textContent='検索結果（'+hits+'件）';
+let results=cityHits.length?'<h4 class="result-group">都市・観測地点（'+cityHits.length+'件）</h4>'+cityRows:'';
+if(cs.length||gs.length)results+='<h4 class="result-group">テーマ・ジャンル</h4>';
+results+=cs.map(c=>{let reason=match(c.title+' '+c.desc)?'タイトル・概要に該当':match(c.keys)?'収録都市・学習キーワードに該当':'コラム・学習内容に該当';return '<a class="result" href="'+linkTo('#/climate/'+c.id)+'"><div class="tile-text"><p>気候編　'+levelTag(c.level)+'</p><strong>'+c.title+'</strong><p>'+reason+'</p></div><span class="tile-arrow">›</span></a>'}).join('');
+results+=gs.map(g=>'<a class="result" href="'+linkTo('#/climate')+'"><div class="tile-text"><p>ジャンル ｜ 学習キーワードに該当</p><strong>'+g[1]+'</strong></div><span class="tile-arrow">›</span></a>').join('');
 $('searchResults').innerHTML=results||'<p class="small" style="padding:8px 0">一致するテーマがありません。別の言葉で検索してください。</p>'}
 $('search').oninput=searchNow;$('clearSearch').onclick=()=>{$('search').value='';searchNow();$('search').focus()};
 function switchScope(next){
@@ -263,7 +271,7 @@ function renderRead(){
  $('readLead').textContent=applied?'同じ日本でも、海や山、緯度の違いによって気候はさまざま。気になる疑問を選び、雨温図を比べて確かめよう。':'雪の街、内陸の盆地、温暖な南の島。6つの風景をたどり、気温と降水量から土地の特徴を読み解こう。';
  $('storyGrid').innerHTML=(applied?discoveryStories:basicStories).map(s=>{
  const m=storyMetric[s.metric], group=(s.cities||[]).map(i=>allCities[i]), c=allCities[s.city];
- let top=(s.artFile?'<img class="story-art" width="640" height="278" src="'+(window.ATLAS_ROOT||'./')+s.artFile+'?v=0.12" alt="'+s.artAlt+'">':s.art);
+ let top=(s.artFile?'<img class="story-art" width="640" height="278" src="'+(window.ATLAS_ROOT||'./')+s.artFile+'?v=1.0" alt="'+s.artAlt+'">':s.art);
  let detail=applied?'<div class="story-comparison '+(group.length===2?'two':'')+'"><div class="story-metric-title">'+m.label+'（'+m.unit+'）</div>'+group.map(c=>'<div class="story-value"><span>'+c.name+'</span><b>'+storyNumber(s.metric,c)+'</b></div>').join('')+'</div>':'<div class="story-fact">'+m.label+'<strong>'+storyNumber(s.metric,c)+'</strong> '+m.unit+'</div>';
  let cityLabel=applied?'':c.region;
  let actions=(applied?'':'<a class="primary" href="'+linkTo('#/climate/'+rainPath()+'/map/'+s.city)+'">雨温図を見る ›</a>')+'<a class="'+(applied?'primary':'')+'" href="'+storyCompare(s)+'">雨温図で比べる ›</a>';
@@ -286,7 +294,7 @@ document.querySelectorAll('.pane').forEach(p=>p.hidden=!c||p.id!==(rain?rainView
 document.querySelectorAll('[data-rain]').forEach(a=>{if(a.dataset.rain===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 if(rain&&tab==='read')renderRead();if(rain&&tab==='compare'&&bits[3])storyPreset(bits);
 if(rain&&tab==='map'&&validCity(bits[3]||''))choose(+bits[3]);
-$('header').classList.toggle('compact',!home);$('headerSub').textContent=home?'':'気候編';$('headerEdition').textContent='地図とデータで、日本を読み解く。';$('breadcrumb').hidden=home;
+$('header').classList.toggle('compact',!home);$('headerSub').textContent=home?'':'気候編';$('headerEdition').textContent='地図とデータで、日本を読み解く。';$('breadcrumb').hidden=home;$('breadcrumb').classList.toggle('content-crumb',!!c);
 $('breadcrumb').innerHTML=home?'':'<a href="'+linkTo('#/')+'">アトラス</a><span>›</span>'+(c?'<a href="'+linkTo('#/climate')+'">気候編</a><span>›</span><span>'+c.title+'</span>':'<span>気候編</span>');
 $('activeLevel').innerHTML=c?levelTag(c.level):'';document.title=home?'日本地理アトラス':c?c.title+'｜日本地理アトラス':'気候編｜日本地理アトラス';
 if(onClimate)listContent();window.scrollTo(0,0)}
