@@ -118,3 +118,24 @@ header .sub:empty{display:none}
 .station-note{font-size:12px;color:var(--muted);margin:-2px 0 10px}
 .rain-nav>a,.story-main,.quizgrid>button{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.rain-nav a{font-size:11px;min-height:44px}.story-actions{flex-wrap:wrap}.story-value{padding:8px 5px}.story-main .story-comparison .story-value b{font-size:16px}}
+
+.compare-mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 6px}
+.compare-mode button{min-height:44px;font-weight:700;padding:7px 4px;min-width:0}
+.compare-mode button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.compare-grid.overlay-mode{grid-template-columns:minmax(0,1fr)}
+.overlay-panel{min-width:0;padding:clamp(10px,2.5vw,22px)}
+.overlay-panel h3{margin:0 0 10px;font-size:18px}
+.overlay-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#eaf1ed;border-radius:9px;padding:8px;margin-bottom:8px}
+.overlay-values.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.overlay-values>p{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px;font-weight:650}
+.overlay-value{min-width:0;background:#fffefa;border-radius:7px;padding:8px 7px;font-variant-numeric:tabular-nums}
+.overlay-key{display:flex;align-items:center;gap:3px;min-width:0;line-height:1.35;color:#35565a;font-size:13px}
+.overlay-key svg{width:27px;height:12px;flex:none}.overlay-key b{overflow-wrap:anywhere;min-width:0}
+.overlay-value>strong{display:block;font-size:clamp(19px,4vw,29px);line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+.overlay-value>strong small{display:inline;font-size:12px;color:var(--muted);font-weight:500}
+.overlay-value>small{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}
+.overlay-chart{max-width:760px;margin:0 auto;width:100%;height:auto}
+.overlay-chart text{font-size:12px;fill:#526966}
+.overlay-footnote{margin:3px 0 0}.overlay-season{border-top:1px solid var(--line);margin:12px 0 0;padding:10px 0 0}
+.overlay-season h4{margin:0 0 8px}.overlay-season>div{padding:5px 0}
+@media(max-width:420px){.overlay-value{padding:7px 5px}.overlay-key{font-size:12px}.overlay-key svg{width:20px}.overlay-value>strong{font-size:19px}.overlay-value>small{font-size:10px}.overlay-panel{padding:10px 8px}}
