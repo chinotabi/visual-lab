@@ -4,7 +4,7 @@ const entryRoute=window.ATLAS_ENTRY||'#/';
 const directoryEdition=typeof window.ATLAS_ROOT==='string';
 function routeDirectory(hash){
  const parts=hash.replace(/^#\/?/,'').split('/');
- if(parts[0]==='population')return parts[1]==='distribution'?'population/distribution/':'population/';
+ if(parts[0]==='population')return parts[1]==='municipalities'?'population/municipalities/':parts[1]==='distribution'?'population/distribution/':'population/';
  if(parts[0]!=='climate')return '';
  if(parts[1]==='overview'||['compare','heat','quiz'].includes(parts[1]))return 'climate/rain_basic/';
  if(parts[1]==='appliedRain')return 'climate/rain_advanced/';
@@ -239,7 +239,7 @@ const content=[
 ];
 const levelTag=l=>'<span class="level '+l+'">'+levels[l]+'</span>';
 const icon=id=>'<svg viewBox="0 0 42 42" aria-hidden="true">'+genreIcons[id]+'</svg>';
-function genreTile(g){if(g[0]==='population')return '<a href="'+linkTo('#/population')+'" class="genre available">'+icon(g[0])+'<div><strong>'+g[1]+'</strong><span class="availability">1 コンテンツ</span><p class="genre-summary">47都道府県の人口と人口密度</p></div></a>';return '<a href="'+linkTo('#/climate')+'" class="genre available">'+icon(g[0])+'<div><strong>'+g[1]+'</strong><span class="availability">'+content.length+' コンテンツ</span><p class="genre-summary">日本の6つの気候・全国30都市の雨温図</p></div></a>'}
+function genreTile(g){if(g[0]==='population')return '<a href="'+linkTo('#/population')+'" class="genre available">'+icon(g[0])+'<div><strong>'+g[1]+'</strong><span class="availability">2 コンテンツ</span><p class="genre-summary">47都道府県の人口と人口密度・市区町村の人口分布</p></div></a>';return '<a href="'+linkTo('#/climate')+'" class="genre available">'+icon(g[0])+'<div><strong>'+g[1]+'</strong><span class="availability">'+content.length+' コンテンツ</span><p class="genre-summary">日本の6つの気候・全国30都市の雨温図</p></div></a>'}
 function contentTile(c){return '<a class="content-tile" href="'+linkTo('#/climate/'+c.id)+'"><svg viewBox="0 0 70 60" aria-hidden="true">'+c.art+'</svg><div class="tile-text">'+levelTag(c.level)+'<strong>'+c.title+'</strong><p>'+c.desc+'</p></div><span aria-hidden="true" class="tile-arrow">›</span></a>'}
 let levelFilter='all';
 function listContent(){ $('contentGrid').innerHTML=content.filter(c=>levelFilter==='all'||c.level===levelFilter).map(contentTile).join('')||'<p class="lead">該当するコンテンツはありません。</p>';document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===levelFilter))}
@@ -256,14 +256,20 @@ const cityRows=cityHits.map(({c,i})=>{
  return '<div class="result city-result"><a class="result-city-main" href="'+linkTo(path)+'"><div class="tile-text"><p>都市・観測地点 ｜ '+c.pref+observation+'</p><strong>'+c.name+'</strong><p>'+c.region+' ｜ 年平均 '+fmt(c.annualT)+'℃・年間 '+num(c.annualP)+'mm</p></div><span class="tile-arrow">›</span></a><div class="city-result-links">'+(base?'<a href="'+linkTo('#/climate/overview/map/'+i)+'">基礎</a>':'')+'<a href="'+linkTo('#/climate/appliedRain/map/'+i)+'">応用</a></div></div>';
 }).join('');
 const prefHits=popData.filter(c=>match(c.name+' '+c.short+' '+c.region));
+const munTheme=match('市区町村から見る人口分布 人口集中 県庁所在地 ツリーマップ 市町村 比較 応用');
+const munHits=munIds.flatMap(id=>munCities[id].filter(c=>match(c.name)||(terms.length>1&&match(munPrefData(id).name+' '+c.name))).map(c=>({id,c})));
 const popTheme=match('47都道府県の人口と人口密度 人口分布 面積 人口比較 散布図 地図 国勢調査 ランキング クイズ コラム');
+const munStoryHits=munStories.filter(s=>match('人口・都市編 コラム '+s.title+' '+s.body()));
 const popStoryHits=popStories.filter(s=>match('人口・都市編 コラム '+s.title+' '+s.body+' '+s.keys));
 const popLearnHit=match('人口分布 三大都市圏 東京圏 名古屋圏 大阪圏 平野 盆地 地方中枢都市 政令指定都市 過密 過疎 ドーナツ化 都心回帰 Uターン Iターン 少子化 高齢化 少子高齢化 人口ピラミッド つぼ型 富士山型 つりがね型 人口減少');
-let hits=cityHits.length+cs.length+gs.length+prefHits.length+popStoryHits.length+(popTheme?1:0)+(popLearnHit?1:0);$('searchHeading').textContent='検索結果（'+hits+'件）';
+let hits=munStoryHits.length+(munTheme?1:0)+munHits.length+cityHits.length+cs.length+gs.length+prefHits.length+popStoryHits.length+(popTheme?1:0)+(popLearnHit?1:0);$('searchHeading').textContent='検索結果（'+hits+'件）';
 let results=cityHits.length?'<h4 class="result-group">都市・観測地点（'+cityHits.length+'件）</h4>'+cityRows:'';
 if(prefHits.length)results+='<h4 class="result-group">都道府県（人口編）</h4>'+prefHits.map(c=>'<a class="result" href="'+linkTo('#/population/distribution/map/'+c.id)+'"><div class="tile-text"><p>人口・都市編 ｜ '+c.region+'</p><strong>'+c.name+'</strong><p>人口 '+popNum(c.p)+'人 ｜ 人口密度 '+popNum(c.d)+'人/km²</p></div><span class="tile-arrow">›</span></a>').join('');
+if(munStoryHits.length)results+='<h4 class="result-group">市区町村の人口分布コラム</h4>'+munStoryHits.map(s=>'<a class="result" href="'+linkTo('#/population/municipalities/stories/'+s.id)+'"><div class="tile-text"><p>人口・都市編 ｜ 応用コラム</p><strong>'+s.title+'</strong></div><span class="tile-arrow">›</span></a>').join('');
 if(popStoryHits.length)results+='<h4 class="result-group">人口・都市編のコラム</h4>'+popStoryHits.map(s=>'<a class="result" href="'+linkTo('#/population/distribution/read/'+s.id)+'"><div class="tile-text"><p>人口・都市編 ｜ コラム</p><strong>'+s.title+'</strong></div><span class="tile-arrow">›</span></a>').join('');
 if(cs.length||gs.length||popTheme||popLearnHit)results+='<h4 class="result-group">テーマ・ジャンル</h4>';
+if(munTheme)results+='<a class="result" href="'+linkTo('#/population/municipalities/tree')+'"><div class="tile-text"><p>人口・都市編 ｜ 応用</p><strong>市区町村から見る人口分布</strong></div><span class="tile-arrow">›</span></a>';
+if(munHits.length)results+='<h4 class="result-group">市町村（人口編）</h4>'+munHits.map(({id,c})=>'<a class="result" href="'+linkTo('#/population/municipalities/tree/'+id+'/'+c.id)+'"><div class="tile-text"><p>'+munPrefData(id).name+'</p><strong>'+c.name+'</strong><p>'+popNum(c.p)+'人</p></div><span class="tile-arrow">›</span></a>').join('');
 if(popLearnHit)results+='<a class="result" href="'+linkTo('#/population/distribution/map/learn')+'"><div class="tile-text"><p>人口・都市編 ｜ 基礎知識</p><strong>人口分布・三大都市圏・過密と過疎</strong></div><span class="tile-arrow">›</span></a>';
 if(popTheme)results+='<a class="result" href="'+linkTo('#/population/distribution/map')+'"><div class="tile-text"><p>人口・都市編 ｜ 基礎</p><strong>47都道府県の人口と人口密度</strong></div><span class="tile-arrow">›</span></a>';
 results+=cs.map(c=>{let reason=match(c.title+' '+c.desc)?'タイトル・概要に該当':match(c.keys)?'収録都市・学習キーワードに該当':'コラム・学習内容に該当';return '<a class="result" href="'+linkTo('#/climate/'+c.id)+'"><div class="tile-text"><p>気候編　'+levelTag(c.level)+'</p><strong>'+c.title+'</strong><p>'+reason+'</p></div><span class="tile-arrow">›</span></a>'}).join('');
@@ -403,7 +409,7 @@ function popTreeDetail(shown,id){
  const c=shown.find(c=>c.id===+id)||shown[0];if(!c)return;
  popTreeSelected=c.id;const total=shown.reduce((s,v)=>s+v.p,0);
  $('popTreeSelect').value=String(c.id);
- $('popTreeDetail').innerHTML='<div class="pop-tree-detail-top"><span><b>'+popRankOf(c,'p')+'位</b> '+c.name+'</span><a href="'+linkTo('#/population/distribution/map/'+c.id)+'">地図で見る ›</a></div><div class="pop-tree-detail-values"><div><small>人口</small><strong>'+popNum(c.p)+'<small> 人</small></strong></div><div><small>全国に占める割合</small><strong>'+(c.p/122972528*100).toFixed(2)+'<small> %</small></strong></div>'+(shown.length!==47?'<div><small>表示範囲内の割合</small><strong>'+(c.p/total*100).toFixed(2)+'<small> %</small></strong></div>':'')+'</div>';
+ $('popTreeDetail').innerHTML='<div class="pop-tree-detail-top"><span><b>'+popRankOf(c,'p')+'位</b> '+c.name+'</span><a href="'+linkTo('#/population/distribution/map/'+c.id)+'">地図で見る ›</a></div><div><a href="'+linkTo('#/population/municipalities/tree/'+c.id)+'">市区町村の人口を見る ›</a></div><div class="pop-tree-detail-values"><div><small>人口</small><strong>'+popNum(c.p)+'<small> 人</small></strong></div><div><small>全国に占める割合</small><strong>'+(c.p/122972528*100).toFixed(2)+'<small> %</small></strong></div>'+(shown.length!==47?'<div><small>表示範囲内の割合</small><strong>'+(c.p/total*100).toFixed(2)+'<small> %</small></strong></div>':'')+'</div>';
  document.querySelectorAll('[data-tree-pref]').forEach(b=>{const yes=+b.dataset.treePref===c.id;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',String(yes))});
 }
 function popRenderTree(shown){
@@ -550,6 +556,99 @@ function popStoryPreset(raw){
  popDrawCompare();
 }
 
+
+const munIds=Object.keys(munRaw).map(Number);
+const munCities=Object.fromEntries(munIds.map(id=>[id,munRaw[id].map(([name,p])=>({name,p})).sort((a,b)=>b.p-a.p).map((c,i)=>({...c,id:i,rank:i+1}))]));
+let munPref=4,munA=4,munB=8,munSelected=0;
+const munPct=(n,total)=>(100*n/total).toFixed(1)+'%';
+const munMan=n=>n>=10000?'約'+(n/10000).toFixed(n>=100000?0:1)+'万人':popNum(n)+'人';
+const munPrefData=id=>popData.find(p=>p.id===+id);
+function munStats(id){const rows=munCities[id];if(!rows)return null;const tokyo=+id===13,total=rows.reduce((s,r)=>s+r.p,0),capital=tokyo?{name:'東京23区',p:rows.filter(c=>c.name.endsWith('区')).reduce((n,c)=>n+c.p,0),rank:1}:rows.find(r=>r.name===munCapital[id]);const classRows=tokyo?[capital,...rows.filter(c=>!c.name.endsWith('区'))].sort((a,b)=>b.p-a.p):rows,first=classRows[0],top3=classRows.slice(0,3).reduce((s,r)=>s+r.p,0);return {rows,classRows,total,first,capital,top3,tokyo}}
+function munIsCapital(s,c){return s.tokyo?c.name.endsWith('区'):c===s.capital}
+function munLocation(s){return s.tokyo?'東京23区':'都道府県庁所在地'}
+function munTop3(s){return s.tokyo?'上位3地域':'上位3市区町村'}
+function munTokyoNote(s){return s.tokyo?'<p class="caption">※ 東京23区を類型判定・集中度では合算し、ツリーマップと個別ランキングでは区別に表示します。</p>':''}
+function munOptions(all=true){return popOptions(false)}
+
+const munTypes=[
+ {id:'single',name:'一極集中型',color:'#29666a',rule:'最大都市が40%以上',desc:'最大の都市が県人口の4割以上を占める。'},
+ {id:'quasi',name:'準一極集中型',color:'#4b787c',rule:'最大都市が30%以上40%未満、ただし二極集中型の条件を満たさない',desc:'一つの都市が大きな割合を占め、次の都市との差もある。'},
+ {id:'dual',name:'二極集中型',color:'#9b703c',rule:'上位2都市の合計35%以上、かつ両方15%以上',desc:'2つの大きな都市に人口が集まる。'},
+ {id:'multi',name:'多極型',color:'#697ca0',rule:'上位3都市の合計40%以上、または最大都市20%以上',desc:'いくつかの都市に人口が集まり、最大都市の割合は3割未満。'},
+ {id:'spread',name:'分散型',color:'#5c8460',rule:'上記のいずれにも該当しない',desc:'人口が多くの自治体に分かれている。'}
+];
+function munClassify(s){
+ const a=s.classRows[0].p/s.total,b=(s.classRows[1]?.p||0)/s.total,c=s.top3/s.total;
+ const dual=a+b>=.35&&a>=.15&&b>=.15;
+ return munTypes[a>=.4?0:a>=.3&&!dual?1:dual?2:c>=.4||a>=.2?3:4];
+}
+function munTypeBadge(s){const t=munClassify(s);return '<span class="mun-type-label" style="--type:'+t.color+'">'+t.name+'</span>'}
+function munTypePanel(s){const t=munClassify(s);return '<div class="mun-type-panel" style="--type:'+t.color+'"><strong>'+t.name+'</strong><p>'+t.desc+'</p><p>最大都市 '+munPct(s.first.p,s.total)+'　上位2 '+munPct(s.classRows.slice(0,2).reduce((n,c)=>n+c.p,0),s.total)+'　上位3 '+munPct(s.top3,s.total)+'</p><p class="caption">アトラス独自の仮分類 · <a href="'+linkTo('#/population/municipalities/types')+'">判定基準を見る ›</a></p>'+munTokyoNote(s)+'</div>'}
+const munGroupOrder={single:'最大都市の割合が高い順',quasi:'最大都市の割合が高い順',dual:'上位2都市の合計割合が高い順',multi:'上位3都市の合計割合が高い順',spread:'最大都市の割合が低い順'};
+function munGroupScore(s,type){return (type==='dual'?s.classRows.slice(0,2).reduce((n,c)=>n+c.p,0):type==='multi'?s.top3:s.first.p)/s.total}
+function munGroupIds(type){return munIds.filter(id=>munClassify(munStats(id)).id===type).sort((a,b)=>{const A=munStats(a),B=munStats(b);return (type==='spread'?1:-1)*(munGroupScore(A,type)-munGroupScore(B,type))||(type==='spread'?A.top3/A.total-B.top3/B.total:0)||a-b})}
+const munStoryStats=id=>munStats(id);
+const munStoryPct=(id,i=0)=>{const s=munStats(id);return munPct(s.classRows[i].p,s.total)};
+const munStorySum=(id,n)=>{const s=munStats(id);return munPct(s.classRows.slice(0,n).reduce((sum,c)=>sum+c.p,0),s.total)};
+const munStories=[
+ {id:'kyoto-miyagi',title:'京都・宮城｜県の人口の半分が一つの街に',ids:[26,4],body:()=> '京都府では京都市が'+munStoryPct(26)+'、宮城県では仙台市が'+munStoryPct(4)+'を占める。どちらも一極集中型だ。国全体の人口ランキングでは見えにくい、府県の中での都市の存在感が分かる。残りの自治体を合わせた割合と、最大都市の割合を見比べてみよう。'},
+ {id:'okayama-tottori',title:'岡山・鳥取｜二つの街が主役になる県',ids:[33,31],body:()=> '岡山市と倉敷市を合わせると岡山県の'+munStorySum(33,2)+'。鳥取県でも鳥取市と米子市に'+munStorySum(31,2)+'が集まる。県全体の人口は大きく違っても、割合で見ると似た形が浮かび上がる。'},
+ {id:'ibaraki',title:'茨城｜つくばと水戸、人口は各地に分かれる',ids:[8,4],body:()=> '茨城県で最多のつくば市は'+munStoryPct(8)+'、県庁所在地の水戸市は'+munStoryPct(8,1)+'。どちらも県全体の1割に満たず、上位3市でも'+munStorySum(8,3)+'だ。一極集中型の宮城県と並べると、分散型の特徴がよく見える。'},
+ {id:'shizuoka-gunma',title:'静岡・群馬｜県庁所在地が人口1位とは限らない',ids:[22,10],body:()=> '静岡県では浜松市が'+munStoryPct(22)+'、静岡市が'+munStoryPct(22,1)+'。群馬県でも高崎市が'+munStoryPct(10)+'、前橋市が'+munStoryPct(10,1)+'。県庁のある街と人口が最も多い街は同じとは限らない。地図で覚えた県庁所在地を、人口という別の視点から見直そう。'},
+ {id:'kanagawa-saitama',title:'神奈川・埼玉｜東京の隣でも違う街の集まり方',ids:[14,11],body:()=> '東京に隣接する神奈川県と埼玉県。神奈川県では横浜市が'+munStoryPct(14)+'、川崎市が'+munStoryPct(14,1)+'を占め、2市を合わせると'+munStorySum(14,2)+'になる。一方、埼玉県で最も人口の多いさいたま市は'+munStoryPct(11)+'。川口市や川越市などにも人口が分かれる。どちらも首都圏にあるが、県内の都市の人口割合は対照的だ。'},
+ {id:'fukushima-yamaguchi',title:'福島・山口｜三つの街に分かれる人口の中心',ids:[7,35],body:()=> '福島県の郡山市・いわき市・福島市はそれぞれ'+munStoryPct(7)+'、'+munStoryPct(7,1)+'、'+munStoryPct(7,2)+'。3市の人口割合が近く、合わせると'+munStorySum(7,3)+'になる。山口県も下関市・山口市・宇部市が'+munStoryPct(35)+'、'+munStoryPct(35,1)+'、'+munStoryPct(35,2)+'。一つの街だけでなく、複数の街に注目すると、県内の人口分布の特徴が見えてくる。'}
+];
+function munStoryBar(id){const s=munStats(id),pref=munPrefData(id),rows=s.classRows.slice(0,3),rest=s.total-s.top3,colors=['#29666a','#a16c39','#697ca0','#dee8dc'],parts=[...rows,{name:'その他',p:rest}];return '<div class="mun-story-bar"><div class="mun-story-barhead"><strong>'+pref.name+'</strong>'+munTypeBadge(s)+'</div><div class="mun-story-track" aria-label="'+parts.map(c=>c.name+' '+munPct(c.p,s.total)).join('、')+'">'+parts.map((c,i)=>'<span style="width:'+100*c.p/s.total+'%;background:'+colors[i]+'"></span>').join('')+'</div><div class="mun-story-key">'+parts.map((c,i)=>'<span><i style="background:'+colors[i]+'"></i>'+c.name+' <b>'+munPct(c.p,s.total)+'</b></span>').join('')+'</div></div>'}
+function munRenderStories(){$('munStories').innerHTML=munStories.map(s=>'<article class="mun-story-card" id="mun-story-'+s.id+'"><h3>'+s.title+'</h3><p>'+s.body()+'</p><figure>'+s.ids.map(munStoryBar).join('')+'<figcaption>各都道府県の人口を100%として比較</figcaption></figure><div class="mun-story-links">'+s.ids.map(id=>'<a href="'+linkTo('#/population/municipalities/tree/'+id)+'">'+munPrefData(id).name+'を見る ›</a>').join('')+'<a href="'+linkTo('#/population/municipalities/compare/'+s.ids.join(','))+'">2県を比較する ›</a></div></article>').join('')}
+
+function munRules(){
+ const ids=['single','dual','quasi','multi','spread'];
+ const notes={single:'1位が40%以上',dual:'1位・2位がそれぞれ15%以上、かつ合計35%以上',quasi:'1位が30%以上（前の条件に該当しない場合）',multi:'1〜3位の合計が40%以上、または1位が20%以上',spread:'いずれにも該当しない'};
+ return '<details class="mun-rules" open><summary>5類型の判定基準</summary><p>県の人口を100%として、人口の多い市区町村の割合を求めます。県庁所在地かどうかではなく、人口順位で判定します。</p><table class="mun-rule-table"><thead><tr><th scope="col">判定順</th><th scope="col">条件（上から順に確認）</th></tr></thead><tbody>'+ids.map((id,i)=>{const t=munTypes.find(t=>t.id===id);return '<tr><th scope="row">'+(i+1)+'. <span class="mun-type-label" style="--type:'+t.color+'">'+t.name+'</span></th><td>'+notes[id]+'</td></tr>'}).join('')+'</tbody></table><p class="caption">最初に当てはまる類型で判定します。東京23区は合算。境界の数値は学習用の目安で、公的な区分ではありません。</p></details>';
+}
+function munRenderTypes(){
+ const shape=c=>{const st=munStats(c.id),t=st?munClassify(st):null;return '<path data-mun-pref="'+c.id+'" tabindex="0" role="button" aria-label="'+c.name+' '+(t?t.name:'未収録')+'" fill="'+(t?t.color:'#d9ded9')+'" d="'+popPaths[c.id]+'"><title>'+c.name+'：'+(t?t.name:'未収録')+'</title></path>'};
+ const map='<svg class="mun-type-map" viewBox="0 0 500 408" role="group" aria-label="都道府県別人口分布類型"><defs><clipPath id="munMapInset"><rect x="10" y="8" width="155" height="127" rx="4"/></clipPath></defs><rect width="500" height="408" fill="#eaf1ed"/>'+popData.filter(c=>c.id!==47).map(shape).join('')+'<rect x="10" y="8" width="155" height="127" rx="4" fill="#e6efeb" stroke="#adcbc1"/><g clip-path="url(#munMapInset)">'+shape(munPrefData(47))+'</g><text x="20" y="25" font-size="12" fill="#4e7771">沖縄（別枠）</text></svg>';
+ const legend='<div class="mun-legend">'+munTypes.map(t=>'<span><i style="background:'+t.color+'"></i>'+t.name+'</span>').join('')+'</div>';
+ const types='<div class="mun-type-list">'+munTypes.map(t=>{const ids=munGroupIds(t.id);return '<div><span class="mun-type-label" style="--type:'+t.color+'">'+t.name+'</span> '+ids.length+'都道府県<p class="caption">'+t.rule+'<br>'+munGroupOrder[t.id]+'</p>'+(ids.length?'<div class="mun-group-items">'+ids.map(id=>'<a class="mun-group-item" href="'+linkTo('#/population/municipalities/tree/'+id)+'"><span>'+munPrefData(id).name+'</span><b>'+ (100*munGroupScore(munStats(id),t.id)).toFixed(1)+'% ›</b></a>').join('')+'</div>':'<span class="caption">該当なし</span>')+'</div>'}).join('')+'</div>';
+
+ const rank=munIds.slice().sort((a,b)=>munStats(b).capital.p/munStats(b).total-munStats(a).capital.p/munStats(a).total);
+ const table='<h3>都道府県庁所在地への人口集中度</h3><p class="caption">47都道府県。東京は23区合計。県庁所在地が人口1位でない県には★を表示。</p><table class="mun-type-table"><thead><tr><th>所在地・地域</th><th>都道府県内割合</th><th>人口順位</th></tr></thead><tbody>'+rank.map(id=>{const s=munStats(id);return '<tr><td><a href="'+linkTo('#/population/municipalities/tree/'+id)+'">'+s.capital.name+'</a>（'+munPrefData(id).short+'）'+(s.first!==s.capital?' ★':'')+'</td><td>'+munPct(s.capital.p,s.total)+'</td><td>'+s.capital.rank+'位</td></tr>'}).join('')+'</tbody></table>';
+ $('munTypes').innerHTML=legend+map+munRules()+types+table;
+ document.querySelectorAll('[data-mun-pref]').forEach(g=>{const act=()=>{location.href=linkTo('#/population/municipalities/tree/'+g.dataset.munPref)};g.onclick=act;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}});
+}
+// Cell labels choose the largest fitting one- or multi-line layout. A fixed 100% area scale is retained.
+function munLabel(name,w,h){
+ const chars=Array.from(name),limit=16,maxLines=Math.min(3,chars.length);let best=null;
+ for(let n=1;n<=maxLines;n++){
+  const size=Math.ceil(chars.length/n),lines=[];
+  for(let i=0;i<chars.length;i+=size)lines.push(chars.slice(i,i+size).join(''));
+  if(name==='つくばみらい市'&&n===2){lines.splice(0,lines.length,'つくば','みらい市')}
+  const fs=Math.min(limit,(w-4)/Math.max(...lines.map(x=>Array.from(x).length))*0.98,(h-4)/(lines.length*1.13));
+  if(fs>=9&&(!best||fs>best.fs+.5))best={fs,lines};
+ }
+ return best;
+}
+
+function munSVG(id,interactive=false,selected=0){
+ const s=munStats(id);if(!s)return '';const W=360,H=interactive?520:400;
+ return '<svg class="mun-tree" viewBox="0 0 '+W+' '+H+'" role="'+(interactive?'group':'img')+'" aria-label="'+munPrefData(id).name+'の市区町村別人口割合">'+popTreeLayout(s.rows,W,H).map(({c,x,y,w,h})=>{
+ const cap=munIsCapital(s,c),fill=cap?'#a87b40':c.rank<=3?'#32736e':c.rank<=10?'#96bba5':(c.rank%2?'#c4dbca':'#dfebda'),fg=cap||c.rank<=3?'#fff':'#173f3d';
+ const label=munLabel(c.name,w,h),second=label&&label.lines.length===1&&w>=52&&h>=38;
+ const name=label?'<text aria-label="'+c.name+'" x="'+(x+w/2)+'" text-anchor="middle" fill="'+fg+'" font-size="'+label.fs.toFixed(2)+'">'+label.lines.map((line,i)=>'<tspan x="'+(x+w/2)+'" y="'+(y+h/2+(i-(label.lines.length-1)/2)*label.fs*1.13+(second?-6:0))+'" dominant-baseline="middle">'+line+'</tspan>').join('')+'</text>':'';
+ return '<g '+(interactive?'data-mun-city="'+c.id+'" tabindex="0" role="button" aria-pressed="'+(selected===c.id)+'" aria-label="'+c.name+' '+popNum(c.p)+'人" class="'+(selected===c.id?'is-selected':'')+'"':'')+'><title>'+c.name+' '+popNum(c.p)+'人（'+munPct(c.p,s.total)+'）</title><rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+fill+'" stroke="#fffdf7" stroke-width="1"/>'+name+(second?'<text x="'+(x+w/2)+'" y="'+(y+h/2+11)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+Math.min(11,w/6)+'" fill="'+fg+'">'+munPct(c.p,s.total)+'</text>':'')+'</g>'
+ }).join('')+'</svg>'
+}
+const munLegend='<div class="mun-legend"><span><i style="background:#a87b40"></i>都道府県庁所在地（東京23区）</span><span><i style="background:#32736e"></i>人口上位3</span><span><i style="background:#96bba5"></i>4〜10位</span><span><i style="background:#c4dbca"></i>11位以下</span></div>';
+function munInsight(s){if(s.tokyo)return '東京23区には都人口の'+munPct(s.capital.p,s.total)+'が暮らしています。各区の中では'+s.rows[0].name+'が最多です。';return s.first===s.capital?s.capital.name+'には県人口の'+munPct(s.capital.p,s.total)+'が暮らしています。上位3市町村で'+munPct(s.top3,s.total)+'を占めます。': '県庁所在地は'+s.capital.name+'（'+s.capital.rank+'位）ですが、最も人口が多いのは'+s.first.name+'です。上位3市町村で'+munPct(s.top3,s.total)+'を占めます。'}
+function munDetail(n){const s=munStats(munPref);if(!s)return;const c=s.rows[n]||s.rows[0];munSelected=c.id;$('munCity').value=String(c.id);$('munCityDetail').innerHTML='<strong>'+c.name+'</strong> <span class="caption">'+c.rank+'位'+(munIsCapital(s,c)?(s.tokyo?'・特別区':'・都道府県庁所在地'):'')+'</span><div>'+popNum(c.p)+'人　県内の'+munPct(c.p,s.total)+'</div>';document.querySelectorAll('[data-mun-city]').forEach(g=>{const active=+g.dataset.munCity===c.id;g.classList.toggle('is-selected',active);g.setAttribute('aria-pressed',String(active))})}
+function munRenderMain(){const s=munStats(munPref);$('munPref').value=String(munPref);if(!s){$('munMain').innerHTML='<div class="mun-pending"><h3>'+munPrefData(munPref).name+'</h3><p>市区町村データは未収録です。別の都道府県を選んでください。</p></div>';return}
+ $('munMain').innerHTML='<div class="mun-kpis"><div><small>総人口</small><strong>'+munMan(s.total)+'</strong><span>'+s.rows.length+'市区町村</span></div><div><small>'+munLocation(s)+'の割合</small><strong>'+munPct(s.capital.p,s.total)+'</strong><span>'+s.capital.name+'</span></div><div><small>'+munTop3(s)+'</small><strong>'+munPct(s.top3,s.total)+'</strong><span>人口の割合</span></div></div>'+munTypePanel(s)+'<h3>'+munPrefData(munPref).name+'の人口ツリーマップ</h3><p class="caption">面積が大きいほど人口が多い。四角形をタップすると詳細が表示されます。</p>'+munLegend+munSVG(munPref,true,munSelected)+'<p class="caption">小さな区画はラベルが省略される場合があります。市区町村選択またはランキングで確認できます。</p><div class="mun-insight">'+munInsight(s)+'</div><label>市区町村を選ぶ<select class="select" id="munCity">'+s.rows.map(c=>'<option value="'+c.id+'">'+c.rank+'位 '+c.name+'</option>').join('')+'</select></label><div id="munCityDetail" class="mun-detail" aria-live="polite"></div><details><summary>全'+s.rows.length+'市区町村の人口ランキング</summary><table class="mun-table"><thead><tr><th>順位</th><th>市区町村</th><th>人口（人）</th><th>割合</th></tr></thead><tbody>'+s.rows.map(c=>'<tr class="'+(munIsCapital(s,c)?'mun-cap':'')+'"><td>'+c.rank+'</td><td>'+c.name+(munIsCapital(s,c)?' ★':'')+'</td><td>'+popNum(c.p)+'</td><td>'+munPct(c.p,s.total)+'</td></tr>').join('')+'</tbody></table></details>';
+ $('munCity').onchange=()=>munDetail(+$('munCity').value);document.querySelectorAll('[data-mun-city]').forEach(g=>{g.onclick=()=>munDetail(+g.dataset.munCity);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();munDetail(+g.dataset.munCity)}}});munDetail(munSelected)}
+function munRenderCompare(){const a=munStats(munA),b=munStats(munB);$('munA').value=String(munA);$('munB').value=String(munB);if(!a||!b)return;const both=[[munA,a],[munB,b]];const bar=(label,get)=>'<h4>'+label+'</h4>'+both.map(([id,s])=>'<div class="mun-share"><strong>'+munPrefData(id).name+'　'+munPct(get(s),s.total)+'</strong><div class="mun-share-track"><span style="width:'+(get(s)/s.total*100)+'%"></span></div></div>').join('');$('munCompare').innerHTML='<p class="caption">それぞれの県人口を100%とした比較です。県の総人口が違っても、四角形全体は同じ大きさです。</p>'+munLegend+'<div class="mun-compare-grid">'+both.map(([id,s])=>'<div><h4>'+munPrefData(id).name+'</h4>'+munTypeBadge(s)+'<p class="caption">'+munMan(s.total)+'</p>'+munSVG(id)+'<p class="caption">最多：'+s.first.name+' '+munPct(s.first.p,s.total)+'</p><a href="'+linkTo('#/population/municipalities/tree/'+id)+'">詳細を見る ›</a></div>').join('')+'</div>'+((a.tokyo||b.tokyo)?munTokyoNote(a.tokyo?a:b):'')+'<div class="mun-insight">都道府県庁所在地（東京は23区）の人口割合は'+(Math.abs(a.capital.p/a.total-b.capital.p/b.total)*100).toFixed(1)+'ポイントの差があります。人口上位3地域の割合も比べてみましょう。</div>'+bar('都道府県庁所在地の人口割合',s=>s.capital.p)+bar('上位3地域の人口割合',s=>s.top3)}
+function munRoute(bits){const compare=bits[2]==='compare',types=bits[2]==='types',stories=bits[2]==='stories';['home','climateHome','contentRoute','sources','popHome','popPage'].forEach(id=>$(id).hidden=true);$('munPage').hidden=false;$('munTreePane').hidden=compare||types||stories;$('munStoriesPane').hidden=!stories;$('munComparePane').hidden=!compare;$('munTypesPane').hidden=!types;$('header').classList.toggle('compact',true);$('headerSub').textContent='人口・都市編';$('breadcrumb').hidden=false;$('breadcrumb').classList.toggle('content-crumb',true);$('breadcrumb').innerHTML='<a href="'+linkTo('#/')+'">アトラス</a><span>›</span><a href="'+linkTo('#/population')+'">人口・都市編</a><span>›</span><span>市区町村の人口分布</span>';document.title='市区町村から見る人口分布｜日本地理アトラス';document.querySelectorAll('[data-mun-tab]').forEach(a=>{if(a.dataset.munTab===(stories?'stories':types?'types':compare?'compare':'tree'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(stories)munRenderStories();else if(types)munRenderTypes();else if(compare){const pair=(bits[3]||'').split(',').map(Number);if(pair.length===2&&pair.every(id=>munPrefData(id))&&pair[0]!==pair[1])[munA,munB]=pair;munRenderCompare()}else{if(munPrefData(bits[3])){munPref=+bits[3];munSelected=Number(bits[4])||0}munRenderMain()}window.scrollTo(0,0);if(stories&&munStories.some(s=>s.id===bits[3]))$('mun-story-'+bits[3])?.scrollIntoView?.({block:'start'})}
+function munInit(){$('munPref').innerHTML=munOptions();['munA','munB'].forEach(id=>$(id).innerHTML=munOptions(false));$('munPref').onchange=()=>{munPref=+$('munPref').value;munSelected=0;location.hash='#/population/municipalities/tree/'+munPref};$('munA').onchange=()=>{munA=+$('munA').value;munRenderCompare()};$('munB').onchange=()=>{munB=+$('munB').value;munRenderCompare()};document.querySelectorAll('[data-mun-pair]').forEach(b=>b.onclick=()=>{[munA,munB]=b.dataset.munPair.split(',').map(Number);munRenderCompare()})}
+
 function populationRoute(bits){
  const isHome=bits[1]!=='distribution',tab=['read','map','rank','compare','scatter','quiz'].includes(bits[2])?bits[2]:'map';
  $('home').hidden=true;$('climateHome').hidden=true;$('contentRoute').hidden=true;$('sources').hidden=true;$('popHome').hidden=!isHome;$('popPage').hidden=isHome;
@@ -567,7 +666,7 @@ function populationRoute(bits){
  if(tab==='read'&&popStories.some(s=>s.id===bits[3]))$('pop-story-'+bits[3])?.scrollIntoView?.({block:'start'});
 }
 
-function route(){const bits=(location.hash||entryRoute).replace(/^#\/?/,'').split('/').filter(Boolean);if(bits[0]==='population'){populationRoute(bits);return}$('popHome').hidden=true;$('popPage').hidden=true;const old=['compare','heat','quiz'].includes(bits[1]);const c=bits[0]==='climate'?content.find(c=>c.id===(old?'overview':bits[1])):null;const onClimate=bits[0]==='climate'&&!c;const home=!onClimate&&!c; const rain=c&&['overview','appliedRain'].includes(c.id), tab=rain?(old?bits[1]:(rainViews[bits[2]]?bits[2]:'read')):null;
+function route(){$('munPage').hidden=true;const bits=(location.hash||entryRoute).replace(/^#\/?/,'').split('/').filter(Boolean);if(bits[0]==='population'){if(bits[1]==='municipalities')munRoute(bits);else populationRoute(bits);return}$('popHome').hidden=true;$('popPage').hidden=true;const old=['compare','heat','quiz'].includes(bits[1]);const c=bits[0]==='climate'?content.find(c=>c.id===(old?'overview':bits[1])):null;const onClimate=bits[0]==='climate'&&!c;const home=!onClimate&&!c; const rain=c&&['overview','appliedRain'].includes(c.id), tab=rain?(old?bits[1]:(rainViews[bits[2]]?bits[2]:'read')):null;
 switchScope(!!(c&&c.id==='appliedRain'));updateScaleNotes();$('home').hidden=!home;$('climateHome').hidden=!onClimate;$('contentRoute').hidden=!c;$('sources').hidden=home;$('rainHead').hidden=!rain;
 document.querySelectorAll('.pane').forEach(p=>p.hidden=!c||p.id!==(rain?rainViews[tab]:c.id));
 document.querySelectorAll('[data-rain]').forEach(a=>{if(a.dataset.rain===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -579,4 +678,4 @@ $('activeLevel').innerHTML=c?levelTag(c.level):'';document.title=home?'日本地
 if(onClimate)listContent();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 document.querySelectorAll('a[href^="#/"]').forEach(a=>a.setAttribute('href',linkTo(a.getAttribute('href'))));
-listContent();popInit();route();
+listContent();popInit();munInit();route();
