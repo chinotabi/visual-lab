@@ -559,7 +559,7 @@ function popStoryPreset(raw){
 
 const munIds=Object.keys(munRaw).map(Number);
 const munCities=Object.fromEntries(munIds.map(id=>[id,munRaw[id].map(([name,p])=>({name,p})).sort((a,b)=>b.p-a.p).map((c,i)=>({...c,id:i,rank:i+1}))]));
-let munPref=4,munA=4,munB=8,munSelected=0;
+let munPref=26,munA=26,munB=8,munSelected=0;
 const munPct=(n,total)=>(100*n/total).toFixed(1)+'%';
 const munMan=n=>n>=10000?'約'+(n/10000).toFixed(n>=100000?0:1)+'万人':popNum(n)+'人';
 const munPrefData=id=>popData.find(p=>p.id===+id);
